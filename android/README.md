@@ -2,7 +2,7 @@
 
 Android apps use the gomobile AAR of the SDK: Java and Kotlin classes in the package `com.bringyour.sdk` with the native library for each ABI. Kotlin calls the Go API directly, for example `Sdk.newDeviceLocalWithProvideExtender` and `DeviceLocal.getClientLimitStatus()`; Go errors arrive as exceptions. Desktop Java and Kotlin use the C ABI package instead (see [Kotlin](../kotlin/README.md)).
 
-**Publication status:** the package coordinate below describes the intended public release and is not yet published. Build the AAR locally while publication is being prepared.
+**Publication status:** not yet published: `io.ur:urnetwork-sdk-android` on Maven Central. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
 
 ## Install with the native package manager
 
