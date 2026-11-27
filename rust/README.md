@@ -2,7 +2,7 @@
 
 Rust exposes the raw C ABI and owned Handle/Device/Conn wrappers over sdk/cgo. The package embeds compressed native runtime bytes, verifies their digest, and loads them without requiring Go in the consumer.
 
-**Publication status:** new package coordinates below describe the intended public release. They are not yet all published. Build the local package while publication is being prepared.
+**Publication status:** not yet published: the `urnetwork-sdk` crate. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
 
 ## Install with the native package manager
 
@@ -10,7 +10,7 @@ Rust exposes the raw C ABI and owned Handle/Device/Conn wrappers over sdk/cgo. T
 cargo add urnetwork-sdk
 ```
 
-Pin a registry version with `cargo add urnetwork-sdk@<version>`. This is a library: cargo install is not the installation command.
+Pin a registry version with `cargo add urnetwork-sdk@<version>`. This is a library: cargo install is not the installation command. Rust code refers to the crate as `urnetwork_sdk`.
 
 ## Supported platforms
 

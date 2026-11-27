@@ -2,7 +2,7 @@
 
 Ruby uses FFI over sdk/cgo. Platform gems contain the SDK runtime and depend on the ffi gem. Use blocks or explicit close for handle ownership.
 
-**Publication status:** new package coordinates below describe the intended public release. They are not yet all published. Build the local package while publication is being prepared.
+**Publication status:** not yet published: the `urnetwork-sdk` gem. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22.pre.1105365180`.
 
 ## Install with the native package manager
 
@@ -10,7 +10,7 @@ Ruby uses FFI over sdk/cgo. Platform gems contain the SDK runtime and depend on 
 gem install urnetwork-sdk
 ```
 
-Bundler: `gem "urnetwork-sdk"` in the Gemfile, then `bundle install`. Pin with `gem install urnetwork-sdk -v <version>`; nightlies require `--pre`.
+Bundler: `gem "urnetwork-sdk"` in the Gemfile, then `bundle install`. Ruby code loads it with `require "urnetwork"`. Pin with `gem install urnetwork-sdk -v <version>`; nightlies require `--pre`.
 
 ## Supported platforms
 

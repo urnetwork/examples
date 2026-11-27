@@ -2,7 +2,7 @@
 
 JavaScript wraps sdk/js (Go/WASM) and uses async Conn objects and Web Streams. It does not load the CGo native library.
 
-**Publication status:** new package coordinates below describe the intended public release. They are not yet all published. Build the local package while publication is being prepared.
+**Publication status:** published. `@urnetwork/sdk` is on npm; the `latest` and `nightly` dist-tags carry the current release (`2026.11.22-1105365180` as of November 27, 2026).
 
 ## Install with the native package manager
 
@@ -10,7 +10,7 @@ JavaScript wraps sdk/js (Go/WASM) and uses async Conn objects and Web Streams. I
 npm install @urnetwork/sdk
 ```
 
-The canonical name is awaiting its first publication. Its preview builds use `npm install @urnetwork/sdk@nightly`; the unqualified command above requires a release on the `latest` tag. npm, pnpm, Yarn and Bun all consume the same package.
+The unqualified command installs the `latest` dist-tag; preview builds use `npm install @urnetwork/sdk@nightly`. npm, pnpm, Yarn and Bun all consume the same package.
 
 ## Supported platforms
 

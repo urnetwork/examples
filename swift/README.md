@@ -2,7 +2,7 @@
 
 Swift uses the existing gomobile Apple XCFramework. sdk/swift/Makefile packages that binary; it does not create a new networking implementation.
 
-**Publication status:** new package coordinates below describe the intended public release. They are not yet all published. Build the local package while publication is being prepared.
+**Publication status:** not yet published: the SwiftPM package (`https://github.com/urnetwork/sdk-swift`) and the `URnetworkSdk` pod. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
 
 ## Install with the native package manager
 
@@ -10,7 +10,7 @@ Swift uses the existing gomobile Apple XCFramework. sdk/swift/Makefile packages 
 .package(url: "https://github.com/urnetwork/sdk-swift", exact: "<version>")
 ```
 
-In Xcode, use File → Add Package Dependencies and the same distribution repository URL. The generated SwiftPM distribution is awaiting publication. CocoaPods and Carthage metadata are staged from the same XCFramework.
+Add the `URnetworkSdk` product to your target (`.product(name: "URnetworkSdk", package: "sdk-swift")`) and `import URnetworkSdk`. In Xcode, use File → Add Package Dependencies and the same repository URL. CocoaPods: `pod 'URnetworkSdk', '<version>'`. The package also carries a Carthage binary specification, `URnetworkSdk.json`. All of them use the same XCFramework.
 
 ## Supported platforms
 
