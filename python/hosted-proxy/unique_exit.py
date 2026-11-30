@@ -317,7 +317,9 @@ class MockApi(http.server.BaseHTTPRequestHandler):
                     "https_proxy_url": "https://token%d.proxy.example:443" % n, "socks_proxy_port": 1080,
                     "exit": {"exit_id": "019a5d70-2c11-7b0e-8a51-%012x" % n, "country_code": "de",
                              "region": "Berlin", "city": "Berlin", "exit_since": "2026-11-05T19:00:00Z",
-                             "state": "assigned", "replace_mode": config.get("unique_exit_replace", "auto")}}}
+                             # a strict exit is pending until the proxy confirms it
+                             "state": "pending" if config.get("unique_exit_replace") == "strict" else "assigned",
+                             "replace_mode": config.get("unique_exit_replace", "auto")}}}
         elif self.path == ROTATE_EXIT_PATH:
             if self.rotate_refusal is not None:
                 answer = {"error": dict(self.rotate_refusal)}
