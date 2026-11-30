@@ -65,6 +65,14 @@ class FlowTest(unittest.TestCase):
         self.assertIn("removed the proxy", out.getvalue())
         self.assertNotIn("self-test-root-jwt", out.getvalue())
 
+    def test_a_pending_strict_exit_is_explained(self):
+        # a strict proxy's new exit reads pending until the proxy confirms it,
+        # and carries nothing until then
+        out = io.StringIO()
+        rl.self_test(out=out)
+        self.assertIn("pending since", out.getvalue())
+        self.assertIn("carries nothing until it confirms its exit", out.getvalue())
+
     def test_a_strict_proxy_that_is_not_confirmed_yet_is_retried(self):
         attempts = []
 

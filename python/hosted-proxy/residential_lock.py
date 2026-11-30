@@ -140,6 +140,9 @@ def run(api, states, replace, checks, echo_url, keep, out, echo=ue.echo_through,
         return None
     try:
         print("proxy %s: %s" % (proxy["client_id"], ue.describe_exit(proxy["exit"])), file=out)
+        if (proxy["exit"] or {}).get("state") == "pending":
+            print("the exit is pending: a strict proxy carries nothing until it confirms its exit, so the IP check retries",
+                  file=out)
         check_exit(proxy, echo_url, checks, out, echo=echo, sleep=sleep)
         return proxy
     finally:

@@ -16,7 +16,7 @@ Runnable programs that do everything below:
 
 - **Pro only.** On a free network the create is refused with `error.upgrade_required`, and the proxy is not created.
 - **Caps:** a Pro network holds up to **1,000** active hosted proxies and creates up to **20 a minute**. Unique-exit proxies count toward the same cap and rate as any hosted proxy. A refused create uses neither.
-- **Uniqueness:** an exit is unique within your network by its exact IPv4 address, or its IPv6 /64. It isn't exclusive: other customers' unique-exit proxies, and other URnetwork traffic, can use the same exit.
+- **Uniqueness:** an exit is unique within your network by its exact IPv4 address, or its IPv6 /64. It isn't exclusive: the unique-exit proxies of up to two other customers, and other URnetwork traffic, can use the same exit.
 - **Location:** a unique exit picks its own provider. Give a country, region, city, group or best available location, not one provider's `client_id`.
 - **Rotation:** a proxy may rotate once a minute and 60 times a day. A rotate never moves to an exit the proxy left in the last 24 hours. Rotates spend neither the proxy cap nor the create rate.
 - **Supply:** if no healthy provider with an unused egress IP exists in the location you ask for, the create is refused with `error.no_unique_supply`. Try a wider location, or best available.
@@ -66,7 +66,8 @@ The result's `proxy_config_result` carries the proxy URLs and its `exit`:
 - **`state`** is one of:
   - `assigned`: the proxy runs on its exit;
   - `replacing`: the exit failed, and the proxy waits for a new one;
-  - `no_supply`: the exit failed, and no other unique exit is available in the location yet.
+  - `no_supply`: the exit failed, and no other unique exit is available in the location yet;
+  - `pending`, for a [strict](#residential-exits-for-browser-sessions) proxy only: its new exit, after a create or a rotate, isn't confirmed yet, and the proxy carries nothing until it is.
 - **`state_reason`** comes with `replacing` or `no_supply` and says why: `offline`, `unreachable`, `verdict`, `collision`, `cap`, `manual` or `no_supply`, and for a [residential or strict](#residential-exits-for-browser-sessions) proxy also `exit_class` or `ip_changed`.
 - **`replace_mode`** is the proxy's `unique_exit_replace`: `auto`, `manual` or `strict`.
 - **`exit_class`** is `residential` for a proxy created with `exit_class`, and absent otherwise.
@@ -149,7 +150,7 @@ Sites often limit sign-ins when an account's IP changes mid-session, or when it 
 - `manual` holds a failed exit (`replacing`, `state_reason` `manual`) until you rotate it, and doesn't block traffic.
 - `strict` holds it too, and blocks: while the exit is offline, unreachable, answering from another address or no longer residential, the proxy refuses new connections and ends open ones, and never sends them through another IP. It usually reopens on its own when the pinned address answers again (`state` back to `assigned`). Only a rotate moves it to a new exit.
 
-**Strict in practice.** A strict proxy confirms its exit every minute, and at every 15-second check while it is closed. An address change is caught at the next confirm, so up to about a minute of traffic can leave from the new address before the proxy closes. A held strict exit is `replacing`, with the failure as its `state_reason`, never `manual`: for example `offline`, `unreachable`, `ip_changed` (the exit answered from another address) or `exit_class` (it no longer counts as residential). A new strict exit, after a create or a rotate, carries nothing until its first confirm, so retry a first request that fails.
+**Strict in practice.** A strict proxy confirms its exit every minute, and at every 15-second check while it is closed. An address change is caught at the next confirm, so up to about a minute of traffic can leave from the new address before the proxy closes. A strict exit is held as soon as it fails, without the short grace that `auto` waits: it is `replacing`, with the failure as its `state_reason`, never `manual`, for example `offline`, `unreachable`, `ip_changed` (the exit answered from another address) or `exit_class` (it no longer counts as residential). A strict proxy carries traffic only while its exit is `assigned`. A new strict exit, after a create or a rotate, is `pending` and carries nothing until its first confirm, so retry a first request that fails.
 
 ### Walkthrough
 
