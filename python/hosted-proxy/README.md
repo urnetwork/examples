@@ -53,11 +53,27 @@ Either way, the proxies it created are still removed at the end.
 - **HTTPS:** `proxy_config_result.https_proxy_url` carries the proxy's token in its host name. Requests sends it in the TLS server name.
 - **SOCKS5:** the token is the username, with any password. The program uses `socks5h://<token>:x@<proxy_host>:<socks_proxy_port>`, because Requests (PySocks) sends no credentials without a password.
 
+## Residential exits, one IP per browser session
+
+[residential_lock.py](residential_lock.py) creates one Pro hosted proxy for one browser profile:
+- `proxy_config.exit_class: residential`: the proxy exits only through providers whose exit address and connection address our IP classification places on a consumer ISP (home broadband or mobile). There is never a fallback to a hosting or datacenter exit: without supply the create is refused.
+- `proxy_config.unique_exit` with `exit_location_ids`: one exit, drawn from any of the given US states (the default is the Census Northeast and South Atlantic states), unique within your network. Up to 3 other networks may hold the same exit.
+- `unique_exit_replace: strict`: the proxy carries traffic only while its exit answers from the address it was pinned to. While that exit is offline or answers from another address, the proxy refuses connections instead of moving them, and it reopens on its own when the pinned address is back. Only `/network/proxy/rotate-exit` moves it.
+
+```sh
+python residential_lock.py
+python residential_lock.py --states "New York,New Jersey,Pennsylvania" --keep
+python residential_lock.py --replace auto
+```
+
+A strict proxy carries nothing until its first confirm (a few seconds after it is created or rotated), so the program retries its first IP check. Refusals: `upgrade_required` (not on Pro) and `no_unique_supply` (no free residential exit in those states; add states or try later).
+
 ## Tests
 
 ```sh
 python -m unittest -v
 python unique_exit.py --self-test
+python residential_lock.py --self-test
 ```
 
 The tests and the self-test run against a loopback stand-in for the API, so they need no credentials, network or installed packages. They check:
