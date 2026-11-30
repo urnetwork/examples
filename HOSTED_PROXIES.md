@@ -217,7 +217,7 @@ Wait for the pinned address to answer again (`offline`, `unreachable`, `ip_chang
 
 [residential_lock.py](python/hosted-proxy/residential_lock.py) does steps 1 to 3 in Python: `python residential_lock.py --keep` (see its [README](python/hosted-proxy/README.md#residential-exits-one-ip-per-browser-session)).
 
-For your own clients that pick providers, `POST /network/find-providers2` takes the same `"exit_class": "residential"` (Pro).
+For your own clients that pick providers, `POST /network/find-providers2` takes the same `"exit_class": "residential"` (Pro). Send the network credential or an API key with that request, as `"${AUTH[@]}"` does: it is answered for the network the credential names, and without one, or for a network not on Pro, it answers HTTP 200 with `error.upgrade_required` and no providers.
 
 ## Errors
 
