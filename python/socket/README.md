@@ -21,7 +21,7 @@ python main.py --mode dtls --target dtls.example:9001
 
 The program loads the urnetwork package first: a native library older than the package exits 78 with an `SDK version mismatch` line naming the missing function, instead of a traceback ([sdk_load.py](../integration/sdk_load.py), tested by `python3 -m unittest test_sdk_load` in `python/integration`).
 
-Set the Device environment variables below before live modes. The native package is `pip install urnetwork-sdk`. Before the socket package's first publication, build `make -C sdk/python package check-package`, then install its matching wheel before the remaining requirements. Python 3.10+ and a platform wheel for your OS/CPU are required. This example pins HTTPX 0.28.1 and HTTPcore 1.0.9 because their transport contracts are versioned independently.
+Set the Device environment variables below before live modes. The native package is `pip install urnetwork-sdk`. Before the socket package's first publication, build `make -C sdk/python package check-package`, then install its matching wheel before the remaining requirements. Python 3.10+ and a platform wheel for your OS/CPU are required. This example pins HTTPX 0.29.0 and HTTPcore 1.0.9 because their transport contracts are versioned independently.
 
 ## Replace HTTP connection creation
 
