@@ -27,7 +27,7 @@ The public crate downloads a version-pinned, checksum-verified native asset at *
 
 | Library | Integration |
 | --- | --- |
-| ureq **3.4.2, exact pin** | `Agent::with_parts(config, UrConnector(device), DeferredDNS)`. |
+| ureq **3.5.2, exact pin** | `Agent::with_parts(config, UrConnector(device), DeferredDNS)`. |
 | reqwest 0.13 blocking | Supply the Go proxy with `ClientBuilder::proxy`. |
 | `std::io` clients | Conn implements `Read` and `Write` for TCP; use `recv` / `send` for datagrams to retain empty-datagram semantics. |
 
