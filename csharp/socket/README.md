@@ -25,7 +25,7 @@ Before first publication, build `sdk/csharp`, then restore with `dotnet restore 
 | Library | Hook |
 | --- | --- |
 | .NET HttpClient | `SocketsHttpHandler.ConnectCallback` returns a `UrStream` around `Device.Dial("tcp", host_port)`. |
-| RestSharp 112.1 | Construct it with the configured HttpClient. |
+| RestSharp 114.1 | Construct it with the configured HttpClient. |
 | Raw socket-like I/O | Use `Device.Dial` / `Device.DialTls` and Conn directly; the numeric native handle is not `System.Net.Sockets.Socket.Handle`. |
 
 The HTTP handler receives the unresolved `DnsEndPoint` and passes its hostname to the Device. TLS, SNI, certificate checks and HTTP negotiation remain in HttpClient, layered on that stream. HTTP/2-or-lower is selected: HTTP/3 uses QUIC and cannot be intercepted through this stream callback.
