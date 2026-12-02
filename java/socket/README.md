@@ -26,7 +26,7 @@ Set the Device environment variables below for live requests. This is a **deskto
 
 | Library | Hook used by executable |
 | --- | --- |
-| OkHttp 5.3.2 | `OkHttpClient.Builder.socketFactory(new UrSocketFactory(device))`. |
+| OkHttp 5.5.1 | `OkHttpClient.Builder.socketFactory(new UrSocketFactory(device))`. |
 | Retrofit 3.0.0 | Supply that OkHttp client with `Retrofit.Builder.client(client)`. |
 | Apache HttpClient 5.5.1 classic | Register the plain and layered TLS connection factories in [ApacheExample.java](ApacheExample.java). |
 | JDK HttpClient | No general raw SocketFactory hook; use the Go CONNECT proxy if this client must be retained. |
