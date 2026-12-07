@@ -11,7 +11,7 @@
 
 See the [hosted proxy guide](../../HOSTED_PROXIES.md) for what unique exits are, the curl walkthrough, and errors.
 
-**Pro only.** A Pro network holds up to 1,000 active hosted proxies and creates up to 20 a minute. The program paces its creates to that rate, so 1,000 proxies take about 50 minutes.
+**Pro only.** A Pro network holds up to 20 active hosted proxies, or 1,000 on Pro (Founder), and creates up to 20 a minute. The program paces its creates to that rate, so on Pro (Founder) 1,000 proxies take about 50 minutes.
 
 ## Install and run
 
@@ -27,7 +27,7 @@ Node 24 runs the TypeScript directly.
 
 | Option | Meaning |
 | --- | --- |
-| `--count N` | proxies to create, at most 1,000 |
+| `--count N` | proxies to create, at most 1,000 (Pro holds 20 active proxies, Pro (Founder) 1,000) |
 | `--country CC` | a two-letter country for the exits; the default is best available |
 | `--replace auto\|manual` | on exit failure, `auto` (the default) assigns a new unique exit, while `manual` keeps the proxy on its exit until you rotate it |
 | `--rotate` | rotate the first proxy to a new unique exit (a proxy may rotate once a minute and 60 times a day) |
@@ -42,7 +42,7 @@ The program never prints a credential. It prints each proxy's client id, and its
 
 The program reads the server's flags on each refusal:
 - **`client_limit_exceeded` about the minute** (the create rate): it waits a minute and tries once more.
-- **`client_limit_exceeded` otherwise** (the cap of 1,000): it stops creating.
+- **`client_limit_exceeded` otherwise** (the cap of active proxies): it stops creating.
 - **`upgrade_required`** (not on Pro) and **`no_unique_supply`** (no unused exit IP in that location): it stops creating.
 - **A rotate refused with `rate_limited` or `no_unique_supply`:** it reports the refusal, and the proxy keeps its exit.
 
