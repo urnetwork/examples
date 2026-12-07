@@ -15,7 +15,7 @@ Runnable programs that do everything below:
 ## Plan and limits
 
 - **Pro only.** On a free network the create is refused with `error.upgrade_required`, and the proxy is not created.
-- **Caps:** a Pro network holds up to **1,000** active hosted proxies and creates up to **20 a minute**. Unique-exit proxies count toward the same cap and rate as any hosted proxy. A refused create uses neither.
+- **Caps:** a Pro network holds up to **20** active hosted proxies, or **1,000** on Pro (Founder), and creates up to **20 a minute**. Networks that subscribed to Pro before its cap went from 1,000 to 20 keep 1,000 as Pro (Founder). Unique-exit proxies count toward the same cap and rate as any hosted proxy. A refused create uses neither.
 - **Uniqueness:** an exit is unique within your network by its exact IPv4 address, or its IPv6 /64. It isn't exclusive: the unique-exit proxies of up to two other customers, and other URnetwork traffic, can use the same exit.
 - **Location:** a unique exit picks its own provider. Give a country, region, city, group or best available location, not one provider's `client_id`.
 - **Rotation:** a proxy may rotate once a minute and 60 times a day. A rotate never moves to an exit the proxy left in the last 24 hours. Rotates spend neither the proxy cap nor the create rate.
@@ -99,7 +99,7 @@ done
 for i in 1 2 3; do curl -sS -x "$(jq -r .proxy_config_result.https_proxy_url "proxy$i.json")" https://api.ipify.org; echo; done
 ```
 
-To create many, stay under 20 a minute: 1,000 proxies take about 50 minutes.
+To create many, stay under 20 a minute: on Pro (Founder), 1,000 proxies take about 50 minutes.
 
 **4. List your proxies and their exits.** Each listed client carries its `exit` beside `proxy_client`:
 
@@ -127,9 +127,9 @@ done
 
 ## When an exit fails
 
-- **`auto` (the default):** when a proxy's provider goes offline or fails its checks, the server assigns a new unique exit after a short grace. Meanwhile `state` is `replacing`, and `state_reason` says why. Afterwards `exit_id` and `exit_since` change. If no other unique exit is available yet, `state` is `no_supply`, and the proxy is retried automatically.
+- **`auto` (the default):** when a proxy's provider goes offline or fails its checks, the server assigns a new unique exit after a short grace, and `exit_id` and `exit_since` change. Until then the proxy still reports its old exit as `assigned`. Replacements are limited per hour: past the limit, `state` is `replacing` with `state_reason` `cap`, and the proxy is retried later. If no other unique exit is available yet, `state` is `no_supply`, and the proxy is retried automatically.
 - **`manual`:** for session-sticky work, add `"unique_exit_replace": "manual"` to `proxy_config`. A failed exit then waits in `replacing` until you rotate the proxy. `manual` doesn't block traffic: if the provider comes back, even on a different address, traffic flows through it again.
-- **`strict`:** `manual` that fails closed. The proxy carries traffic only while its exit has been confirmed, through the proxy's own tunnel, to answer from the address it was pinned to. See [Residential exits for browser sessions](#residential-exits-for-browser-sessions).
+- **`strict`:** `manual` that also stops traffic. The proxy checks, through its own tunnel, that its exit still answers from the address it was pinned to, and stops carrying traffic once a check finds the exit failing or on another address. See [Residential exits for browser sessions](#residential-exits-for-browser-sessions).
 
 ## Residential exits for browser sessions
 
@@ -139,18 +139,22 @@ Sites often limit sign-ins when an account's IP changes mid-session, or when it 
 | --- | --- |
 | `"exit_class": "residential"` | Every exit the proxy uses is on a consumer ISP (home broadband or mobile). With or without `unique_exit`. |
 | `"exit_location_ids": [...]` | With `unique_exit` only: the exit is drawn from any of up to 64 country, region or city location ids, in place of `initial_device_state`'s location, which is still required. |
-| `"unique_exit_replace": "strict"` | With `unique_exit`: the proxy carries traffic only while its exit answers from the address it was pinned to. |
+| `"unique_exit_replace": "strict"` | With `unique_exit`: the proxy stops carrying traffic when a check finds the exit failing or on another address. |
 
 **What counts as residential.** URnetwork classifies both addresses of a provider with its own IP database: the one the provider connects from, and the one its traffic leaves from, as URnetwork's exit check saw it in the last 24 hours. Both must be on a consumer ISP, and neither may be flagged as a VPN, proxy or Tor address. Without `unique_exit`, a residential proxy still spreads its connections over several residential exits, so its IP can change during a session.
 
 **No fallback.** A residential proxy never gets another kind of exit. With no residential exit free in the location, the create is refused and nothing is created (`no_residential_supply`, or `no_unique_supply` with `unique_exit`), and neither the cap nor the rate is spent. A running proxy that finds no residential exit has none, and its requests fail.
 
 **auto, manual and strict.** With `exit_class`:
-- `auto` replaces a failed exit after a short grace, with a new IP, and replaces an exit that stops counting as residential, or that answers from a new address, as soon as that's seen.
-- `manual` holds a failed exit (`replacing`, `state_reason` `manual`) until you rotate it, and doesn't block traffic.
-- `strict` holds it too, and blocks: while the exit is offline, unreachable, answering from another address or no longer residential, the proxy refuses new connections and ends open ones, and never sends them through another IP. It usually reopens on its own when the pinned address answers again (`state` back to `assigned`). Only a rotate moves it to a new exit.
+- `auto` replaces a failed exit after a short grace, with a new IP, and replaces an exit that stops counting as residential, or that answers from a new address, at the first check that finds it.
+- `manual` holds a failed exit (`replacing`, `state_reason` `manual`) until you rotate it, and doesn't block traffic: if the provider comes back, even on another address, traffic flows through it again. An exit that no longer counts as residential also keeps carrying traffic until you rotate it.
+- `strict` holds it too, and also stops traffic: once a check finds the exit offline, unreachable, answering from another address or no longer residential, the proxy refuses new connections and ends open ones. It starts again on its own only once the reason has cleared and a check finds the pinned address (`state` back to `assigned`). Only a rotate moves it to a new exit.
 
-**Strict in practice.** A strict proxy confirms its exit every minute, and at every 15-second check while it is closed. An address change is caught at the next confirm, so up to about a minute of traffic can leave from the new address before the proxy closes. A strict exit is held as soon as it fails, without the short grace that `auto` waits: it is `replacing`, with the failure as its `state_reason`, never `manual`, for example `offline`, `unreachable`, `ip_changed` (the exit answered from another address) or `exit_class` (it no longer counts as residential). A strict proxy carries traffic only while its exit is `assigned`. A new strict exit, after a create or a rotate, is `pending` and carries nothing until its first confirm, so retry a first request that fails.
+**Strict in practice.** A strict proxy checks its exit every 15 to 20 seconds while it carries traffic. After 10 minutes without traffic it checks once a minute, and when traffic starts again, the next check comes within about 20 seconds. While it is stopped, it checks every 15 to 20 seconds. An address change is caught at the next check: until then, traffic can leave from the new address, for up to about 20 seconds, or longer if the exit is slow to answer. Other failures, such as a failed quality check or an exit that no longer counts as residential, are found by URnetwork's regular checks of every exit, which can take much longer.
+
+A strict exit is held as soon as its failure is seen, without the short grace that `auto` waits. It shows `state` `replacing`, which can take a minute or two to appear, with the failure as its `state_reason`, never `manual`: for example `offline`, `unreachable`, `verdict` (a failed quality check), `ip_changed` (the exit answered from another address) or `exit_class` (it no longer counts as residential).
+
+After a create, a strict proxy carries nothing until its first confirm, and its exit is `pending` until then, so a first request may wait or fail: retry it after a few seconds. The same goes for the first request after a long pause. After a rotate, the old exit can still carry traffic for up to about 20 seconds; then the proxy moves, and carries nothing until it has confirmed the new exit, which is `pending` until then.
 
 ### Walkthrough
 
@@ -198,7 +202,7 @@ PROXY=$(jq -r .proxy_config_result.https_proxy_url profile1.json)
 for i in 1 2 3 4 5 6; do curl -sS -x "$PROXY" https://api.ipify.org && break; sleep 10; done; echo
 ```
 
-**4. Rotate an exit you don't want before you sign in**, with step 5 of the walkthrough above. The proxy moves at its next exit check (they run about every 15 seconds), and the new exit is residential too; check the IP again and sign in once it shows the new exit.
+**4. Rotate an exit you don't want before you sign in**, with step 5 of the walkthrough above. The proxy moves to the new exit within about 20 seconds, and the new exit is residential too: check the IP again, as in step 3, and sign in once it shows the new exit.
 
 **5. Watch the exit during the session.** If the proxy stops carrying traffic, its `exit` says why:
 
@@ -207,7 +211,7 @@ curl -sS "$API/network/proxies" -H "Authorization: Bearer $URNETWORK_ROOT_JWT" \
   | jq --arg id "$(jq -r .client_id profile1.json)" '.clients[] | select(.client_id == $id) | .exit'
 ```
 
-Wait for the pinned address to answer again (`offline`, `unreachable`, `ip_changed`), or rotate and sign in again from the new exit.
+Wait for its `state_reason` to clear, for example for the pinned address to answer again after `offline`, `unreachable` or `ip_changed`, or rotate and sign in again from the new exit.
 
 ### Best practice
 
@@ -225,7 +229,7 @@ For your own clients that pick providers, `POST /network/find-providers2` takes 
 A refusal is an `error` object with a `message` and flags, with HTTP status 200. Only a request that asks for x402 terms (`X-UR-X402: 1`) gets HTTP 402 with the terms for a Pro month instead of an `upgrade_required` refusal: x402 v2 in the `PAYMENT-REQUIRED` header, v1 in the body. x402 clients refuse a payment over $1 by default, so raise your client's per-payment cap to the price before it pays ([ur.io/agents.md](https://ur.io/agents.md) has the setting for each client). A client with a $1 per-payment cap it cannot raise can still buy data: `data_256gib`, 256 GiB for $0.75 at `POST /x402/purchase`, is the pack for clients with a $1 per-payment cap. It adds data only: it does not lift a limit that a Pro month lifts.
 
 When you create a proxy (`/network/auth-client`):
-- **`client_limit_exceeded: true`:** the cap of 1,000 active proxies, or the rate of 20 a minute. For the rate, wait a minute and try again.
+- **`client_limit_exceeded: true`:** the cap of active proxies (20, or 1,000 on Pro (Founder)), or the rate of 20 a minute. For the rate, wait a minute and try again.
 - **`no_unique_supply: true`:** no unused egress IP in that location right now; with `exit_class`, no unused residential one. Add locations, or try later.
 - **`no_residential_supply: true`:** `exit_class` without `unique_exit`, and no residential exit in that location right now. Try another location, or later.
 - **`upgrade_required: true`:** `unique_exit` or `exit_class` on a network that is not on Pro.

@@ -9,9 +9,9 @@
 // SOCKS5 URLs to an IP echo to show that the exits are distinct, optionally
 // rotates one proxy's exit, and removes the proxies again unless --keep.
 //
-// Unique exits are a Pro feature. A Pro network holds up to 1,000 active hosted
-// proxies and creates up to 20 a minute; this program paces its creates to that
-// rate. Each unique-exit proxy exits through one provider whose egress IP no
+// Unique exits are a Pro feature. A Pro network holds up to 20 active hosted
+// proxies, or 1,000 on Pro (Founder), and creates up to 20 a minute; this
+// program paces its creates to that rate. Each unique-exit proxy exits through one provider whose egress IP no
 // other active unique-exit proxy of the network uses. The API never returns the
 // exit IP itself: it reports the exit's location and an opaque `exit_id`, and
 // the IP is visible only through a request over the proxy, as below.
@@ -27,7 +27,8 @@ export const AUTH_CLIENT_PATH = "/network/auth-client";
 export const ROTATE_EXIT_PATH = "/network/proxy/rotate-exit";
 export const REMOVE_CLIENT_PATH = "/network/remove-client";
 
-// Pro plan limits on hosted proxies (server model/network_client_proxy_limit.go).
+// Pro plan limits on hosted proxies (server model/network_client_proxy_limit.go):
+// Pro holds 20 active proxies and Pro (Founder) 1,000, the most --count takes.
 export const PRO_ACTIVE_PROXY_CAP = 1000;
 export const PRO_CREATES_PER_MINUTE = 20;
 

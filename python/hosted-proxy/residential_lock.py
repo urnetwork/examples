@@ -12,11 +12,12 @@ Creates one Pro hosted proxy with:
   datacenter network, and never by fallback;
 - `proxy_config.unique_exit` with `exit_location_ids`: one exit, drawn from
   any of the given US states, unique within your network;
-- `unique_exit_replace: strict` (the default here): the proxy carries
-  traffic only while its exit answers from the address it was pinned to. It
-  fails closed while that exit is offline or answers from another address,
-  reopens on its own when the pinned address is back, and moves only when
-  you call rotate-exit.
+- `unique_exit_replace: strict` (the default here): the proxy checks through
+  its own tunnel that its exit still answers from the address it was pinned
+  to, every 15 to 20 seconds while it carries traffic. Once a check finds the
+  exit offline or answering from another address, it refuses connections,
+  starts again on its own once a check finds the pinned address, and moves
+  only when you call rotate-exit.
 
 Then it checks the exit IP through the proxy a few times (a strict proxy
 carries nothing until its first confirm, so the first check may wait), prints
@@ -198,7 +199,7 @@ def main(argv=None):
     parser.add_argument("--states", default="east",
                         help='"east" (the default) or a comma-separated list of US state names')
     parser.add_argument("--replace", choices=REPLACE_MODES, default="strict",
-                        help="strict (default) fails closed; manual holds; auto moves to a new exit")
+                        help="strict (default) stops traffic when a check finds the exit failing; manual holds; auto moves to a new exit")
     parser.add_argument("--checks", type=int, default=3, help="IP checks through the proxy")
     parser.add_argument("--echo-url", default=ue.DEFAULT_ECHO_URL, help="an IP echo reached through the proxy")
     parser.add_argument("--keep", action="store_true", help="keep the proxy instead of removing it")
