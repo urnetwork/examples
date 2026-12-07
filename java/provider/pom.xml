@@ -20,21 +20,21 @@
     <finalName>urnetwork-provider</finalName>
     <plugins>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version>
         <configuration><includes><include>*.java</include></includes></configuration>
       </plugin>
       <plugin>
         <!-- java -jar target/urnetwork-provider.jar finds the SDK and JNA in target/dependency -->
-        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.5.0</version>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version>
         <configuration><archive><manifest><mainClass>Main</mainClass><addClasspath>true</addClasspath><classpathPrefix>dependency/</classpathPrefix></manifest></archive></configuration>
       </plugin>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.7.0</version>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.11.0</version>
         <executions><execution><id>runtime-dependencies</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals><configuration><includeScope>runtime</includeScope></configuration></execution></executions>
       </plugin>
       <plugin>
         <!-- runs the packaged jar's self-test; -DskipTests skips it -->
-        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.8.0</version>
         <executions><execution><id>self-test</id><phase>package</phase><goals><goal>exec</goal></goals>
           <configuration>
             <executable>${java.home}/bin/java</executable>
