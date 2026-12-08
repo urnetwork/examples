@@ -723,7 +723,7 @@ static bool check_token_fetch(char *failure, size_t capacity) {
        UR_EMBED_EXIT_CONFIG},
       {{false, 409,
         "{\"error\":{\"code\":\"client_limit\",\"message\":\"the network is "
-        "at its client limit; see https://ur.io/services\"}}"},
+        "at its client limit; see https://ur.io/embed\"}}"},
        UR_EMBED_EXIT_CONFIG},
       {{false, 503, "{\"error\":{\"code\":\"busy\",\"message\":\"retry\"}}"},
        UR_EMBED_EXIT_FAILURE},

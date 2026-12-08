@@ -43,7 +43,7 @@ const DESCRIPTION: &str = "embed client";
 const DEVICE_SPEC: &str = "urnetwork-examples/rust-embed-server";
 /// The stderr line for a refusal at either client limit.
 const CLIENT_LIMIT_MESSAGE: &str =
-    "client limit reached: your network is at its client limit; see https://ur.io/services";
+    "client limit reached: your network is at its client limit; see https://ur.io/embed";
 /// The API's message for a client that was removed or deactivated after 30 days without connecting.
 const CLIENT_DOES_NOT_EXIST: &str = "Client does not exist.";
 /// The largest byte count a cap takes.
@@ -61,10 +61,10 @@ const ACL_UNSUPPORTED_MESSAGE: &str =
 const EMBED_NOT_ENABLED_MESSAGE: &str = "Embed isn't enabled for this network.";
 /// What `cap`, `usage`, `usage-all` and `acl` print for the refusal, with exit 78.
 const EMBED_NOT_ENABLED_LINE: &str =
-    "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services";
+    "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed";
 /// What `provision` prints on stderr when the client's default ACL group stays pending because
 /// Embed isn't enabled, with exit 0.
-const EMBED_PENDING_LINE: &str = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services";
+const EMBED_PENDING_LINE: &str = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed";
 const EMBED_UNSUPPORTED_MESSAGE: &str =
     "/network/embed answered 404: the server predates Embed enablement";
 const AUTH_CLIENT_PATH: &str = "/network/auth-client";

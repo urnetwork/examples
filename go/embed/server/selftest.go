@@ -1022,7 +1022,7 @@ func checkTokenServerLimits() error {
 		if err := expectAnswer(answer, http.StatusConflict, "client_limit"); err != nil {
 			return err
 		}
-		if !strings.Contains(answer.decoded.Error.Message, "https://ur.io/services") {
+		if !strings.Contains(answer.decoded.Error.Message, "https://ur.io/embed") {
 			return fmt.Errorf("the client limit answer does not point to the Services page: %s", answer.body)
 		}
 	}

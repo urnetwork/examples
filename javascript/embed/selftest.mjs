@@ -396,7 +396,7 @@ export async function checkTokenFetch() {
       [{status: 200, body: "not json"}, exitFailure, "an answer that is not JSON"],
       [{status: 401, body: '{"error":{"code":"unauthorized","message":"unknown session"}}'}, exitConfig, "401"],
       [{status: 409, body: '{"error":{"code":"installation_limit","message":"too many installations"}}'}, exitConfig, "409 installation_limit"],
-      [{status: 409, body: '{"error":{"code":"client_limit","message":"client limit; see https://ur.io/services"}}'}, exitConfig, "409 client_limit"],
+      [{status: 409, body: '{"error":{"code":"client_limit","message":"client limit; see https://ur.io/embed"}}'}, exitConfig, "409 client_limit"],
       [{status: 502, body: '{"error":{"code":"upstream","message":"api failed"}}'}, exitFailure, "502"],
       [{status: 503, body: '{"error":{"code":"busy","message":"retry"}}'}, exitFailure, "503"],
       [{status: 404, body: "404 page not found"}, exitFailure, "404"],

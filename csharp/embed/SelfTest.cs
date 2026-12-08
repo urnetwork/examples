@@ -406,7 +406,7 @@ internal static class SelfTest {
       (HttpStatusCode Status, string Body, int Exit, string Gui, string Says)[] answers = [
         (HttpStatusCode.Unauthorized, """{"error":{"code":"unauthorized","message":"unknown session"}}""", 78, "signed out", "unknown session"),
         (HttpStatusCode.Conflict, """{"error":{"code":"installation_limit","message":"too many installations"}}""", 78, "signed out", "too many installations"),
-        (HttpStatusCode.Conflict, """{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/services"}}""", 78, "signed out", "https://ur.io/services"),
+        (HttpStatusCode.Conflict, """{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/embed"}}""", 78, "signed out", "https://ur.io/embed"),
         (HttpStatusCode.Unauthorized, "", 78, "signed out", "refused"),
         (HttpStatusCode.InternalServerError, """{"error":{"code":"upstream","message":"upstream failed"}}""", 1, "stopped", "HTTP 500"),
         (HttpStatusCode.ServiceUnavailable, """{"error":{"code":"busy","message":"retry"}}""", 1, "stopped", "HTTP 503"),

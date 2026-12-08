@@ -76,7 +76,7 @@ public final class EmbedServer {
   static final String DEVICE_SPEC = "urnetwork-examples/java-embed-server";
   static final String CLIENT_DOES_NOT_EXIST = "Client does not exist.";
   static final String CLIENT_LIMIT_MESSAGE =
-      "client limit reached: your network is at its client limit; see https://ur.io/services";
+      "client limit reached: your network is at its client limit; see https://ur.io/embed";
   static final String AUTH_CLIENT_PATH = "/network/auth-client";
   static final String CAP_PATH = "/network/client-data-cap";
   static final String CAPS_PATH = "/network/client-data-caps";
@@ -91,11 +91,11 @@ public final class EmbedServer {
   static final String EMBED_NOT_ENABLED_MESSAGE = "Embed isn't enabled for this network.";
   // cap, usage, usage-all and acl print this for the refusal and exit 78
   static final String EMBED_NOT_ENABLED_LINE =
-      "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services";
+      "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed";
   // provision prints this on stderr when the client's default ACL group stays pending because
   // Embed isn't enabled, and exits 0
   static final String EMBED_PENDING_LINE =
-      "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services";
+      "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed";
   static final String EMBED_UNSUPPORTED_MESSAGE = "/network/embed answered 404: the server predates Embed enablement";
   static final String USAGE =
       "usage: provision <key> <client-jwt-file> | cap <key> [--monthly <bytes>|--monthly null] [--total <bytes>|--total null] [--reset-total] | usage <key> | usage-all | remove <key> | acl <key> default|isolated | status | --self-test";

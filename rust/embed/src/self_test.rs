@@ -879,7 +879,7 @@ pub fn check_token_fetch() -> CheckResult {
         (
             StandInAnswer::json(
                 409,
-                r#"{"error":{"code":"client_limit","message":"Your network is at its client limit; see https://ur.io/services"}}"#,
+                r#"{"error":{"code":"client_limit","message":"Your network is at its client limit; see https://ur.io/embed"}}"#,
             ),
             EXIT_CONFIG,
             true,

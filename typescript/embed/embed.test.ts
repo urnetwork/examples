@@ -247,7 +247,7 @@ test("a configuration error exits with 78 before the companion starts", async ()
 test("token server answers map to the exit codes before the companion starts", {skip: process.platform === "win32"}, async () => {
   const cases: [StandInReply, number][] = [
     [{status: 401, body: '{"error":{"code":"unauthorized","message":"unknown demo session"}}'}, 78],
-    [{status: 409, body: '{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/services"}}'}, 78],
+    [{status: 409, body: '{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/embed"}}'}, 78],
     [{status: 502, body: '{"error":{"code":"upstream","message":"the URnetwork API failed"}}'}, 1],
   ];
   for (const [tokenReply, exitCode] of cases) {

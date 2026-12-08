@@ -446,7 +446,7 @@ func checkTokenFetch() error {
 	}{
 		{answer: standIn{status: http.StatusUnauthorized, body: `{"error":{"code":"unauthorized","message":"missing or unknown session"}}`}, exitCode: exitConfig},
 		{answer: standIn{status: http.StatusConflict, body: `{"error":{"code":"installation_limit","message":"this user already has 5 installations"}}`}, exitCode: exitConfig},
-		{answer: standIn{status: http.StatusConflict, body: `{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/services"}}`}, exitCode: exitConfig},
+		{answer: standIn{status: http.StatusConflict, body: `{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/embed"}}`}, exitCode: exitConfig},
 		{answer: standIn{status: http.StatusBadGateway, body: `{"error":{"code":"upstream","message":"the URnetwork API failed"}}`}, exitCode: exitFailure},
 		{answer: standIn{status: http.StatusServiceUnavailable, body: `{"error":{"code":"busy","message":"retry"}}`}, exitCode: exitFailure},
 		{answer: standIn{status: http.StatusOK, body: `not json`}, exitCode: exitFailure},

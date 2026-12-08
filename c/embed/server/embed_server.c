@@ -55,7 +55,7 @@
   "/network/client-acl-group answered 404: the server predates ACL groups"
 #define CLIENT_LIMIT_TEXT                                                      \
   "client limit reached: your network is at its client limit; see "           \
-  "https://ur.io/services"
+  "https://ur.io/embed"
 /* The server refuses the data-cap and ACL-group routes with this message
  * while the team has not enabled Embed for the network (EMBED_CONTRACT.md,
  * "Embed enablement"); caps and groups set earlier stay enforced. */
@@ -63,12 +63,12 @@
 /* cap, usage, usage-all and acl print this for the refusal and exit 78 */
 #define EMBED_NOT_ENABLED_TEXT                                                 \
   "embed not enabled: Embed isn't enabled for this network; see "             \
-  "https://ur.io/services"
+  "https://ur.io/embed"
 /* provision prints this on stderr when the client's default ACL group stays
  * pending because Embed isn't enabled, and exits 0 */
 #define EMBED_PENDING_TEXT                                                     \
   "embed not enabled: the client's defaults stay pending until Embed is "     \
-  "enabled; see https://ur.io/services"
+  "enabled; see https://ur.io/embed"
 #define EMBED_UNSUPPORTED_TEXT                                                 \
   "/network/embed answered 404: the server predates Embed enablement"
 
