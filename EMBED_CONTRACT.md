@@ -44,6 +44,8 @@ Treat the root credential like a production database password: keep it in the ba
 
 Embedding URnetwork needs an **Embed plan**. Embed plans are sold through a review and a contract: [request one on the Services page](https://ur.io/services). Once the contract is in place, the URnetwork team enables Embed for your network.
 
+To start before the contract, ask for a free **Embed starter pack** on ur.io under [Account → Embed](https://ur.io/app/account/embed), signed in as the network. Anyone can request; the URnetwork team reviews each request. Once it is approved, the same page shows the offer and its terms: accept them there and the pack starts at once. Embed is enabled, with a client allowance of up to 100,000 monthly active users and the offer's monthly data, for at least 3 full months. Data amounts are decimal (1 TB is 10^12 bytes).
+
 Until then the network can still provision clients, because `POST /network/auth-client` is not gated, but the Embed routes refuse. `POST` and `GET /network/client-data-cap` (including an app reading its own caps with its client JWT), `GET /network/client-data-caps`, and `POST` and `GET /network/client-acl-group` answer 200 with:
 
 ```json
@@ -52,11 +54,44 @@ Until then the network can still provision clients, because `POST /network/auth-
 
 Caps and ACL groups that were set while Embed was enabled stay enforced if the team later disables it; only reading and changing them is refused.
 
-`GET /network/embed`, with the root credential only (a client JWT is refused), reads the network's state: whether Embed is enabled, the network's client limit, and the active clients that count toward it.
+`GET /network/embed`, with the root credential only (a client JWT is refused), reads the network's state: whether Embed is enabled, the network's client limit, and the active clients that count toward it, with where the network is in the starter pack flow.
 
 ```json
-{"enabled": true, "client_limit": 5000, "active_client_count": 1234}
+{
+  "enabled": true,
+  "client_limit": 100000,
+  "active_client_count": 1234,
+  "status": "active",
+  "request": {
+    "app_name": "Example App",
+    "website": "https://app.example",
+    "use_case": "Private browsing for the app's users.",
+    "expected_monthly_users": 40000,
+    "expected_monthly_bytes": 2000000000000,
+    "requested_at": "2026-12-08T10:00:00Z"
+  },
+  "offer": {
+    "client_limit": 100000,
+    "monthly_bytes": 10000000000000,
+    "months": 3,
+    "terms_version": "v1",
+    "terms_markdown": "# URnetwork Embed starter terms (v1)\n..."
+  },
+  "grant": {
+    "start_time": "2026-12-10T09:30:00Z",
+    "end_time": "2027-04-01T00:00:00Z",
+    "client_limit": 100000,
+    "monthly_bytes": 10000000000000,
+    "used_bytes_this_month": 123000000000,
+    "active_clients": 1234
+  },
+  "accepted_at": "2026-12-10T09:30:00Z"
+}
 ```
+
+- `status` is `none`, `requested` (the request is pending), `approved` (`offer` is set), `declined`, `active` (Embed is on; `grant` is set) or `ended` (the pack's term ended or Embed was disabled). A network the team enabled before the starter pack reads `active` with `grant` null.
+- `request`, `offer`, `grant` and `accepted_at` are null until they exist. `used_bytes_this_month` is what this month's grant has spent; the network's daily free data is spent before it each day. A term ends at the start of a UTC month and holds at least the offer's months in full.
+- The two starter pack calls take the network's sign-in token (a network JWT) only, never an API key: `POST /network/embed/request` with `{app_name, website, use_case, expected_monthly_users, expected_monthly_bytes}` answers `{"status": "requested"}` and edits the request while it is pending, and `POST /network/embed/accept` with `{"terms_version": "v1"}` (the offer's version) answers `{"status": "active", "grant": {...}}`. A refusal answers 200 with `error.message`, like the other Embed routes. The ur.io page makes both calls; a backend never needs to.
 
 ## Backend: provision clients
 
