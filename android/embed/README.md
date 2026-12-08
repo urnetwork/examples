@@ -102,7 +102,7 @@ curl -fsS -X POST "$API/network/remove-client" -H "Authorization: Bearer $URNETW
 
 Removing a client does not keep the user out: if the installation signs in again, the token server provisions a new client, so your service refuses that user's sign-in. Usage is accounted when transfer contracts settle, so the used counts lag live traffic and a client can pass a cap by up to the size of its open contracts.
 
-**The client limit.** A network can have 100 top-level clients by default: its active clients that have no parent and are not provider installs. A client stops counting when it is removed or after 30 days without connecting. Past the limit, provisioning answers `Client limit exceeded.` and the token server answers 409 `client_limit`. An **Embed plan** raises your network's limit: [request one on the Services page](https://ur.io/services).
+**The client limit.** A network can have 100 top-level clients by default: its active clients that have no parent and are not provider installs. A client stops counting when it is removed or after 30 days without connecting. Past the limit, provisioning answers `Client limit exceeded.` and the token server answers 409 `client_limit`. **Embed** raises your network's limit: [request it at ur.io/embed](https://ur.io/embed).
 
 ## Package
 

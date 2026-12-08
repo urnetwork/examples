@@ -59,7 +59,7 @@ curl -fsS -X POST "$API/network/remove-client" -H "Authorization: Bearer $URNETW
   -H 'Content-Type: application/json' --data '{"client_id": "<client id>"}'
 ```
 
-A cap of `0` pauses the installation until the cap changes. A network can have 100 top-level clients by default (active clients without a `source_client_id` that are not provider installs); past that, provisioning is refused with `Client limit exceeded.`, which the token server answers as `409 client_limit` and this app shows as `signed out` with the message. An **Embed plan** raises your network's limit: [request one on the Services page](https://ur.io/services).
+A cap of `0` pauses the installation until the cap changes. A network can have 100 top-level clients by default (active clients without a `source_client_id` that are not provider installs); past that, provisioning is refused with `Client limit exceeded.`, which the token server answers as `409 client_limit` and this app shows as `signed out` with the message. **Embed** raises your network's limit: [request it at ur.io/embed](https://ur.io/embed).
 
 ## Package
 
