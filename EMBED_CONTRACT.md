@@ -85,13 +85,29 @@ Caps and ACL groups that were set while Embed was enabled stay enforced if the t
     "used_bytes_this_month": 123000000000,
     "active_clients": 1234
   },
-  "accepted_at": "2026-12-10T09:30:00Z"
+  "accepted_at": "2026-12-10T09:30:00Z",
+  "request_again_at": null
 }
 ```
 
 - `status` is `none`, `requested` (the request is pending), `approved` (`offer` is set), `declined`, `active` (Embed is on; `grant` is set) or `ended` (the pack's term ended or Embed was disabled). A network the team enabled before the starter pack reads `active` with `grant` null.
 - `request`, `offer`, `grant` and `accepted_at` are null until they exist. `used_bytes_this_month` is what this month's grant has spent; the network's daily free data is spent before it each day. A term ends at the start of a UTC month and holds at least the offer's months in full.
-- The two starter pack calls take the network's sign-in token (a network JWT) only, never an API key: `POST /network/embed/request` with `{app_name, website, use_case, expected_monthly_users, expected_monthly_bytes}` answers `{"status": "requested"}` and edits the request while it is pending, and `POST /network/embed/accept` with `{"terms_version": "v1"}` (the offer's version) answers `{"status": "active", "grant": {...}}`. A refusal answers 200 with `error.message`, like the other Embed routes. The ur.io page makes both calls; a backend never needs to.
+- While active, `grant.client_limit` and `grant.active_clients` are authoritative; the top-level `client_limit` and `active_client_count` mirror them. `grant.end_time` is exclusive: the pack runs until, not through, that instant.
+- While `declined`, `request_again_at` is when the network may ask again, 30 days after the decline; it is null otherwise. A request from then on starts fresh, and the declined one is kept.
+- The two starter pack calls take the network's sign-in token (a network JWT) only, never an API key: `POST /network/embed/request` with `{app_name, website, use_case, expected_monthly_users, expected_monthly_bytes}` stores the request or edits it while it is pending, and `POST /network/embed/accept` with `{"terms_version": "v1"}` (the offer's version) starts the pack. Both answer the same body as `GET /network/embed`, refusals included. A refusal answers 200 with `error`, like the other Embed routes, whose `error.code` is stable (the `error.message` is for people and may change):
+
+  | `error.code` | When |
+  | --- | --- |
+  | `not_sign_in_token` | The call is not the network's sign-in token (an API key, a client JWT). |
+  | `invalid_field` | A request field is out of its bounds; `error.field` names it. |
+  | `decline_cooldown` | A declined network asks again before `request_again_at`. |
+  | `already_approved` | A request while the offer waits to be accepted. |
+  | `already_active` | A request or an acceptance while Embed is active. |
+  | `pack_ended` | A request after the starter pack ended. |
+  | `not_approved` | An acceptance without an approved offer. |
+  | `terms_outdated` | An acceptance of another terms version than the offer's. |
+
+  `GET /network/embed` refuses a client JWT with `not_network_token`. The ur.io page makes these calls; a backend never needs to.
 
 ## Backend: provision clients
 
