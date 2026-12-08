@@ -91,7 +91,7 @@ A success answers 200 with `{"client_id": "...", "by_client_jwt": "...", "data_c
 | 400 | `invalid_request` | Not JSON, a body over 4 KiB, or an `installation_id` that is not a lowercase UUID. |
 | 401 | `unauthorized` | A missing or unknown demo session. |
 | 409 | `installation_limit` | The user already has the most installations allowed. |
-| 409 | `client_limit` | URnetwork refused a new client for the network's client limit; an [Embed plan](https://ur.io/services) raises it. |
+| 409 | `client_limit` | URnetwork refused a new client for the network's client limit; [Embed](https://ur.io/embed) raises it. |
 | 502 | `upstream` | The URnetwork API failed, answered something invalid, or the default ACL group or caps could not be applied. |
 | 503 | `busy` | Another process holds the map lock; retry. |
 

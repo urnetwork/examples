@@ -85,7 +85,7 @@ Only your backend holds the root credential, `URNETWORK_ROOT_JWT`; for productio
 
 Caps belong to each installation's client: set them with the token server's defaults, its backend commands or a [backend tool](../../EMBED_CONTRACT.md#backend-tools). The monthly cap resets at 00:00 UTC on the first of the month; the running total only when your backend resets it; a cap of `0` pauses the installation. Usage is accounted when contracts settle, so a client can pass a cap by up to its open contracts. Removing a client makes the installation lose access at its next reconnect. The curl equivalents are in the contract: [provision](../../EMBED_CONTRACT.md#backend-provision-clients), [caps](../../EMBED_CONTRACT.md#backend-per-user-data-caps).
 
-**The client limit.** A network can have 100 active top-level clients by default; provider installs and child clients never count, and a client stops counting when it is removed or after 30 days without connecting. Past the limit the token server answers 409 `client_limit`, and the window shows `signed out` with the message. An **Embed plan** raises your network's limit: [request one on the Services page](https://ur.io/services).
+**The client limit.** A network can have 100 active top-level clients by default; provider installs and child clients never count, and a client stops counting when it is removed or after 30 days without connecting. Past the limit the token server answers 409 `client_limit`, and the window shows `signed out` with the message. **Embed** raises your network's limit: [request it at ur.io/embed](https://ur.io/embed).
 
 ## Configure the installation
 

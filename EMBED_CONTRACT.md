@@ -42,11 +42,11 @@ Treat the root credential like a production database password: keep it in the ba
 
 ## Embed enablement
 
-Embedding URnetwork needs an **Embed plan**. Embed plans are sold through a review and a contract: [request one on the Services page](https://ur.io/services). Once the contract is in place, the URnetwork team enables Embed for your network.
+Embedding URnetwork needs Embed enabled for your network. Request it at [ur.io/embed](https://ur.io/embed), signed in as the network: tell us your app's name, its website, how it will use URnetwork, and its expected monthly users and data. Anyone can request; the URnetwork team reviews each request. Once it is approved, the same page shows the offer and its terms: accept them there and the **Embed starter pack** starts at once. Embed is enabled, with a client allowance of up to 100,000 monthly active users and the offer's monthly data, for at least 3 full months. Data amounts are decimal (1 TB is 10^12 bytes). A declined network can request again at ur.io/embed 30 days after the decline.
 
-To start before the contract, ask for a free **Embed starter pack** on ur.io under [Account → Embed](https://ur.io/app/account/embed), signed in as the network. Anyone can request; the URnetwork team reviews each request. Once it is approved, the same page shows the offer and its terms: accept them there and the pack starts at once. Embed is enabled, with a client allowance of up to 100,000 monthly active users and the offer's monthly data, for at least 3 full months. Data amounts are decimal (1 TB is 10^12 bytes).
+For an Embed agreement beyond the starter pack, or when it ends, write to us from the [Services page](https://ur.io/services).
 
-Until then the network can still provision clients, because `POST /network/auth-client` is not gated, but the Embed routes refuse. `POST` and `GET /network/client-data-cap` (including an app reading its own caps with its client JWT), `GET /network/client-data-caps`, and `POST` and `GET /network/client-acl-group` answer 200 with:
+Until Embed is enabled, the network can still provision clients, because `POST /network/auth-client` is not gated, but the Embed routes refuse. `POST` and `GET /network/client-data-cap` (including an app reading its own caps with its client JWT), `GET /network/client-data-caps`, and `POST` and `GET /network/client-acl-group` answer 200 with:
 
 ```json
 {"error": {"message": "Embed isn't enabled for this network."}}
@@ -119,7 +119,7 @@ The backend provisions with `POST /network/auth-client` and the root credential,
 
 Check the HTTP result, the API error and both success fields, check that the JWT's `client_id` claim equals the answer's `client_id`, and refuse a new `client_id` that the map already assigns to another key. A refusal answers 200 with `error.message`. The description is visible to URnetwork, so do not put your users' identifiers in it; the map already links each client to its user.
 
-**The client limit.** A network can have 100 top-level clients by default. The limit counts the network's active clients that have no `source_client_id` and are not provider installs; child clients and provider installs never count. Creating a client past the limit is refused with `error.client_limit_exceeded` and the message `Client limit exceeded.` A client stops counting when it is removed or when it is deactivated after 30 days without connecting; an `isolated` client counts like any other. An **Embed plan** raises the network's limit: [request one on the Services page](https://ur.io/services). A refusal with `error.upgrade_required` is a different limit: the network's plan limit for concurrently connected top-level clients, which an upgrade lifts.
+**The client limit.** A network can have 100 top-level clients by default. The limit counts the network's active clients that have no `source_client_id` and are not provider installs; child clients and provider installs never count. Creating a client past the limit is refused with `error.client_limit_exceeded` and the message `Client limit exceeded.` A client stops counting when it is removed or when it is deactivated after 30 days without connecting; an `isolated` client counts like any other. **Embed** raises the network's limit: [request it at ur.io/embed](https://ur.io/embed). A refusal with `error.upgrade_required` is a different limit: the network's plan limit for concurrently connected top-level clients, which an upgrade lifts.
 
 With curl and jq:
 
@@ -231,8 +231,8 @@ curl -fsS -X POST "$API/network/client-acl-group" \
 | Monthly cap reached | `capped` with `monthly` until 00:00 UTC on the first | Raise or clear the monthly cap, or wait for the month. |
 | Running total reached | `capped` with `total`; no automatic reset | Raise or clear the cap, or send `reset_total`. |
 | Pause | A cap of `0` | Set the cap back. |
-| Before the team enables Embed | Provisioning works; the cap and ACL group routes answer the [refusal](#embed-enablement) | An [Embed plan](https://ur.io/services); the defaults stay pending and the next issue after Embed is enabled applies them. |
-| The network is at its client limit | Provisioning answers `Client limit exceeded.` | An [Embed plan](https://ur.io/services), or remove clients you no longer need. |
+| Before the team enables Embed | Provisioning works; the cap and ACL group routes answer the [refusal](#embed-enablement) | Request Embed at [ur.io/embed](https://ur.io/embed); the defaults stay pending and the next issue after Embed is enabled applies them. |
+| The network is at its client limit | Provisioning answers `Client limit exceeded.` | Request Embed at [ur.io/embed](https://ur.io/embed), or remove clients you no longer need. |
 | User deleted | — | Remove each installation's client and drop the mappings. |
 
 ## The token server
