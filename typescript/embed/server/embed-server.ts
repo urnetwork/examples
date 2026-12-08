@@ -50,7 +50,7 @@ const byteCountMax = 9223372036854775807n;
 
 const description = "embed client";
 const deviceSpec = "urnetwork-examples/typescript-embed-server";
-const clientLimitMessage = "client limit reached: your network is at its client limit; see https://ur.io/services";
+const clientLimitMessage = "client limit reached: your network is at its client limit; see https://ur.io/embed";
 const clientDoesNotExist = "Client does not exist.";
 const unmappedMessage = "no client is mapped for that key; run provision first";
 const aclUnsupportedMessage = "/network/client-acl-group answered 404: the server predates ACL groups";
@@ -59,10 +59,10 @@ const aclUnsupportedMessage = "/network/client-acl-group answered 404: the serve
 // enablement"); caps and groups set earlier stay enforced.
 const embedNotEnabledMessage = "Embed isn't enabled for this network.";
 // cap, usage, usage-all and acl print this for the refusal and exit 78
-const embedNotEnabledLine = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services";
+const embedNotEnabledLine = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed";
 // provision prints this on stderr when the client's default ACL group stays
 // pending because Embed isn't enabled, and exits 0
-const embedPendingLine = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services";
+const embedPendingLine = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed";
 const embedUnsupportedMessage = "/network/embed answered 404: the server predates Embed enablement";
 const aclPath = "/network/client-acl-group";
 const embedPath = "/network/embed";

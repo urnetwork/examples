@@ -407,7 +407,7 @@ final class SelfTest {
       Object[][] answers = {
           {401, "{\"error\":{\"code\":\"unauthorized\",\"message\":\"unknown session\"}}", 78, "signed out", "unknown session"},
           {409, "{\"error\":{\"code\":\"installation_limit\",\"message\":\"too many installations\"}}", 78, "signed out", "too many installations"},
-          {409, "{\"error\":{\"code\":\"client_limit\",\"message\":\"your network is at its client limit; see https://ur.io/services\"}}", 78, "signed out", "https://ur.io/services"},
+          {409, "{\"error\":{\"code\":\"client_limit\",\"message\":\"your network is at its client limit; see https://ur.io/embed\"}}", 78, "signed out", "https://ur.io/embed"},
           {401, "", 78, "signed out", "refused"},
           {500, "{\"error\":{\"code\":\"upstream\",\"message\":\"upstream failed\"}}", 1, "stopped", "HTTP 500"},
           {503, "{\"error\":{\"code\":\"busy\",\"message\":\"retry\"}}", 1, "stopped", "HTTP 503"},

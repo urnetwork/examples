@@ -44,7 +44,7 @@ let deviceSpec = "urnetwork-examples/swift-embed-server"
 let usageText =
   "usage: embed-server provision <key> <client-jwt-file> | cap <key> [--monthly <bytes>|null] [--total <bytes>|null] [--reset-total] | usage <key> | usage-all | remove <key> | acl <key> default|isolated | status | --self-test"
 let clientLimitText =
-  "client limit reached: your network is at its client limit; see https://ur.io/services"
+  "client limit reached: your network is at its client limit; see https://ur.io/embed"
 let clientGoneMessage = "Client does not exist."
 let unmappedText = "no client is mapped for that key; run provision first"
 let aclUnsupportedText = "/network/client-acl-group answered 404: the server predates ACL groups"
@@ -55,11 +55,11 @@ let rootRefused = "the API refused the root credential"
 /// "Embed enablement"); caps and groups set earlier stay enforced.
 let embedNotEnabledMessage = "Embed isn't enabled for this network."
 /// cap, usage, usage-all and acl print this for the refusal and exit 78.
-let embedNotEnabledText = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services"
+let embedNotEnabledText = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed"
 /// provision prints this on stderr when the client's default ACL group stays
 /// pending because Embed isn't enabled, and exits 0.
 let embedPendingText =
-  "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services"
+  "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed"
 let embedUnsupportedText = "/network/embed answered 404: the server predates Embed enablement"
 
 /// A failure with its exit code and its one stderr line.

@@ -235,7 +235,7 @@ internal static class Program {
   public const string DeviceSpec = "urnetwork-examples/csharp-embed-server";
   public const string ClientDoesNotExist = "Client does not exist.";
   public const string ClientLimitMessage =
-      "client limit reached: your network is at its client limit; see https://ur.io/services";
+      "client limit reached: your network is at its client limit; see https://ur.io/embed";
   public const string AuthClientPath = "/network/auth-client";
   public const string CapPath = "/network/client-data-cap";
   public const string CapsPath = "/network/client-data-caps";
@@ -250,11 +250,11 @@ internal static class Program {
   public const string EmbedNotEnabledMessage = "Embed isn't enabled for this network.";
   // cap, usage, usage-all and acl print this for the refusal and exit 78
   public const string EmbedNotEnabledLine =
-      "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services";
+      "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed";
   // provision prints this on stderr when the client's default ACL group stays
   // pending because Embed isn't enabled, and exits 0
   public const string EmbedPendingLine =
-      "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services";
+      "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed";
   public const string EmbedUnsupportedMessage = "/network/embed answered 404: the server predates Embed enablement";
   public const string Usage =
       "usage: provision <key> <client-jwt-file> | cap <key> [--monthly <bytes>|--monthly null] [--total <bytes>|--total null] [--reset-total] | usage <key> | usage-all | remove <key> | acl <key> default|isolated | status | --self-test";

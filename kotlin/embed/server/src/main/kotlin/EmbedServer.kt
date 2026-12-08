@@ -66,7 +66,7 @@ val json = ObjectMapper()
 const val description = "embed client"
 const val deviceSpec = "urnetwork-examples/kotlin-embed-server"
 const val clientDoesNotExist = "Client does not exist."
-const val clientLimitMessage = "client limit reached: your network is at its client limit; see https://ur.io/services"
+const val clientLimitMessage = "client limit reached: your network is at its client limit; see https://ur.io/embed"
 const val authClientPath = "/network/auth-client"
 const val capPath = "/network/client-data-cap"
 const val capsPath = "/network/client-data-caps"
@@ -82,12 +82,12 @@ const val aclUnsupportedMessage = "/network/client-acl-group answered 404: the s
 const val embedNotEnabledMessage = "Embed isn't enabled for this network."
 
 // cap, usage, usage-all and acl print this for the refusal and exit 78
-const val embedNotEnabledLine = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services"
+const val embedNotEnabledLine = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed"
 
 // provision prints this on stderr when the client's default ACL group stays pending because Embed
 // isn't enabled, and exits 0
 const val embedPendingLine =
-    "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services"
+    "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed"
 const val embedUnsupportedMessage = "/network/embed answered 404: the server predates Embed enablement"
 const val usage =
     "usage: provision <key> <client-jwt-file> | cap <key> [--monthly <bytes>|--monthly null] [--total <bytes>|--total null] [--reset-total] | usage <key> | usage-all | remove <key> | acl <key> default|isolated | status | --self-test"

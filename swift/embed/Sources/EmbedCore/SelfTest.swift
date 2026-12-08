@@ -534,7 +534,7 @@ public func checkTokenFetch() throws {
     (
       answer(
         409,
-        #"{"error":{"code":"client_limit","message":"the network is at its client limit; see https://ur.io/services"}}"#
+        #"{"error":{"code":"client_limit","message":"the network is at its client limit; see https://ur.io/embed"}}"#
       ), EmbedExitCode.config
     ),
     (answer(503, #"{"error":{"code":"busy","message":"retry"}}"#), EmbedExitCode.failure),

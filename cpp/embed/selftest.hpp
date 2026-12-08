@@ -453,7 +453,7 @@ inline void checkTokenFetch() {
         {HttpResponse{409, R"({"error":{"code":"installation_limit","message":"this user has 5 installations"}})"},
             exitConfig},
         {HttpResponse{409,
-             R"({"error":{"code":"client_limit","message":"the network is at its client limit; see https://ur.io/services"}})"},
+             R"({"error":{"code":"client_limit","message":"the network is at its client limit; see https://ur.io/embed"}})"},
             exitConfig},
         {HttpResponse{503, R"({"error":{"code":"busy","message":"retry"}})"}, exitFailure},
         {HttpResponse{500, ""}, exitFailure},

@@ -58,15 +58,15 @@ const defaultApiUrl = "https://api.bringyour.com"
 const usage = "usage: token-server [serve] | provision <key> <client-jwt-file> | cap <key> [--monthly <bytes>|null] [--total <bytes>|null] [--reset-total] | usage <key> | usage-all | remove <key> | acl <key> default|isolated | status | --self-test"
 
 // What every tool prints for a client limit refusal (either flag).
-const clientLimitMessage = "client limit reached: your network is at its client limit; see https://ur.io/services"
+const clientLimitMessage = "client limit reached: your network is at its client limit; see https://ur.io/embed"
 
 // What every tool prints for the Embed-not-enabled refusal from cap, usage,
 // usage-all and acl (EMBED_CONTRACT.md, "Embed enablement"); exit 78.
-const embedNotEnabledLine = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services"
+const embedNotEnabledLine = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed"
 
 // What provision prints on stderr when it succeeds but the client's default
 // ACL group or caps stay pending because Embed isn't enabled; exit 0.
-const embedPendingLine = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services"
+const embedPendingLine = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed"
 
 // The description and device spec that the commands send, as every language's
 // backend tool does. The token server's own requests use theirs

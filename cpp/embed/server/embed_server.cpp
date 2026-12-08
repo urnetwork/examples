@@ -55,18 +55,18 @@ const char* const usageText =
 const char* const unmappedText = "no client is mapped for that key; run provision first";
 const char* const aclUnsupportedText = "/network/client-acl-group answered 404: the server predates ACL groups";
 const char* const clientLimitText =
-    "client limit reached: your network is at its client limit; see https://ur.io/services";
+    "client limit reached: your network is at its client limit; see https://ur.io/embed";
 // The server refuses the data-cap and ACL-group routes with this message while
 // the team has not enabled Embed for the network (EMBED_CONTRACT.md, "Embed
 // enablement"); caps and groups set earlier stay enforced.
 const char* const embedNotEnabledMessage = "Embed isn't enabled for this network.";
 // cap, usage, usage-all and acl print this for the refusal and exit 78
 const char* const embedNotEnabledText =
-    "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services";
+    "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed";
 // provision prints this on stderr when the client's default ACL group stays
 // pending because Embed isn't enabled, and exits 0
 const char* const embedPendingText =
-    "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services";
+    "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed";
 const char* const embedUnsupportedText = "/network/embed answered 404: the server predates Embed enablement";
 const std::regex keys("user:[A-Za-z0-9][A-Za-z0-9_.:@-]{0,122}");
 const std::regex ids("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}");

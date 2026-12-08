@@ -272,7 +272,7 @@ func (self *tokenServer) clientToken(key string, userPrefix string) (*clientToke
 		// key keeps its pending defaults, and a request after the team enables
 		// Embed applies them
 		self.embedNotEnabledReport.Do(func() {
-			self.logf("Embed isn't enabled for this network: new clients' default ACL group and caps stay pending until it is; see https://ur.io/services")
+			self.logf("Embed isn't enabled for this network: new clients' default ACL group and caps stay pending until it is; see https://ur.io/embed")
 		})
 	}
 	// a failed read, including the Embed-not-enabled refusal, answers null
@@ -301,7 +301,7 @@ func writeIssueError(w http.ResponseWriter, err error) (int, string) {
 	case errors.As(err, &installationLimit):
 		return writeError(w, http.StatusConflict, "installation_limit", installationLimit.Error())
 	case isClientLimit(err):
-		return writeError(w, http.StatusConflict, "client_limit", "your network is at its client limit; see https://ur.io/services")
+		return writeError(w, http.StatusConflict, "client_limit", "your network is at its client limit; see https://ur.io/embed")
 	case errors.As(err, &upstream) || errors.As(err, &refusal) || errors.As(err, &caps) || errors.As(err, &acl):
 		return writeError(w, http.StatusBadGateway, "upstream", "the URnetwork API failed; retry later")
 	default:

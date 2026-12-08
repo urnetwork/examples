@@ -550,7 +550,7 @@ def check_token_fetch():
         for refused_answer, error_type in [
             ((401, {"error": {"code": "unauthorized", "message": "unknown session"}}), TokenServerRefused),
             ((409, {"error": {"code": "installation_limit", "message": "too many installations"}}), TokenServerRefused),
-            ((409, {"error": {"code": "client_limit", "message": "client limit; see https://ur.io/services"}}), TokenServerRefused),
+            ((409, {"error": {"code": "client_limit", "message": "client limit; see https://ur.io/embed"}}), TokenServerRefused),
             ((503, {"error": {"code": "busy", "message": "retry"}}), TokenServerError),
             ((502, {"error": {"code": "upstream", "message": "upstream failed"}}), TokenServerError),
             ((500, b"internal error"), TokenServerError),

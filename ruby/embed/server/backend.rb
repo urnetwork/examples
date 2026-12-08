@@ -59,7 +59,7 @@ module EmbedBackend
   BYTE_COUNT_PATTERN = /\A[0-9]{1,19}\z/.freeze
 
   CLIENT_DOES_NOT_EXIST = "Client does not exist."
-  CLIENT_LIMIT_MESSAGE = "client limit reached: your network is at its client limit; see https://ur.io/services"
+  CLIENT_LIMIT_MESSAGE = "client limit reached: your network is at its client limit; see https://ur.io/embed"
   UNMAPPED_MESSAGE = "no client is mapped for that key; run provision first"
   ACL_UNSUPPORTED_MESSAGE = "/network/client-acl-group answered 404: the server predates ACL groups"
   # The server refuses the data-cap and ACL-group routes with this message
@@ -67,10 +67,10 @@ module EmbedBackend
   # "Embed enablement"); caps and groups set earlier stay enforced.
   EMBED_NOT_ENABLED_MESSAGE = "Embed isn't enabled for this network."
   # cap, usage, usage-all and acl print this for the refusal and exit 78
-  EMBED_NOT_ENABLED_LINE = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/services"
+  EMBED_NOT_ENABLED_LINE = "embed not enabled: Embed isn't enabled for this network; see https://ur.io/embed"
   # provision prints this on stderr when the client's default ACL group stays
   # pending because Embed isn't enabled, and exits 0
-  EMBED_PENDING_LINE = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/services"
+  EMBED_PENDING_LINE = "embed not enabled: the client's defaults stay pending until Embed is enabled; see https://ur.io/embed"
   EMBED_UNSUPPORTED_MESSAGE = "/network/embed answered 404: the server predates Embed enablement"
 
   ACL_GROUP_DEFAULT = "default"

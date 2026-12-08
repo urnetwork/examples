@@ -235,7 +235,7 @@ class TokenFetchTest {
         val answers = listOf(
             StandInAnswer(401, errorBody("unauthorized", "unknown demo session")),
             StandInAnswer(409, errorBody("installation_limit", "the user already has 5 installations")),
-            StandInAnswer(409, errorBody("client_limit", "your network is at its client limit; see https://ur.io/services")),
+            StandInAnswer(409, errorBody("client_limit", "your network is at its client limit; see https://ur.io/embed")),
         )
         for (answer in answers) {
             StandInServer { answer }.use { server ->

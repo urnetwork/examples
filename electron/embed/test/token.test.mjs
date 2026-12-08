@@ -57,7 +57,7 @@ test("a token server answer is checked and saved as client.jwt", async t => {
     [{status: 200, body: JSON.stringify({client_id: clientB, by_client_jwt: jwtFor({client_id: clientA}), data_cap: null})}, false],
     [{status: 401, body: '{"error":{"code":"unauthorized","message":"unknown demo session"}}'}, true],
     [{status: 409, body: '{"error":{"code":"installation_limit","message":"too many installations"}}'}, true],
-    [{status: 409, body: '{"error":{"code":"client_limit","message":"see https://ur.io/services"}}'}, true],
+    [{status: 409, body: '{"error":{"code":"client_limit","message":"see https://ur.io/embed"}}'}, true],
     [{status: 502, body: '{"error":{"code":"upstream","message":"api failed"}}'}, false],
     [{status: 200, body: "not json"}, false],
   ]) {

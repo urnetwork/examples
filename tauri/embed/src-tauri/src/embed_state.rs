@@ -582,7 +582,7 @@ mod tests {
             ),
             (
                 409,
-                r#"{"error":{"code":"client_limit","message":"Your network is at its client limit; see https://ur.io/services"}}"#,
+                r#"{"error":{"code":"client_limit","message":"Your network is at its client limit; see https://ur.io/embed"}}"#,
                 true,
             ),
             (

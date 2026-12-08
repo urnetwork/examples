@@ -383,7 +383,7 @@ private fun checkTokenFetch() {
         val answers = listOf(
             Answer(401, """{"error":{"code":"unauthorized","message":"unknown session"}}""", 78, "signed out", "unknown session"),
             Answer(409, """{"error":{"code":"installation_limit","message":"too many installations"}}""", 78, "signed out", "too many installations"),
-            Answer(409, """{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/services"}}""", 78, "signed out", "https://ur.io/services"),
+            Answer(409, """{"error":{"code":"client_limit","message":"your network is at its client limit; see https://ur.io/embed"}}""", 78, "signed out", "https://ur.io/embed"),
             Answer(401, "", 78, "signed out", "refused"),
             Answer(500, """{"error":{"code":"upstream","message":"upstream failed"}}""", 1, "stopped", "HTTP 500"),
             Answer(503, """{"error":{"code":"busy","message":"retry"}}""", 1, "stopped", "HTTP 503"),
