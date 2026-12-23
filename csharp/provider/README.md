@@ -19,7 +19,7 @@ This .NET 8 console app runs a URnetwork provider inside your application on Win
 
 ## Build and self-test
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `URnetwork` isn't published on NuGet yet.
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use the .NET 8 SDK. The `URnetwork` package carries the native SDK library for each supported OS and architecture. `-p:UrSdkVersion=VERSION` selects another version of it. From `csharp/provider` on macOS and Linux:
 

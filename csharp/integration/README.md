@@ -6,7 +6,7 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `URnetwork` isn't published on NuGet yet.
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 The reusable bootstrap is [UrSession.cs](UrSession.cs). Use `using var session = new UrSession(connect: false)` for messages or the default constructor for sockets. The helper owns the Device and its manager; dispose connections and subscriptions before the session.
 

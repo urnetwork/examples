@@ -2,7 +2,15 @@
 
 The managed wrapper uses P/Invoke and SafeHandle over sdk/cgo. The NuGet package carries native runtime assets; consumers do not need Go.
 
-**Publication status:** `URnetwork` isn't published on NuGet yet. Build it locally as shown below.
+**Publication status:** published. `URnetwork` 2026.12.22 is on [NuGet](https://www.nuget.org/packages/URnetwork).
+
+## Install with the native package manager
+
+```sh
+dotnet add package URnetwork
+```
+
+Visual Studio's NuGet UI and Paket use the same public NuGet package. The examples pin the version as `UrSdkVersion` in their project files.
 
 ## GitHub and local builds
 
@@ -15,10 +23,10 @@ make -C sdk/csharp
 Then restore an example from the artifact directory before its first build:
 
 ```sh
-dotnet restore --source /absolute/path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json
+dotnet restore -p:UrSdkVersion=0.0.1-dev.0 --source /absolute/path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json
 ```
 
-The examples ask for the local package's version, `0.0.1-dev.0`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md). NuGet cannot use a Git URL as a package reference.
+Pass the same `UrSdkVersion` to `dotnet build`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md). NuGet cannot use a Git URL as a package reference.
 
 ## Supported platforms
 

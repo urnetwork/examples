@@ -6,7 +6,7 @@
 
 ## Install and run
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `URnetwork` isn't published on NuGet yet.
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use .NET 8+:
 

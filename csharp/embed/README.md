@@ -21,7 +21,7 @@ This .NET 8 console app embeds URnetwork in your own product on Windows, macOS a
 
 ## Build and self-test
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `URnetwork` isn't published on NuGet yet.
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use the .NET 8 SDK. `-p:UrSdkVersion=VERSION` selects another version of the SDK package. NuGet reuses a cached package version, so after rebuilding a local package delete `urnetwork/0.0.1-dev.0` under `~/.nuget/packages` (`%USERPROFILE%\.nuget\packages` on Windows) before you restore. From `csharp/embed` on macOS and Linux:
 
