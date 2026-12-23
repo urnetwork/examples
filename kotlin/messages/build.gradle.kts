@@ -1,6 +1,6 @@
 plugins { kotlin("jvm") version "2.2.20"; application }
 repositories { mavenLocal(); mavenCentral() }
-dependencies { implementation("io.ur:urnetwork-sdk:" + (findProperty("sdkVersion") ?: "0.0.1-dev.0")) }
+dependencies { implementation("io.ur:urnetwork:" + (findProperty("sdkVersion") ?: "0.0.1-dev.0")) }
 kotlin { jvmToolchain(21) }
 sourceSets.main {
     java.srcDirs("../integration/client", "../../java/messages")

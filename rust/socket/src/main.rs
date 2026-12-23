@@ -1,12 +1,12 @@
 mod session;
 mod ur_http;
 use std::{io::{self, Read, Write}, time::{Duration, SystemTime, UNIX_EPOCH}};
-use urnetwork_sdk::{native, take_string};
+use urnetwork::{native, take_string};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().collect();
     let mode = args.get(1).map(String::as_str).unwrap_or("ureq");
-    if mode == "--version" {println!("{}", urnetwork_sdk::version()?); return Ok(());}
+    if mode == "--version" {println!("{}", urnetwork::version()?); return Ok(());}
     if mode == "--new-id" {println!("{}", unsafe {take_string((native()?.urnet_new_id)()).unwrap()}); return Ok(());}
     let target = args.get(2).map(String::as_str).unwrap_or("https://example.com/");
     if mode == "reqwest" {

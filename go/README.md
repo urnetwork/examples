@@ -8,7 +8,7 @@ Go imports the base SDK directly; no CGo wrapper is necessary. The existing vers
 go get github.com/urnetwork/sdk/v2026@latest
 ```
 
-Pin a release with `go get github.com/urnetwork/sdk/v2026@v2026.9.14-1046068620`. Keep the import's major version aligned with its module tag.
+Pin a release with `go get github.com/urnetwork/sdk/v2026@v2026.11.28-1111314070`. Keep the import's major version aligned with its module tag.
 
 ## Supported platforms
 

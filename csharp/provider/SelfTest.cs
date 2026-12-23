@@ -2,7 +2,7 @@
 // the disclaimer, the status text, the providing state, the clients-served
 // count, the SDK's JSON values and the installation state files without a
 // network, credentials, a device or the native SDK runtime: nothing it runs
-// calls into URnetwork.SDK, so it passes even where the SDK library is
+// calls into URnetwork, so it passes even where the SDK library is
 // missing. The data is synthetic.
 using System.Security.Cryptography;
 using System.Text;

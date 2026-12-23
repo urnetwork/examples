@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
+
 The reusable bootstrap is [session.rs](session.rs). Both programs include this module by path. `Session::open_with_connect(false)` opens the messaging Device; `Session::open()` also selects a location for sockets. Stop Device work before the session is dropped.
 
-Use a Rust toolchain supporting edition 2024. The messages crate defaults to SDK `0.0.1-dev.0`; [Messages](../messages/README.md#build-and-check) shows a local crate patch for development before publication. From `rust/integration`, build and check the sibling client program:
+Use a Rust toolchain supporting edition 2024. [Messages](../messages/README.md#build-and-check) shows the crate patch for a local build. From `rust/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

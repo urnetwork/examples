@@ -9,7 +9,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using URnetwork.SDK;
+using URnetwork;
 
 /// One run of the provider. The constructor starts providing; Run shows the
 /// status until a stop; Dispose stops providing and releases the device, then

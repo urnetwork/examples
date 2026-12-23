@@ -1,6 +1,6 @@
 import axios, {AxiosError} from "axios";
-import wasmUrl from "@urnetwork/sdk/wasm/sdk.wasm?url";
-import wasmExecUrl from "@urnetwork/sdk/wasm/wasm_exec.js?url";
+import wasmUrl from "urnetwork/wasm/sdk.wasm?url";
+import wasmExecUrl from "urnetwork/wasm/wasm_exec.js?url";
 import {openDevice, directSocketEcho} from "../device.mjs";
 import {get} from "./http.mjs";
 

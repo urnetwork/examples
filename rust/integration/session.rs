@@ -1,5 +1,5 @@
 use std::{ffi::CString, io, sync::Arc};
-use urnetwork_sdk::{Device, Handle, native, take_string};
+use urnetwork::{Device, Handle, native, take_string};
 
 pub struct Session {
     pub device: Arc<Device>,

@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(urnetwork_c_embed LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
-find_package(urnetwork-sdk CONFIG REQUIRED)
+find_package(urnetwork CONFIG REQUIRED)
 find_package(CURL REQUIRED)
 find_package(Threads REQUIRED)
 add_executable(embed main.c session.c status.c state.c fetch.c http_curl.c json.c selftest.c)

@@ -18,7 +18,7 @@
 //! - [`id`]: canonical ids, parsed and made without the native runtime.
 //!
 //! Only [`session`] and [`version`] load the native runtime, from `URNETWORK_SDK_LIBRARY` or the
-//! runtime that the `urnetwork-sdk` crate embeds.
+//! runtime that the `urnetwork` crate embeds.
 
 pub mod caps;
 pub mod config;
@@ -66,5 +66,5 @@ impl Error for ConfigError {}
 /// The SDK version of the native runtime. Loads the runtime, so it also checks that the library
 /// loads.
 pub fn version() -> std::io::Result<String> {
-    urnetwork_sdk::version()
+    urnetwork::version()
 }

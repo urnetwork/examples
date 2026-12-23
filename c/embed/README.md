@@ -45,7 +45,7 @@ On Windows, in PowerShell, with Visual Studio and libcurl from vcpkg:
 
 ```powershell
 vcpkg install curl:x64-windows
-cmake -S . -B build -DCMAKE_PREFIX_PATH=C:\path\to\urnetwork-sdk -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake
+cmake -S . -B build -DCMAKE_PREFIX_PATH=C:\path\to\urnetwork -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake
 cmake --build build --config Release
 ctest --test-dir build -C Release
 .\build\Release\embed.exe --self-test

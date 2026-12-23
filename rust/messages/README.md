@@ -6,7 +6,9 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use a Rust toolchain supporting edition 2024. The crate defaults to SDK `0.0.1-dev.0`; select an API-capable release in Cargo.toml or use the local development patch below. Run from `rust/messages`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
+
+Use a Rust toolchain supporting edition 2024. Run from `rust/messages`:
 
 ```sh
 cargo build
@@ -16,10 +18,10 @@ cargo run -- --version
 
 `--self-test` checks the golden vectors and malformed-frame rejection without client credentials or live networking. `--version` reports the SDK version; bindings with native runtime assets also check that they load. Dependency/build steps may download packages.
 
-To use the prepared local SDK crate before publication, apply the same Cargo configuration to build and run commands:
+For a [local build](../README.md#github-and-local-builds), apply the same Cargo configuration to build and run commands:
 
 ```sh
-cargo run --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust/dist/project"' -- --self-test
+cargo run --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"' -- --self-test
 ```
 
 ## Live two-terminal demo
@@ -49,7 +51,7 @@ Incoming bytes and retained source identity are copied before the native callbac
 
 ## Custom protobuf messages
 
-Your own protocol runs on its own subprotocol ID beside URMS; [Subprotocols](../../SUBPROTOCOLS.md) covers choosing the ID, the peer query, receive lifetime, versioning and acknowledgements. The `Device` wrapper has no subprotocol methods, so Rust calls the C ABI through `urnetwork_sdk::native()`, as [main.rs](src/main.rs) does: `urnet_device_local_enable_subprotocol`, `urnet_device_local_query_subprotocols`, `urnet_device_local_send_subprotocol_bytes`, `urnet_sub_close` with `urnet_release`, and `urnet_device_local_disable_subprotocol`. `urnet_device_local_subprotocol_stats` returns the counters as JSON (read it with `take_string`), and `urnet_device_local_subprotocol_received_count` one ID's count.
+Your own protocol runs on its own subprotocol ID beside URMS; [Subprotocols](../../SUBPROTOCOLS.md) covers choosing the ID, the peer query, receive lifetime, versioning and acknowledgements. The `Device` wrapper has no subprotocol methods, so Rust calls the C ABI through `urnetwork::native()`, as [main.rs](src/main.rs) does: `urnet_device_local_enable_subprotocol`, `urnet_device_local_query_subprotocols`, `urnet_device_local_send_subprotocol_bytes`, `urnet_sub_close` with `urnet_release`, and `urnet_device_local_disable_subprotocol`. `urnet_device_local_subprotocol_stats` returns the counters as JSON (read it with `take_string`), and `urnet_device_local_subprotocol_received_count` one ID's count.
 
 This sketch carries [notes.proto](../../go/messages/subprotocol/notes.proto) on subprotocol 4097 with prost. Add `prost` to the dependencies and `prost-build` at the same version to the build dependencies, and compile the schema in `build.rs`. prost-build runs `protoc` and does not tell Cargo about the schema, so the script names it for rebuilds:
 
@@ -71,7 +73,7 @@ mod notes {
 use notes::{Ack, Envelope, Note, envelope::Kind};
 use prost::Message;
 use std::ffi::CString;
-use urnetwork_sdk::native;
+use urnetwork::native;
 
 const NOTES: i64 = 4097;
 const MAX_MESSAGE_BYTES: usize = 4608;

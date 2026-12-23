@@ -2,25 +2,35 @@
 
 The managed wrapper uses P/Invoke and SafeHandle over sdk/cgo. The NuGet package carries native runtime assets; consumers do not need Go.
 
-**Publication status:** not yet published: the `URnetwork.SDK` NuGet package. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
+**Publication status:** published. `URnetwork` 2026.12.22 is on [NuGet](https://www.nuget.org/packages/URnetwork).
 
 ## Install with the native package manager
 
 ```sh
-dotnet add package URnetwork.SDK
+dotnet add package URnetwork
 ```
 
-Visual Studio's NuGet UI and Paket use the same public NuGet package. Pin with `dotnet add package URnetwork.SDK --version <version>`.
+Visual Studio's NuGet UI and Paket use the same public NuGet package. The examples pin the version as `UrSdkVersion` in their project files.
 
-Use `dotnet add package URnetwork.SDK --prerelease` for preview releases.
+## GitHub and local builds
+
+```sh
+git clone https://github.com/urnetwork/sdk
+make -C sdk/csharp init
+make -C sdk/csharp
+```
+
+Then restore an example from the artifact directory before its first build:
+
+```sh
+dotnet restore -p:UrSdkVersion=0.0.1-dev.0 --source /absolute/path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json
+```
+
+Pass the same `UrSdkVersion` to `dotnet build`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md). NuGet cannot use a Git URL as a package reference.
 
 ## Supported platforms
 
 The binding targets .NET 8+ on desktop. Only OS/architecture RIDs present in the package are supported. Native AOT, trimming, single-file publishing and mobile require separate validation.
-
-## GitHub and local builds
-
-NuGet cannot use a Git URL as a package reference. Clone sdk, run `make -C sdk/csharp`, then install the .nupkg from sdk/csharp/dist/artifacts as a local NuGet source.
 
 ## Examples
 

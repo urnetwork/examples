@@ -6,6 +6,8 @@
 
 ## Install and run
 
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [PyPI](https://pypi.org/project/urnetwork/). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
@@ -21,7 +23,7 @@ python main.py --mode dtls --target dtls.example:9001
 
 The program loads the urnetwork package first: a native library older than the package exits 78 with an `SDK version mismatch` line naming the missing function, instead of a traceback ([sdk_load.py](../integration/sdk_load.py), tested by `python3 -m unittest test_sdk_load` in `python/integration`).
 
-Set the Device environment variables below before live modes. The SDK isn't on PyPI yet, and the PyPI package `urnetwork-sdk` isn't ours: don't install it. Build `make -C sdk/python package check-package`, then install its matching wheel before the remaining requirements. Python 3.10+ and a platform wheel for your OS/CPU are required. This example pins HTTPX 0.29.0 and HTTPcore 1.0.9 because their transport contracts are versioned independently.
+Set the Device environment variables below before live modes. Python 3.10+ and a platform wheel for your OS/CPU are required. This example pins HTTPX 0.29.0 and HTTPcore 1.0.9 because their transport contracts are versioned independently.
 
 ## Replace HTTP connection creation
 

@@ -364,21 +364,21 @@ The self-test needs no credentials and no network. It checks the allocator rules
 | Platform | How the SDK is added and pinned | Binding | Native runtime |
 | --- | --- | --- | --- |
 | Go | `go get github.com/urnetwork/sdk/v2026@<version>`; the module tag is the pin | The Go SDK, in process | Pure Go; every desktop target cross-compiles from any host. |
-| C | vcpkg or Conan `urnetwork-sdk`, pinned by port or recipe version | The C ABI, `urnetwork_sdk.h` | Ship the URnetworkSdk shared library with the app. |
+| C | vcpkg or Conan `urnetwork`, pinned by port or recipe version | The C ABI, `urnetwork_sdk.h` | Ship the URnetworkSdk shared library with the app. |
 | C++ | The same package; `urnetwork_sdk.hpp` (C++17 and nlohmann/json) | The C ABI | As C. |
-| C# | NuGet `URnetwork.SDK` (`--version <version>`) | P/Invoke over the C ABI | The package carries the runtime for each RID. |
-| Java | Maven `io.ur:urnetwork-sdk:<version>` | JNA over the C ABI | The JAR bundles the runtime. |
-| Kotlin | The same JAR, `io.ur:urnetwork-sdk:<version>` | JNA over the C ABI | As Java. |
-| Python | The wheel built from the SDK source, not on PyPI yet; `import urnetwork` | ctypes over the C ABI | Platform wheels carry the library. |
-| Ruby | `gem install urnetwork-sdk -v <version>` | FFI over the C ABI | Platform gems carry the runtime. |
-| Rust | `cargo add urnetwork-sdk@<version>` | The C ABI through the crate | The crate embeds a checksum-verified runtime at build time. |
+| C# | NuGet `URnetwork`, pinned in the project file | P/Invoke over the C ABI | The package carries the runtime for each RID. |
+| Java | Maven `io.ur:urnetwork`, pinned in the POM | JNA over the C ABI | The JAR bundles the runtime. |
+| Kotlin | The same JAR, `io.ur:urnetwork` | JNA over the C ABI | As Java. |
+| Python | PyPI `urnetwork`, pinned in `requirements.txt`; `import urnetwork` | ctypes over the C ABI | Platform wheels carry the library. |
+| Ruby | RubyGems `urnetwork`, pinned in the Gemfile | FFI over the C ABI | Platform gems carry the runtime. |
+| Rust | crates.io `urnetwork`, pinned in `Cargo.toml` | The C ABI through the crate | The crate embeds a checksum-verified runtime at build time. |
 | Swift | The C ABI header and library through a SwiftPM C module on macOS, Linux and Windows; Apple app targets may use the gomobile XCFramework package instead | The C ABI, or gomobile on Apple | Ship the library; the XCFramework carries its own. |
 | JavaScript, TypeScript | The [native companion](javascript/integration/companion/README.md) in [embed mode](#javascript-and-typescript), a Go binary built with the Go SDK and started as a child process | A side-service process | Ship one companion binary per OS and architecture. |
 | Electron | The same companion, started by the main process | A side-service process | `bin/<platform>-<arch>/` next to the app. |
-| Tauri | The `urnetwork-sdk` crate in the Rust core, in process | The C ABI through the crate | As Rust. |
-| Android | `implementation("io.ur:urnetwork-sdk-android:<version>")`, package `com.bringyour.sdk` | gomobile | The AAR carries arm64-v8a, armeabi-v7a and x86_64 libraries. |
+| Tauri | The `urnetwork` crate in the Rust core, in process | The C ABI through the crate | As Rust. |
+| Android | Maven `io.ur:urnetwork-android`, pinned in the Gradle file; package `com.bringyour.sdk` | gomobile | The AAR carries arm64-v8a, armeabi-v7a and x86_64 libraries. |
 
-Some package coordinates are awaiting their first publication; each [installation guide](README.md) gives the local build path.
+[packages.json](packages.json) lists which of these packages are published, with their versions. Each [installation guide](README.md) also gives the local build.
 
 **Secrets at rest.** The examples keep `client.jwt` in the private [installation state](#installation-state), protected by the operating system's user isolation. A production app may also encrypt it with the platform's secret store: the Keychain on Apple platforms, the Android Keystore, DPAPI on Windows, the Secret Service (libsecret) on Linux, or Electron's `safeStorage`. Either way the client JWT is a bearer secret: never print, log or back it up.
 
@@ -559,7 +559,7 @@ Electron cannot run the SDK's native Device in the renderer. The main process ob
 
 ### Tauri
 
-Tauri runs the Device in its Rust core with the `urnetwork-sdk` crate through the C ABI, in process: no sidecar. The embed core (state, token fetch, status rules and the session) is the library of the Rust embed example in `rust/embed`, so the console app and this app share one tested core. Tauri commands start and stop; a status event feeds the web view. Keep the state in a private `embed` directory inside the local app data directory, named after the app's identifier.
+Tauri runs the Device in its Rust core with the `urnetwork` crate through the C ABI, in process: no sidecar. The embed core (state, token fetch, status rules and the session) is the library of the Rust embed example in `rust/embed`, so the console app and this app share one tested core. Tauri commands start and stop; a status event feeds the web view. Keep the state in a private `embed` directory inside the local app data directory, named after the app's identifier.
 
 ### Android
 

@@ -8,7 +8,7 @@ use std::{
     sync::mpsc::{self, SyncSender},
     time::{Duration, Instant},
 };
-use urnetwork_sdk::{native, take_string};
+use urnetwork::{native, take_string};
 enum Event {
     Message(String, Vec<u8>),
     Peers(Option<String>),
@@ -99,7 +99,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     if args == ["--version"] {
-        println!("{}", urnetwork_sdk::version()?);
+        println!("{}", urnetwork::version()?);
         return Ok(());
     }
     if args.is_empty()

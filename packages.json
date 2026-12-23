@@ -1,0 +1,171 @@
+{
+  "packages": [
+    {
+      "manager": "pypi",
+      "registry": "PyPI",
+      "name": "urnetwork",
+      "version": "2026.12.22",
+      "live": true,
+      "page": "https://pypi.org/project/urnetwork/",
+      "install": "pip install urnetwork",
+      "pin_until_live": "0.0.1.dev0",
+      "proof": {
+        "urnetwork-2026.12.22-py3-none-macosx_14_0_arm64.whl": "sha256:3eef084321d96c0978189a3138872c3fb0e1d724c6c4bcf6582143505b62ed12",
+        "urnetwork-2026.12.22-py3-none-macosx_14_0_x86_64.whl": "sha256:827af675333bdda910169fda4ec7aea1d9ef0ff4bbd3e7cac7ffa1a78f1debca",
+        "urnetwork-2026.12.22-py3-none-manylinux_2_35_aarch64.whl": "sha256:4f0fe63c36e8f97ec44e6810e964eb58dd0ad4ebbc8fe174f3dace3d0ff7fb06",
+        "urnetwork-2026.12.22-py3-none-manylinux_2_35_x86_64.whl": "sha256:03f468381fafd0acf2830627a476ce8b6f7c02ff6bcaf97390e51f859fca1d0f",
+        "urnetwork-2026.12.22-py3-none-win_amd64.whl": "sha256:76fc7abe92be0990d53a9f0800f5baf615d9eabe76e0f3355d2e243640860fdc",
+        "urnetwork-2026.12.22-py3-none-win_arm64.whl": "sha256:0548973d9b2b8cc40506b058b007a838d4debd9fd9f687e24fc253248d8bfaae"
+      }
+    },
+    {
+      "manager": "rubygems",
+      "registry": "RubyGems",
+      "name": "urnetwork",
+      "version": "2026.12.22",
+      "live": true,
+      "page": "https://rubygems.org/gems/urnetwork",
+      "install": "gem install urnetwork",
+      "pin_until_live": "0.0.1.pre.dev.0",
+      "proof": {
+        "urnetwork-2026.12.22-aarch64-linux.gem": "sha256:73fe4d752625b92ce0c9a20cab9f44c69f4f5153e38037a354e12bd704979d12",
+        "urnetwork-2026.12.22-aarch64-mingw-ucrt.gem": "sha256:ef0aad8a2c8f3ef05ecf0ffb0d87b4f8dd30f24d45ac69ef1d69521ad0ad4432",
+        "urnetwork-2026.12.22-arm64-darwin.gem": "sha256:3f52333ec8af71f9c5aab22908d48b65458e71befcf7c008b0bde84bf0826523",
+        "urnetwork-2026.12.22-x64-mingw-ucrt.gem": "sha256:c61422e401c96b888878f4098bbdd080fda5097d6976aa6150d63054c0e05586",
+        "urnetwork-2026.12.22-x86_64-darwin.gem": "sha256:3c65909372567df74238e3eb3c6f937fd62e48c625b76ed256ff88638aa335ea",
+        "urnetwork-2026.12.22-x86_64-linux.gem": "sha256:f644ec78120aaa360b69beba974ed67ded84f4226697b540790c95535fdcf04b"
+      }
+    },
+    {
+      "manager": "crates",
+      "registry": "crates.io",
+      "name": "urnetwork",
+      "version": "2026.12.22",
+      "live": false,
+      "page": "https://crates.io/crates/urnetwork",
+      "install": "cargo add urnetwork",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {}
+    },
+    {
+      "manager": "npm",
+      "registry": "npm",
+      "name": "urnetwork",
+      "version": "2026.12.22-1131888770",
+      "live": true,
+      "page": "https://www.npmjs.com/package/urnetwork",
+      "install": "npm install urnetwork",
+      "pin_until_live": "npm:@urnetwork/sdk@2026.12.22-1131888770",
+      "proof": {
+        "urnetwork-2026.12.22-1131888770.tgz": "sha512-hCgUregGqIQu68tgk+pyH/FVoaM16ckvdVa7FSWTVb+uW6f9wIu/2PAJ/qCZvWN3XpbqLHWGmH2Mq71//DOIag=="
+      }
+    },
+    {
+      "manager": "npm",
+      "registry": "npm",
+      "name": "@urnetwork/sdk",
+      "version": "2026.12.22-1131888770",
+      "live": true,
+      "page": "https://www.npmjs.com/package/@urnetwork/sdk",
+      "install": "npm install urnetwork@npm:@urnetwork/sdk@{version}",
+      "proof": {
+        "sdk-2026.12.22-1131888770.tgz": "sha512-LD+ZHr2y6M0S1U/MguY4BONKRuK2zuDTUKu6QvuHIas1sZzNSPV//l9meoSV/Cuxs8UJsFuUjjWY6+CK/nqX/g=="
+      }
+    },
+    {
+      "manager": "nuget",
+      "registry": "NuGet",
+      "name": "URnetwork",
+      "version": "2026.12.22",
+      "live": true,
+      "page": "https://www.nuget.org/packages/URnetwork",
+      "install": "dotnet add package URnetwork",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {
+        "owner": "URnetwork",
+        "urnetwork.2026.12.22.nupkg": "sha512-/7z59bN8rWvrBq1glUssEGzOqYLhFGS8iGY2dBU1IotrS/qysdgqmcsz13RFDL0XDNCVGPPjbddzKGQdOz+QBg=="
+      }
+    },
+    {
+      "manager": "maven",
+      "registry": "Maven Central",
+      "name": "io.ur:urnetwork",
+      "version": "2026.12.22",
+      "live": false,
+      "page": "https://central.sonatype.com/artifact/io.ur/urnetwork",
+      "install": "implementation(\"io.ur:urnetwork:{version}\")",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {}
+    },
+    {
+      "manager": "maven",
+      "registry": "Maven Central",
+      "name": "io.ur:urnetwork-android",
+      "version": "2026.12.22",
+      "live": false,
+      "page": "https://central.sonatype.com/artifact/io.ur/urnetwork-android",
+      "install": "implementation(\"io.ur:urnetwork-android:{version}\")",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {}
+    },
+    {
+      "manager": "conan",
+      "registry": "our Conan remote",
+      "name": "urnetwork",
+      "version": "2026.12.22",
+      "live": false,
+      "page": "https://urnetwork.jfrog.io/artifactory/api/conan/conan-local",
+      "install": "conan install --requires=urnetwork/{version} --build=missing",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {}
+    },
+    {
+      "manager": "vcpkg",
+      "registry": "our vcpkg registry",
+      "name": "urnetwork",
+      "version": "2026.12.22",
+      "live": false,
+      "page": "https://github.com/urnetwork/vcpkg-registry",
+      "install": "vcpkg add port urnetwork",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {}
+    },
+    {
+      "manager": "swiftpm",
+      "registry": "GitHub",
+      "name": "https://github.com/urnetwork/sdk-swift",
+      "version": "2026.12.22",
+      "live": false,
+      "page": "https://github.com/urnetwork/sdk-swift",
+      "install": ".package(url: \"https://github.com/urnetwork/sdk-swift\", exact: \"{version}\")",
+      "pin_until_live": "0.0.1-dev.0",
+      "proof": {}
+    },
+    {
+      "manager": "go",
+      "registry": "Go module proxy",
+      "name": "github.com/urnetwork/sdk/v2026",
+      "version": "v2026.11.28-1111314070",
+      "live": true,
+      "page": "https://pkg.go.dev/github.com/urnetwork/sdk/v2026",
+      "install": "go get github.com/urnetwork/sdk/v2026@{version}",
+      "proof": {
+        "module": "h1:UdmFVn9OzsZ2S72/cDzwmAt7LOOEivrE/DqHXncMONM="
+      },
+      "earlier": [
+        {
+          "version": "v2026.10.30-1086064830",
+          "proof": {
+            "module": "h1:e0oM7gEltAV9ObLHqx7Nb2W/a6xiGyLOdBX7H2jXnws="
+          }
+        }
+      ]
+    }
+  ],
+  "strangers": [
+    {
+      "manager": "pypi",
+      "name": "urnetwork-sdk"
+    }
+  ]
+}

@@ -6,16 +6,18 @@
 
 ## Install and run
 
-Use JDK 21+, Gradle 8.13+, and the published `io.ur:urnetwork-sdk` version:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
+
+Use JDK 21+ and Gradle 8.13+:
 
 ```sh
-gradle -PsdkVersion=<socket-release-version> run --args=--version
-gradle -PsdkVersion=<socket-release-version> run --args=--new-id
-gradle -PsdkVersion=<socket-release-version> run --args='https://example.com/'
-gradle -PsdkVersion=<socket-release-version> run --args='udp echo.example:9000'
+gradle run --args=--version
+gradle run --args=--new-id
+gradle run --args='https://example.com/'
+gradle run --args='udp echo.example:9000'
 ```
 
-Before first publication, install the JAR/POM built by `sdk/java` into Maven Local as described in the [Java guide](../../java/socket/README.md). This Gradle project checks Maven Local before Central. Set the Device variables below for live requests. The default local package version is `0.0.1-dev.0`.
+Add `-PsdkVersion=VERSION` to each Gradle command to select another version of the SDK package. This Gradle project checks Maven Local before Central. Set the Device variables below for live requests.
 
 ## Replace HTTP connection creation
 

@@ -6,7 +6,9 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use Gradle and JDK 21; the build selects Kotlin 2.2.20. It compiles [client/UrSession.java](../integration/client/UrSession.java), [UrMessages.java](../../java/messages/UrMessages.java) and [MessageCodec.java](../../java/messages/MessageCodec.java), so keep the adjacent Java directory. Install the matching SDK in Maven Local or add `-PsdkVersion=VERSION` to each Gradle command; the default is `0.0.1-dev.0`. Run from `kotlin/messages`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
+
+Use Gradle and JDK 21; the build selects Kotlin 2.2.20. It compiles [client/UrSession.java](../integration/client/UrSession.java), [UrMessages.java](../../java/messages/UrMessages.java) and [MessageCodec.java](../../java/messages/MessageCodec.java), so keep the adjacent Java directory. Add `-PsdkVersion=VERSION` to each Gradle command to select another version of the SDK package. Run from `kotlin/messages`:
 
 ```sh
 gradle --console=plain build

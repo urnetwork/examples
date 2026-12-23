@@ -8,7 +8,7 @@
     "start": "node main.mjs"
   },
   "dependencies": {
-    "@urnetwork/sdk": "file:../../../sdk/js"
+    "urnetwork": "2026.12.22-1131888770"
   },
   "engines": {
     "node": ">=24"

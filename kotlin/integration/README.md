@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
+
 The reusable bootstrap is [client/UrSession.java](client/UrSession.java). The Kotlin programs share this JVM helper through their Gradle Java source sets. Use `UrSession(false)` for messages or `UrSession()` for sockets, and close the session after its subscriptions and connections.
 
-Gradle and JDK 21 are required. The build selects Kotlin 2.2.20. The messages target also compiles [UrMessages.java](../../java/messages/UrMessages.java) and [MessageCodec.java](../../java/messages/MessageCodec.java); keep the adjacent Java directory. It defaults `sdkVersion` to `0.0.1-dev.0`; install the matching SDK in Maven Local or pass `-PsdkVersion=VERSION`. From `kotlin/integration`, build and check the sibling client program:
+Gradle and JDK 21 are required. The build selects Kotlin 2.2.20. The messages target also compiles [UrMessages.java](../../java/messages/UrMessages.java) and [MessageCodec.java](../../java/messages/MessageCodec.java); keep the adjacent Java directory. From `kotlin/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

@@ -2,7 +2,7 @@
 // status texts and rules, the data fields, the cap object, the client JWT
 // claim, the token fetch against a stand-in server, the cap read and the
 // installation state without a network, credentials, a device or the native
-// SDK runtime: nothing it runs calls into URnetwork.SDK, so it passes even
+// SDK runtime: nothing it runs calls into URnetwork, so it passes even
 // where the SDK library is missing. The data is synthetic.
 using System.Net;
 using System.Text;

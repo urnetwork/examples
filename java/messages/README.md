@@ -6,7 +6,9 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use JDK 17+ and Maven. The POM compiles the shared integration helper and defaults `urnetwork.sdk.version` to `0.0.1-dev.0`. Install the matching local SDK or add `-Durnetwork.sdk.version=VERSION` to each Maven command to select an API-capable release. Run from `java/messages`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
+
+Use JDK 17+ and Maven. The POM compiles the shared integration helper. Add `-Durnetwork.sdk.version=VERSION` to each Maven command to select another version of the SDK package. Run from `java/messages`:
 
 ```sh
 mvn -q compile

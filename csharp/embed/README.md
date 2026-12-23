@@ -2,7 +2,7 @@
 
 [Installation](../README.md) · [Integration](../integration/README.md) · [Sockets](../socket/README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](README.md)
 
-This .NET 8 console app embeds URnetwork in your own product on Windows, macOS and Linux. It obtains its installation's scoped client JWT from your backend, starts the SDK's local Device with it, and shows the connection and the installation's data caps. The Device carries only your app's own traffic: the app uses no VPN APIs and does not provide. It follows the [embed contract](../../EMBED_CONTRACT.md) and the [Go reference](../../go/embed/README.md), through the `URnetwork.SDK` managed wrapper over the SDK's C ABI. Its backend half, [server/](server/), provisions one client per user installation and sets each client's data caps.
+This .NET 8 console app embeds URnetwork in your own product on Windows, macOS and Linux. It obtains its installation's scoped client JWT from your backend, starts the SDK's local Device with it, and shows the connection and the installation's data caps. The Device carries only your app's own traffic: the app uses no VPN APIs and does not provide. It follows the [embed contract](../../EMBED_CONTRACT.md) and the [Go reference](../../go/embed/README.md), through the `URnetwork` managed wrapper over the SDK's C ABI. Its backend half, [server/](server/), provisions one client per user installation and sets each client's data caps.
 
 ## Files
 
@@ -15,16 +15,17 @@ This .NET 8 console app embeds URnetwork in your own product on Windows, macOS a
 | [Caps.cs](Caps.cs) | The cap object and the cap read with the client JWT. |
 | [State.cs](State.cs) | The private installation state directory and the settings. |
 | [SelfTest.cs](SelfTest.cs) | Credential-free self-test. |
-| [EmbedExample.csproj](EmbedExample.csproj) | .NET 8 project; `UrSdkVersion` selects the `URnetwork.SDK` package. |
+| [EmbedExample.csproj](EmbedExample.csproj) | .NET 8 project; `UrSdkVersion` selects the `URnetwork` package. |
 | [server/Program.cs](server/Program.cs) | The backend tool: `provision`, `cap`, `usage`, `usage-all`, `remove`. |
 | [server/SelfTest.cs](server/SelfTest.cs) | The backend tool's credential-free self-test, against a stand-in API. |
 
 ## Build and self-test
 
-Use the .NET 8 SDK. The app needs the first SDK release after sdk `c638dfa8`, which adds the client limit status, or a local package built from sdk main: in an SDK checkout run `make -C sdk/csharp`, then restore from its artifact directory. The project defaults `UrSdkVersion` to `0.0.1-dev.0`, the local package; build with `-p:UrSdkVersion=VERSION` for a release. NuGet reuses a cached package version, so after rebuilding the local package delete `urnetwork.sdk/0.0.1-dev.0` under `~/.nuget/packages` (`%USERPROFILE%\.nuget\packages` on Windows) before you restore. From `csharp/embed` on macOS and Linux:
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
+Use the .NET 8 SDK. `-p:UrSdkVersion=VERSION` selects another version of the SDK package. NuGet reuses a cached package version, so after rebuilding a local package delete `urnetwork/0.0.1-dev.0` under `~/.nuget/packages` (`%USERPROFILE%\.nuget\packages` on Windows) before you restore. From `csharp/embed` on macOS and Linux:
 
 ```sh
-dotnet restore --source /absolute/path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json
 dotnet build
 dotnet run --no-build -- --self-test
 dotnet run --no-build -- --licenses > licenses.json
@@ -34,7 +35,6 @@ dotnet run --no-build -- --version
 On Windows, in PowerShell:
 
 ```powershell
-dotnet restore --source C:\path\to\sdk\csharp\dist\artifacts --source https://api.nuget.org/v3/index.json
 dotnet build
 dotnet run --no-build -- --self-test
 dotnet run --no-build -- --licenses > licenses.json
@@ -109,7 +109,7 @@ A network can have 100 active top-level clients by default; each embedded instal
 
 ## Package
 
-The `URnetwork.SDK` NuGet package carries the native SDK library for each supported OS and architecture. Publish the app for each runtime identifier; the output in `bin/Release/net8.0/<rid>/publish/` holds `EmbedExample` (`EmbedExample.exe` on Windows) with the SDK library beside it. Any host builds every runtime identifier the package carries:
+The `URnetwork` NuGet package carries the native SDK library for each supported OS and architecture. Publish the app for each runtime identifier; the output in `bin/Release/net8.0/<rid>/publish/` holds `EmbedExample` (`EmbedExample.exe` on Windows) with the SDK library beside it. Any host builds every runtime identifier the package carries:
 
 ```sh
 dotnet publish -c Release -r osx-arm64 --self-contained true    # macOS on Apple silicon

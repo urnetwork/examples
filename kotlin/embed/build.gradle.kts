@@ -9,7 +9,7 @@ plugins {
 repositories { mavenLocal(); mavenCentral() }
 dependencies {
     // the version of a local SDK build; select a release with -PsdkVersion
-    implementation("io.ur:urnetwork-sdk:" + (findProperty("sdkVersion") ?: "0.0.1-dev.0"))
+    implementation("io.ur:urnetwork:" + (findProperty("sdkVersion") ?: "0.0.1-dev.0"))
     // JSON elements only; no serialization compiler plugin
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 }

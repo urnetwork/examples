@@ -107,10 +107,10 @@ Device listeners never decode, so parse failures on the Device path are the appl
 | C | `urnet_device_local_enable_subprotocol`, `_disable_subprotocol`, `_enabled_subprotocols`, `_query_subprotocols`, `_send_subprotocol_bytes`, `_subprotocol_received_count` and `_subprotocol_stats`, the callbacks `urnet_subprotocol_cb` and `urnet_subprotocols_query_cb` (which receives the IDs as a JSON array), and `URNET_SUBPROTOCOL_RESERVED_LIMIT`. Close a subscription with `urnet_sub_close`, then `urnet_release`. |
 | C++ | `urnet::DeviceLocal::enableSubprotocol`, `disableSubprotocol`, `enabledSubprotocols`, `querySubprotocols`, `sendSubprotocolBytes`, `subprotocolReceivedCount` and `subprotocolStats` in `urnetwork_sdk.hpp`. The returned `urnet::Sub` closes on destruction. |
 | Java, Kotlin (JVM) | The C ABI through JNA: `Sdk.raw` (`io.ur.sdk.Raw`) and `Raw.urnet_subprotocol_cb`. The `Sdk.Device` wrapper has no subprotocol methods. |
-| C# | The C ABI: `URnetwork.SDK.Raw`. The `Device` wrapper has no subprotocol methods. |
+| C# | The C ABI: `URnetwork.Raw`. The `Device` wrapper has no subprotocol methods. |
 | Python | The C ABI: `urnetwork.raw`, with the callback types in `urnetwork._raw`. The `urnetwork.Device` wrapper has no subprotocol methods. |
 | Ruby | The C ABI: `URnetwork::Raw`. The `URnetwork::Device` wrapper has no subprotocol methods. |
-| Rust | The C ABI: `urnetwork_sdk::native()` returns `raw::Raw`. The `Device` wrapper has no subprotocol methods. |
+| Rust | The C ABI: `urnetwork::native()` returns `raw::Raw`. The `Device` wrapper has no subprotocol methods. |
 | JavaScript, TypeScript | `device.enableSubprotocol(id, listener)` resolves to a `SubprotocolSubscription` with `send`, `querySubprotocols`, `close` and `closed`, through the [native companion](javascript/integration/companion/README.md) only. There is no disable-all, enabled list, received count or stats, and hosted proxy devices reject subprotocols. |
 
 ## Go programs with a connect client

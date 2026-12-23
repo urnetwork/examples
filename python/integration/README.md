@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [PyPI](https://pypi.org/project/urnetwork/). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
 The reusable bootstrap is [client.py](client.py). Use `with local_device(connect=False) as device:` for messages or the default `local_device()` for sockets. The context manager keeps native owners alive and closes the Device before the manager.
 
-Python 3.10+ is required for the SDK. The SDK isn't on PyPI yet: build its wheel with `make -C sdk/python package` and install it. See [Messages](../messages/README.md#build-and-check). From `python/integration`, build and check the sibling client program:
+Python 3.10+ is required for the SDK. See [Messages](../messages/README.md#build-and-check). From `python/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

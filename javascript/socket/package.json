@@ -11,7 +11,7 @@
     "test:browser": "node --test browser/runtime.test.mjs"
   },
   "dependencies": {
-    "@urnetwork/sdk": "nightly",
+    "urnetwork": "2026.12.22-1131888770",
     "axios": "^1.21.1",
     "undici": "^8.14.0"
   },

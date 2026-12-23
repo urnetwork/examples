@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><UrSdkVersion Condition="'$(UrSdkVersion)' == ''">0.0.1-dev.0</UrSdkVersion></PropertyGroup>
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><UrSdkVersion Condition="'$(UrSdkVersion)' == ''">2026.12.22</UrSdkVersion></PropertyGroup>
   <ItemGroup>
     <Compile Include="../integration/UrSession.cs" Link="UrSession.cs" />
-    <PackageReference Include="URnetwork.SDK" Version="$(UrSdkVersion)" />
+    <PackageReference Include="URnetwork" Version="$(UrSdkVersion)" />
     <PackageReference Include="RestSharp" Version="114.1.0" />
   </ItemGroup>
 </Project>

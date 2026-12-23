@@ -2,23 +2,31 @@
 
 Ruby uses FFI over sdk/cgo. Platform gems contain the SDK runtime and depend on the ffi gem. Use blocks or explicit close for handle ownership.
 
-**Publication status:** not yet published: the `urnetwork-sdk` gem. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22.pre.1105365180`.
+**Publication status:** published. `urnetwork` 2026.12.22 is on [RubyGems](https://rubygems.org/gems/urnetwork).
 
 ## Install with the native package manager
 
 ```sh
-gem install urnetwork-sdk
+gem install urnetwork
 ```
 
-Bundler: `gem "urnetwork-sdk"` in the Gemfile, then `bundle install`. Ruby code loads it with `require "urnetwork"`. Pin with `gem install urnetwork-sdk -v <version>`; nightlies require `--pre`.
+Bundler: `gem "urnetwork"` in the Gemfile, then `bundle install`. Ruby code loads it with `require "urnetwork"`. The examples pin the version in their Gemfiles.
+
+## GitHub and local builds
+
+```sh
+git clone https://github.com/urnetwork/sdk
+SDK_PACKAGE_VERSION=2026.12.22 make -C sdk/ruby
+gem install sdk/ruby/dist/artifacts/*.gem
+```
+
+`SDK_PACKAGE_VERSION` gives your build the version that the examples pin. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
+
+Bundler supports `gem "urnetwork", git: "https://github.com/urnetwork/sdk", ref: "<commit>", glob: "ruby/*.gemspec"` after preparing the native runtime in the checkout. Bare gem install does not accept Git dependencies.
 
 ## Supported platforms
 
 The wrapper supports Ruby 2.6+ syntax; supported engines and native platforms require release qualification. Match the gem's CPU/OS and the documented Linux libc floor.
-
-## GitHub and local builds
-
-Bundler supports `gem "urnetwork-sdk", git: "https://github.com/urnetwork/sdk", ref: "<commit>", glob: "ruby/*.gemspec"` after preparing the native runtime in the checkout. Bare gem install does not accept Git dependencies. `make -C sdk/ruby` builds installable platform gems.
 
 ## Examples
 

@@ -1,4 +1,4 @@
-import type { SocketDevice, TCPSocket, UDPSocket } from "@urnetwork/sdk";
+import type { SocketDevice, TCPSocket, UDPSocket } from "urnetwork";
 
 /** Use the same constructor signatures as browser Direct Sockets. */
 export async function directSocketEcho(

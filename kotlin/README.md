@@ -2,23 +2,21 @@
 
 Kotlin/JVM consumes sdk/java; sdk/kotlin/Makefile delegates to it. Android uses gomobile. There is no separate Kotlin/Native or Kotlin Multiplatform runtime.
 
-**Publication status:** not yet published: `io.ur:urnetwork-sdk` on Maven Central. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
+**Publication status:** `io.ur:urnetwork` isn't published on Maven Central yet. Build it locally as shown below. Desktop Java and Kotlin share one JAR. Android uses [its own package](../android/README.md).
 
-## Install with the native package manager
+## GitHub and local builds
 
-```kotlin
-implementation("io.ur:urnetwork-sdk:<version>")
+```sh
+git clone https://github.com/urnetwork/sdk
+make -C sdk/kotlin
+mvn install:install-file -Dfile=sdk/java/dist/artifacts/urnetwork-0.0.1-dev.0.jar -DpomFile=sdk/java/dist/artifacts/urnetwork-0.0.1-dev.0.pom
 ```
 
-For Android use `implementation("io.ur:urnetwork-sdk-android:<version>")`. Add `mavenCentral()` to Gradle repositories. Desktop Java and Kotlin share one JAR.
+This puts `io.ur:urnetwork:0.0.1-dev.0` in Maven Local, which the examples search before Maven Central. The examples ask for that version. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
 
 ## Supported platforms
 
 JVM and Android support follows the Java guide. Run blocking socket calls on Dispatchers.IO, and close the socket to cancel an in-progress native read.
-
-## GitHub and local builds
-
-Clone sdk and run `make -C sdk/kotlin` (desktop) or `make -C sdk/kotlin package-android` (already-built AAR). Consume the staged Maven artifacts locally.
 
 ## Examples
 

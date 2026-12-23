@@ -6,10 +6,9 @@
 
 ## Install and run
 
-SwiftPM resolves the SDK from its distribution repository, `https://github.com/urnetwork/sdk-swift`. Select the first socket-capable version:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `sdk-swift` isn't published on GitHub yet.
 
 ```sh
-export URNETWORK_SDK_VERSION='<socket-release-version>'
 swift run SocketExample --version
 swift run SocketExample --new-id
 swift run SocketExample tls example.com:443
@@ -19,7 +18,7 @@ swift run SocketExample urlsession https://example.com/
 swift run SocketExample alamofire https://example.com/
 ```
 
-Before the distribution repository's first publication, set `URNETWORK_XCFRAMEWORK` to the absolute path of a freshly built `URnetworkSdk.xcframework`, for example `export URNETWORK_XCFRAMEWORK='/absolute/path/to/URnetworkSdk.xcframework'`. The shared [integration package](../integration/Package.swift) converts that path for SwiftPM; relative paths resolve from `swift/integration`. Both sockets and messages use its [UrSession](../integration/Sources/URExampleIntegration/UrSession.swift) helper. The SDK's existing `sdk/build` Makefile builds the Apple artifact; an older framework without `openSocket` is insufficient.
+For a local build, set `URNETWORK_XCFRAMEWORK` to the absolute path of a freshly built `URnetworkSdk.xcframework`, for example `export URNETWORK_XCFRAMEWORK='/absolute/path/to/URnetworkSdk.xcframework'`. The shared [integration package](../integration/Package.swift) converts that path for SwiftPM; relative paths resolve from `swift/integration`. Both sockets and messages use its [UrSession](../integration/Sources/URExampleIntegration/UrSession.swift) helper. The SDK's existing `sdk/build` Makefile builds the Apple artifact; an older framework without `openSocket` is insufficient.
 
 Set the Device variables below for raw modes. The executable's minimum macOS version is 14 because the proxy example uses `ProxyConfiguration`. SDK sockets themselves retain the Apple SDK's iOS 16 / macOS 13.5 baseline. iOS apps can reuse the portable socket calls on a worker queue; they need their normal app lifecycle/bootstrap code.
 
@@ -36,7 +35,7 @@ URLSession has no public arbitrary byte-stream/socket factory. `URLProtocol` cus
 
 `ProxyConfiguration` requires iOS 17 / macOS 14. An iOS app needs a reachable proxy process/service or an in-app proxy implementation; the desktop companion is not automatically present on a phone. Direct SDK socket calls do not need that companion.
 
-The static Go runtime links the system `resolv` library. The SwiftPM/CocoaPods package carries that dependency; direct XCFramework/Carthage consumers must link it too. Portable reads/writes block: keep them off a UI thread. `SocketRead.eof` is distinct from an empty data value.
+The static Go runtime links the system `resolv` library. The SwiftPM package carries that dependency; direct XCFramework/Carthage consumers must link it too. Portable reads/writes block: keep them off a UI thread. `SocketRead.eof` is distinct from an empty data value.
 
 Sources checked September 14, 2026: [URLSession proxyConfigurations](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/proxyconfigurations), [ProxyConfiguration](https://developer.apple.com/documentation/network/proxyconfiguration/init(httpconnectproxy:tlsoptions:)), [URLProtocol registration](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/protocolclasses), [Alamofire Session](https://alamofire.github.io/Alamofire/Classes/Session.html).
 

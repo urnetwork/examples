@@ -8,7 +8,7 @@
 # handles, returned strings and callbacks, without a device, network or
 # credentials. With the ffi gem the stand-in returns real FFI pointers;
 # without it the tests supply the two FFI pieces session.rb uses. When the
-# gem's bindings can be found (the installed urnetwork-sdk gem, or
+# gem's bindings can be found (the installed urnetwork gem, or
 # URNETWORK_SDK_RUBY_DIR naming an sdk checkout's sdk/ruby), every C ABI call
 # is also checked against the gem's attach_function declarations.
 #
@@ -65,7 +65,7 @@ module Bindings
     dir = ENV.fetch("URNETWORK_SDK_RUBY_DIR", nil)
     candidates << File.join(dir, "lib", "urnetwork", "raw.rb") if dir
     begin
-      candidates << File.join(Gem::Specification.find_by_name("urnetwork-sdk").gem_dir, "lib", "urnetwork", "raw.rb")
+      candidates << File.join(Gem::Specification.find_by_name("urnetwork").gem_dir, "lib", "urnetwork", "raw.rb")
     rescue Gem::MissingSpecError
       nil
     end

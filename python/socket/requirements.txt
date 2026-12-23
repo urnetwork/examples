@@ -1,6 +1,5 @@
-# The URnetwork SDK is not on PyPI yet, and the PyPI package "urnetwork-sdk" is
-# not ours: don't install it. Build the wheel with `make -C sdk/python package`
-# and install it from sdk/python/dist/artifacts.
+# the URnetwork SDK; python/README.md says how to get this version
+urnetwork==2026.12.22
 httpx==0.29.0
 httpcore==1.0.9
 requests>=2.34.2,<3

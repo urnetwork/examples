@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(urnetwork_c_messages LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
-find_package(urnetwork-sdk CONFIG REQUIRED)
+find_package(urnetwork CONFIG REQUIRED)
 find_package(Threads REQUIRED)
 add_executable(messages-example main.c runtime.c)
 target_link_libraries(messages-example PRIVATE urnetwork::sdk Threads::Threads)

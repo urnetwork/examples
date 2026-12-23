@@ -2,7 +2,7 @@
 
 [Installation](../README.md) · [Integration](../integration/README.md) · [Sockets](../socket/README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](README.md)
 
-This console app embeds URnetwork in your own product on Windows, macOS and Linux, through the SDK's C ABI with the `urnetwork-sdk` gem (FFI). It obtains its installation's scoped client JWT from your token server, starts a local device with it, and shows the connection status and this client's own data caps. The device carries only the app's own traffic, not the device's: it uses no operating system VPN API. It follows the [embed contract](../../EMBED_CONTRACT.md); the [Go embed app](../../go/embed/README.md) is the reference. What the app does with the device continues in [Next](#next).
+This console app embeds URnetwork in your own product on Windows, macOS and Linux, through the SDK's C ABI with the `urnetwork` gem (FFI). It obtains its installation's scoped client JWT from your token server, starts a local device with it, and shows the connection status and this client's own data caps. The device carries only the app's own traffic, not the device's: it uses no operating system VPN API. It follows the [embed contract](../../EMBED_CONTRACT.md); the [Go embed app](../../go/embed/README.md) is the reference. What the app does with the device continues in [Next](#next).
 
 ## Files
 
@@ -19,12 +19,14 @@ This console app embeds URnetwork in your own product on Windows, macOS and Linu
 | [transport.rb](transport.rb) | The HTTP client (Net::HTTP, no redirects, bounded answers) and the origin rule. |
 | [selftest.rb](selftest.rb) | Credential-free self-test; it needs only Ruby, not the native SDK. |
 | [embed_test.rb](embed_test.rb) | Minitest tests: each self-test check, the cap reader, the HTTP client against a loopback stand-in, and the device lifecycle against a stand-in for the C ABI. |
-| [Gemfile](Gemfile) | The `urnetwork-sdk` gem, which carries the native SDK, and minitest for the tests. |
+| [Gemfile](Gemfile) | The `urnetwork` gem, which carries the native SDK, and minitest for the tests. |
 | [server/backend.rb](server/backend.rb) | The backend-only tool: provisions clients, sets and reads data caps, removes clients. It extends the [integration allocator](../integration/server/allocator.rb). |
 
 ## Build and self-test
 
-Use Ruby 3.2 or later with Bundler; there is no compile step. The self-test, the tests and the backend tool need only Ruby. The `Gemfile` asks for `urnetwork-sdk >= 0.0.1.pre.dev.0`, a lower bound rather than a pin, so Bundler installs the newest release, previews included; pin an exact version in your product. The app needs an SDK release after sdk `c638dfa8`, which added the client limit status; until that release is published, build the platform gem from an sdk checkout with `make -C sdk/ruby` and install it with `gem install /path/to/urnetwork-sdk-<version>-<platform>.gem` before `bundle install`. From `ruby/embed` on macOS, Linux and Windows (PowerShell):
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [RubyGems](https://rubygems.org/gems/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
+Use Ruby 3.2 or later with Bundler; there is no compile step. The self-test, the tests and the backend tool need only Ruby. From `ruby/embed` on macOS, Linux and Windows (PowerShell):
 
 ```sh
 ruby main.rb --self-test
@@ -36,7 +38,7 @@ ruby main.rb --licenses > licenses.json
 ruby main.rb --version
 ```
 
-`--self-test` needs no credentials, no network and no native SDK. It checks the data amount, reset time, client limit and status line vectors, the status rules and their order, the data fields, the cap object parsing, the JWT claim, the token fetch against a stand-in token server (the request, the atomic save of `client.jwt`, the claim check and the answers mapped to exit codes), the URL rules, the state files, the configuration exit codes and the start line. Data amounts round half to even on the exact integer, so 1050 bytes is `1.0 kB` and 1150 bytes `1.2 kB` ([status.rb](status.rb)). The tests run the same checks one by one, plus the cap reader thread, the HTTP client against a loopback stand-in server, and the device lifecycle against a stand-in for the C ABI (the device arguments, the listeners, the connect location, the status getters, a refreshed token used for the cap reads, a contract status change, a rejected credential and the close order). The lifecycle tests run with or without the ffi gem. When the gem's bindings can be found (the installed `urnetwork-sdk` gem, or `URNETWORK_SDK_RUBY_DIR` naming an sdk checkout's `sdk/ruby`), the tests also check every C ABI call against the gem's `attach_function` declarations. `--version` prints the SDK version and `--licenses` the SDK's licenses and data attributions as a JSON array, to publish with your app; both fail when the gem or its native library does not load. The gem loads its native library from `URNETWORK_SDK_LIBRARY` when that is set.
+`--self-test` needs no credentials, no network and no native SDK. It checks the data amount, reset time, client limit and status line vectors, the status rules and their order, the data fields, the cap object parsing, the JWT claim, the token fetch against a stand-in token server (the request, the atomic save of `client.jwt`, the claim check and the answers mapped to exit codes), the URL rules, the state files, the configuration exit codes and the start line. Data amounts round half to even on the exact integer, so 1050 bytes is `1.0 kB` and 1150 bytes `1.2 kB` ([status.rb](status.rb)). The tests run the same checks one by one, plus the cap reader thread, the HTTP client against a loopback stand-in server, and the device lifecycle against a stand-in for the C ABI (the device arguments, the listeners, the connect location, the status getters, a refreshed token used for the cap reads, a contract status change, a rejected credential and the close order). The lifecycle tests run with or without the ffi gem. When the gem's bindings can be found (the installed `urnetwork` gem, or `URNETWORK_SDK_RUBY_DIR` naming an sdk checkout's `sdk/ruby`), the tests also check every C ABI call against the gem's `attach_function` declarations. `--version` prints the SDK version and `--licenses` the SDK's licenses and data attributions as a JSON array, to publish with your app; both fail when the gem or its native library does not load. The gem loads its native library from `URNETWORK_SDK_LIBRARY` when that is set.
 
 ## Backend
 
@@ -89,7 +91,7 @@ The tool exits 0 on success, 78 for a configuration or credential problem (missi
 
 ## Package
 
-Ship the `urnetwork-sdk` gem with your app: its platform gems carry the native runtime for Windows, macOS and Linux, so the app needs no Go toolchain and no custom library path. The SDK and connect are licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/), a file-level copyleft: your app's own code can stay proprietary, and changes to the SDK's own files are shared under the MPL. Publish the SDK's licenses and data attributions with your app; `urnet_get_licenses` returns them for the app kind (`windows`, `linux`, `apple`, `android`, `web` or `extension`) with no network:
+Ship the `urnetwork` gem with your app: its platform gems carry the native runtime for Windows, macOS and Linux, so the app needs no Go toolchain and no custom library path. The SDK and connect are licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/), a file-level copyleft: your app's own code can stay proprietary, and changes to the SDK's own files are shared under the MPL. Publish the SDK's licenses and data attributions with your app; `urnet_get_licenses` returns them for the app kind (`windows`, `linux`, `apple`, `android`, `web` or `extension`) with no network:
 
 ```ruby
 require "json"

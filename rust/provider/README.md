@@ -21,7 +21,9 @@ This console app runs a URnetwork provider inside your application on Windows, m
 
 ## Build and self-test
 
-Use Rust 1.85 or later (edition 2024). [Cargo.toml](Cargo.toml) requires the SDK crate as `urnetwork-sdk = "0.0.1-dev.0"`; select a release that has the provider intent, client limit and extender APIs (the first SDK release after sdk `c638dfa8`), or use the local development patch below. The published crate embeds the native runtime for each supported platform when it builds, so the built `provider` needs nothing else at run time. From `rust/provider`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
+
+Use Rust 1.85 or later (edition 2024). The SDK crate embeds the native runtime for each supported platform when it builds, so the built `provider` needs nothing else at run time. From `rust/provider`:
 
 ```sh
 cargo build --release
@@ -32,16 +34,16 @@ cargo test
 
 On Windows, in PowerShell, the same `cargo` commands build `target\release\provider.exe`; run `.\target\release\provider.exe --self-test`. Linux builds need a glibc target: the SDK has no musl runtime.
 
-Before the crate is published, build against a local SDK checkout. `make -C sdk/rust` stages a crate with the native runtime embedded in `sdk/rust/dist/project`; pass it as a Cargo patch to every `cargo` command:
+For a [local build](../README.md#github-and-local-builds), pass the staged crate, which has the native runtime embedded, as a Cargo patch to every `cargo` command:
 
 ```sh
-cargo build --release --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust/dist/project"'
+cargo build --release --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"'
 ```
 
-Or patch in the source crate `sdk/rust` and point `URNETWORK_SDK_LIBRARY` at a C ABI library built in `sdk/cgo` (`libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll`) whenever the app runs:
+Or set the crate's version in `Cargo.toml` to `=0.0.1-dev.0`, the source crate's, patch in the source crate `sdk/rust` and point `URNETWORK_SDK_LIBRARY` at a C ABI library built in `sdk/cgo` (`libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll`) whenever the app runs:
 
 ```sh
-cargo build --release --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust"'
+cargo build --release --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust"'
 export URNETWORK_SDK_LIBRARY=/absolute/path/to/sdk/cgo/build/darwin/arm64/libURnetworkSdk.dylib
 ./target/release/provider --version
 ```

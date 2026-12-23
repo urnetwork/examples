@@ -6,6 +6,8 @@ Only the authenticated service backend holds `URNETWORK_ROOT_JWT`. The app recei
 
 ## Hosted socket client setup
 
+**SDK package:** the project pins `urnetwork` 2026.12.22-1131888770 from [npm](https://www.npmjs.com/package/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
 The reusable bootstrap is [client.mjs](client.mjs), and [main.mjs](main.mjs) is its runnable integration entry point. `clientConfig(process.env, hosted)` requires `URNETWORK_CLIENT_JWT` and `URNETWORK_INSTANCE_ID` and overrides any `byJwt`/`instanceId` values in the JSON file. `openDevice(URNetwork, config)` initializes WASM, waits for hosted RPC connectivity, selects a location and returns a session whose `close()` closes the Device and runtime.
 
 Use Node 24+. Run from `javascript/integration`:
@@ -15,7 +17,7 @@ npm install
 npm run self-test
 ```
 
-The self-test initializes and closes real SDK WASM without credentials. The package selects `@urnetwork/sdk` on the `nightly` tag; if the required APIs are not published, install the matching local package with `npm install /absolute/path/to/urnetwork-sdk-VERSION.tgz` before running these checks.
+The self-test initializes and closes real SDK WASM without credentials.
 
 Create an absolute-path JSON file with the hosted Device settings issued by your hosting service:
 
@@ -41,7 +43,7 @@ The Node [socket program](../socket/README.md) uses this same environment merge.
 
 ## Messaging client setup
 
-[Messages](../messages/README.md) uses Node 24 and a provider-capable native companion through the SDK's extension RPC transport. Follow the [companion setup guide](companion/README.md) for the exact sibling-checkout layout, SDK/WASM build, native build, configuration file, token, loopback address and optional browser Origin.
+[Messages](../messages/README.md) uses Node 24 and a provider-capable native companion through the SDK's extension RPC transport. Follow the [companion setup guide](companion/README.md) for the native build, configuration file, token, loopback address and optional browser Origin.
 
 The reusable [companion.mjs](companion.mjs) helper exports `openMessageDevice(URNetwork, config, token)`. Merge `URNETWORK_CLIENT_JWT` and `URNETWORK_INSTANCE_ID` with `clientConfig` as above, and supply `URNETWORK_COMPANION_TOKEN` separately. The messaging JSON contains `apiUrl`, `platformUrl` and `companionUrl`. It does not need a hosted proxy credential. The companion and Node controller must use the same client JWT and persisted instance ID.
 

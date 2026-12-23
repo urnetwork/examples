@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
 The reusable bootstrap is [UrSession.cs](UrSession.cs). Use `using var session = new UrSession(connect: false)` for messages or the default constructor for sockets. The helper owns the Device and its manager; dispose connections and subscriptions before the session.
 
-.NET 8+ is required. The messages project links this helper through `Compile Include` and defaults `UrSdkVersion` to `0.0.1-dev.0`. Install that local package or select an API-capable release with `dotnet build -p:UrSdkVersion=VERSION`; see [Messages](../messages/README.md#build-and-check). From `csharp/integration`, build and check the sibling client program:
+.NET 8+ is required. The messages project links this helper through `Compile Include`; see [Messages](../messages/README.md#build-and-check). From `csharp/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

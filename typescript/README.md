@@ -2,27 +2,23 @@
 
 TypeScript uses sdk/js. Conn provides typed async reads/writes and Web Streams adapters; the Device exposes dial, dialTls and Direct Sockets constructors through directSockets.
 
-**Publication status:** published. `@urnetwork/sdk` is on npm; the `latest` and `nightly` dist-tags carry the current release (`2026.11.22-1105365180` as of November 27, 2026).
+**Publication status:** published. `urnetwork` 2026.12.22-1131888770 is on [npm](https://www.npmjs.com/package/urnetwork).
 
 ## Install with the native package manager
 
 ```sh
-npm install @urnetwork/sdk
+npm install urnetwork
 ```
 
-Uses the same package as JavaScript, including TypeScript declarations. No separate @types package is needed. pnpm, Yarn and Bun are alternative installers.
+`@urnetwork/sdk` is the package's earlier name and has the same code. It is the same package as for JavaScript and includes the TypeScript declarations. No separate @types package is needed. pnpm, Yarn and Bun are alternative installers.
 
-For preview builds, use `npm install @urnetwork/sdk@nightly`. The unqualified command selects the `latest` dist-tag.
+## GitHub and local builds
+
+Build the npm tarball from an sdk checkout as the [JavaScript guide](../javascript/README.md#github-and-local-builds) shows.
 
 ## Supported platforms
 
 The typed Node programs use Node 24+. Sockets use a hosted `DeviceRemote`; messages use a provider-capable native companion through extension RPC. The same SDK supplies browser types; the adjacent JavaScript socket directory includes the executable browser program.
-
-## GitHub and local builds
-
-Use a packaged npm tarball, or clone and build sdk/js. See the JavaScript guide for Git package layout and compatibility migration details.
-
-The new messaging RPC capability requires the current SDK source in the [sibling-checkout layout](../javascript/integration/companion/README.md#build-from-sibling-checkouts). The message package uses `file:../../../sdk/js`. `npm run build` type-checks without emitting files; Node 24 runs `main.ts` directly with type stripping.
 
 ## Examples
 

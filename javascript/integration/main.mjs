@@ -1,5 +1,5 @@
 import {readFile} from "node:fs/promises";
-import {URNetwork} from "@urnetwork/sdk";
+import {URNetwork} from "urnetwork";
 import {clientConfig, openDevice} from "./client.mjs";
 
 if (process.argv.includes("--self-test")) {

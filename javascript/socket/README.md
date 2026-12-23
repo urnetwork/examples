@@ -2,9 +2,11 @@
 
 [Integration](../integration/README.md) · [Sockets](README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](../embed/README.md) · [Official networking research](../../NETWORK_EXAMPLES.md)
 
-This directory contains **two runnable programs**, both using `@urnetwork/sdk` and an initialized hosted `DeviceRemote`. [Node](node/main.mjs) demonstrates UR sockets in Undici and Axios. [Browser](browser/main.mjs) demonstrates an Axios request adapter. Both include Direct Sockets TCP/UDP echo through the Device.
+This directory contains **two runnable programs**, both using `urnetwork` and an initialized hosted `DeviceRemote`. [Node](node/main.mjs) demonstrates UR sockets in Undici and Axios. [Browser](browser/main.mjs) demonstrates an Axios request adapter. Both include Direct Sockets TCP/UDP echo through the Device.
 
 ## Install and check
+
+**SDK package:** the project pins `urnetwork` 2026.12.22-1131888770 from [npm](https://www.npmjs.com/package/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use Node 24+ for the command-line program and the Vite development server.
 
@@ -14,7 +16,7 @@ npm test
 npm run self-test
 ```
 
-The canonical npm name is `@urnetwork/sdk`; its first socket release must be published before the registry install works. To test this checkout first, build `sdk/js` with `make package check-package`, then run `npm install /absolute/path/to/sdk/js/release/artifacts/urnetwork-sdk-<version>.tgz` here. The self-test loads real Go/WASM in Node, verifies initialization, and closes the runtime without an account.
+The self-test loads real Go/WASM in Node, verifies initialization, and closes the runtime without an account.
 
 ## Hosted Device configuration
 

@@ -6,7 +6,9 @@ This Node 24 program uses the SDK's typed subprotocol API to discover live peers
 
 ## Build and offline checks
 
-Follow the [current SDK and companion build](../../javascript/integration/companion/README.md#build-from-sibling-checkouts) first. The package links `../../../sdk/js` from the sibling checkout. Run from `typescript/messages`:
+**SDK package:** the project pins `urnetwork` 2026.12.22-1131888770 from [npm](https://www.npmjs.com/package/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
+
+Live messages also need the [native companion](../../javascript/integration/companion/README.md#build-the-companion). Run from `typescript/messages`:
 
 ```sh
 npm ci
@@ -66,13 +68,13 @@ The companion accepts one controller at a time and authenticates it with the loc
 
 ## Custom protobuf messages
 
-Your own protocol runs on its own subprotocol ID beside URMS; [Subprotocols](../../SUBPROTOCOLS.md) covers choosing the ID, the peer query, versioning and acknowledgements. The SDK's typed API is the one this example uses: `device.enableSubprotocol(id, listener)` resolves to a `SubprotocolSubscription` with `send(clientId, bytes)`, `querySubprotocols(clientId, timeoutMillis)`, `close()` and `closed`, and `@urnetwork/sdk` exports the `SubprotocolMessage` and `SubprotocolSubscription` types. There are no stats, enabled list, received count or disable-all in JS/TS; close each subscription instead.
+Your own protocol runs on its own subprotocol ID beside URMS; [Subprotocols](../../SUBPROTOCOLS.md) covers choosing the ID, the peer query, versioning and acknowledgements. The SDK's typed API is the one this example uses: `device.enableSubprotocol(id, listener)` resolves to a `SubprotocolSubscription` with `send(clientId, bytes)`, `querySubprotocols(clientId, timeoutMillis)`, `close()` and `closed`, and `urnetwork` exports the `SubprotocolMessage` and `SubprotocolSubscription` types. There are no stats, enabled list, received count or disable-all in JS/TS; close each subscription instead.
 
 This sketch carries [notes.proto](../../go/messages/subprotocol/notes.proto) on subprotocol 4097 with Protobuf-ES. Install `@bufbuild/protobuf` and `@bufbuild/protoc-gen-es` at the same version, then generate `gen/notes_pb.ts` with `mkdir -p gen && protoc --plugin=protoc-gen-es=node_modules/.bin/protoc-gen-es --es_out=gen --es_opt=target=ts -I ../../go/messages/subprotocol notes.proto`. The schema has no enums, so the generated file runs under Node's type stripping:
 
 ```ts
 import {create, fromBinary, toBinary} from "@bufbuild/protobuf";
-import type {SubprotocolMessage, SubprotocolSubscription} from "@urnetwork/sdk";
+import type {SubprotocolMessage, SubprotocolSubscription} from "urnetwork";
 import {AckSchema, EnvelopeSchema, NoteSchema, type Envelope} from "./gen/notes_pb.ts";
 
 const NOTES = 4097;

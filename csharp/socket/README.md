@@ -2,14 +2,15 @@
 
 [Integration](../integration/README.md) · [Sockets](README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](../embed/README.md) · [Official networking research](../../NETWORK_EXAMPLES.md)
 
-[Program.cs](Program.cs) uses `URnetwork.SDK` with a local Device. [UrStream.cs](UrStream.cs) adapts its Conn to a .NET Stream and [UrSession.cs](../integration/UrSession.cs) owns the native SDK handles.
+[Program.cs](Program.cs) uses `URnetwork` with a local Device. [UrStream.cs](UrStream.cs) adapts its Conn to a .NET Stream and [UrSession.cs](../integration/UrSession.cs) owns the native SDK handles.
 
 ## Install and run
+
+**SDK package:** the project pins `URnetwork` 2026.12.22 from [NuGet](https://www.nuget.org/packages/URnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use .NET 8+:
 
 ```sh
-dotnet add package URnetwork.SDK --version <socket-release-version>
 dotnet run -- --version
 dotnet run -- --new-id
 dotnet run -- https://example.com/
@@ -18,7 +19,7 @@ dotnet run -- udp echo.example:9000
 dotnet run -- dtls dtls.example:9001
 ```
 
-Before first publication, build `sdk/csharp`, then restore with `dotnet restore --source /path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json`. The project accepts `-p:UrSdkVersion=<version>` and defaults to the local development package. Set the Device variables below before live requests.
+The project accepts `-p:UrSdkVersion=<version>`. Set the Device variables below before live requests.
 
 ## Replace the HTTP socket factory
 

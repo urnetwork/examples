@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(urnetwork_c_provider LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
-find_package(urnetwork-sdk CONFIG REQUIRED)
+find_package(urnetwork CONFIG REQUIRED)
 find_package(Threads REQUIRED)
 add_executable(provider main.c session.c status.c state.c json.c selftest.c)
 target_link_libraries(provider PRIVATE urnetwork::sdk Threads::Threads)
