@@ -29,7 +29,7 @@ func unpublishedTable(t *testing.T) *packageTable {
 	table := repositoryTable(t)
 	for _, p := range table.Packages {
 		if p.PinUntilLive != "" {
-			p.Live, p.Proof = false, nil
+			p.Live, p.Proof = false, map[string]string{}
 		}
 	}
 	return table
