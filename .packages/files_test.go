@@ -22,6 +22,19 @@ func repositoryTable(t *testing.T) *packageTable {
 	return table
 }
 
+// The table before any package of the new names was published, whatever is live
+// in the repository.
+func unpublishedTable(t *testing.T) *packageTable {
+	t.Helper()
+	table := repositoryTable(t)
+	for _, p := range table.Packages {
+		if p.PinUntilLive != "" {
+			p.Live, p.Proof = false, nil
+		}
+	}
+	return table
+}
+
 func TestRepositoryFollowsTheTable(t *testing.T) {
 	problems, err := checkFiles("..", repositoryTable(t))
 	if err != nil {
@@ -43,16 +56,16 @@ func setLive(p *sdkPackage) {
 // Turning a package on changes its guides and pins and leaves no text that
 // says it isn't published.
 func TestTurnOnEachPackage(t *testing.T) {
-	for i, p := range repositoryTable(t).Packages {
+	for i, p := range unpublishedTable(t).Packages {
 		if p.Live {
 			continue
 		}
 		t.Run(p.Manager+" "+p.Name, func(t *testing.T) {
-			before, err := renderFiles("..", repositoryTable(t))
+			before, err := renderFiles("..", unpublishedTable(t))
 			if err != nil {
 				t.Fatal(err)
 			}
-			table := repositoryTable(t)
+			table := unpublishedTable(t)
 			setLive(table.Packages[i])
 			after, err := renderFiles("..", table)
 			if err != nil {
@@ -101,7 +114,7 @@ func TestTurnOnEveryPackage(t *testing.T) {
 }
 
 func TestPackagesNamedInText(t *testing.T) {
-	table := repositoryTable(t)
+	table := unpublishedTable(t)
 	for _, test := range []struct {
 		path string
 		text string
@@ -154,7 +167,7 @@ func TestTableThatContradictsItself(t *testing.T) {
 			table.Strangers = append(table.Strangers, stranger{"pypi", "urnetwork"})
 		}, "both ours and a stranger's"},
 	} {
-		table := repositoryTable(t)
+		table := unpublishedTable(t)
 		test.edit(table)
 		if err := table.validate(); err == nil || !strings.Contains(err.Error(), test.want) {
 			t.Errorf("got %v, want %q", err, test.want)
