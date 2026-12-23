@@ -6,7 +6,7 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use Python 3.10+. The codec self-test runs before SDK import and needs no SDK installation. The requirements pin `urnetwork-sdk==0.0.1.dev0`; install its matching local wheel if unpublished, or update that pin for a peer/subprotocol-capable release. There is no compilation step. Run from `python/messages`:
+Use Python 3.10+. The codec self-test runs before SDK import and needs no SDK installation. The SDK isn't on PyPI yet: build its wheel with `make -C sdk/python package` and install it. Don't install `urnetwork-sdk` from PyPI; it isn't ours. There is no compilation step. Run from `python/messages`:
 
 ```sh
 python3 main.py --self-test

@@ -2,17 +2,19 @@
 
 Python uses ctypes over sdk/cgo. Platform wheels contain the matching native library and do not require Go, a compiler, or a custom library search path.
 
-**Publication status:** not yet published: `urnetwork-sdk` on PyPI. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22.dev1105365180`.
+**Publication status:** not yet published. Build the local package below.
 
-## Install with the native package manager
+**Don't install `urnetwork-sdk` from PyPI.** URnetwork didn't publish it, although it calls itself our official SDK.
+
+## Build and install the wheel
 
 ```sh
-pip install urnetwork-sdk
+git clone https://github.com/urnetwork/sdk
+make -C sdk/python package
+pip install sdk/python/dist/artifacts/*.whl
 ```
 
-Equivalent project installs: `uv add urnetwork-sdk` and `poetry add urnetwork-sdk`. Python code imports `urnetwork`. Pin with `pip install urnetwork-sdk==<version>`.
-
-For preview releases, use `pip install --pre urnetwork-sdk` or pin the exact preview version. The unqualified command targets stable releases.
+Python code imports `urnetwork`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
 
 ## Supported platforms
 
@@ -20,7 +22,7 @@ Python 3.10+, on the OS/architecture of an available wheel. Linux tags state the
 
 ## GitHub and local builds
 
-For source development: `pip install 'urnetwork-sdk @ git+https://github.com/urnetwork/sdk.git@<commit>#subdirectory=python'` requires Go/C tools and resolvable Go dependencies. Alternatively clone the workspace, run `make -C sdk/python`, and pip-install its .whl. Standalone source archives fail explicitly without a staged runtime.
+For source development at a pinned commit: `pip install 'urnetwork-sdk @ git+https://github.com/urnetwork/sdk.git@<commit>#subdirectory=python'` requires Go/C tools and resolvable Go dependencies. It installs from our repository, not from PyPI. Standalone source archives fail explicitly without a staged runtime.
 
 ## Examples
 

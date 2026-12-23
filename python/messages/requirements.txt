@@ -1,1 +1,3 @@
-urnetwork-sdk==0.0.1.dev0
+# The URnetwork SDK is not on PyPI yet, and the PyPI package "urnetwork-sdk" is
+# not ours: don't install it. Build the wheel with `make -C sdk/python package`
+# and install it from sdk/python/dist/artifacts.
