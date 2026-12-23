@@ -16,12 +16,12 @@ This console app runs a URnetwork provider inside your application on Windows, m
 | [state.py](state.py) | The private installation state directory. |
 | [selftest.py](selftest.py) | Credential-free self-test; it needs only Python, not the native SDK. |
 | [test_provider.py](test_provider.py) | Unit tests: each self-test check, and the provider lifecycle against a stand-in for the C ABI. |
-| [requirements.txt](requirements.txt) | The `urnetwork-sdk` package, which carries the native SDK. |
+| [requirements.txt](requirements.txt) | How to get the SDK's wheel, which isn't on PyPI yet. |
 | [go/provider/server](../../go/provider/server/main.go) | The backend-only tool that provisions provider installs and maps them to the payout coldkey (Go). |
 
 ## Build and self-test
 
-Use Python 3.10 or later; there is no compile step. The self-test and the unit tests need only Python. `requirements.txt` asks for `urnetwork-sdk>=0.0.1.dev0`, a lower bound rather than a pin, so pip installs the newest release, previews included. The provider needs an SDK release after sdk `c638dfa8`, which added provider intent, the client limit status and the extender-aware constructor; until that release is published, build the package from an sdk checkout with `make -C sdk/python` and install its wheel instead. From `python/provider` on macOS and Linux:
+Use Python 3.10 or later; there is no compile step. The self-test and the unit tests need only Python. The SDK isn't on PyPI yet, and the PyPI package `urnetwork-sdk` isn't ours: don't install it. The provider needs an SDK release after sdk `c638dfa8`, which added provider intent, the client limit status and the extender-aware constructor; build the package from an sdk checkout with `make -C sdk/python package` and install its wheel. From `python/provider` on macOS and Linux:
 
 ```sh
 python3 main.py --self-test

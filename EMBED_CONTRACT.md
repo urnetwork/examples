@@ -369,7 +369,7 @@ The self-test needs no credentials and no network. It checks the allocator rules
 | C# | NuGet `URnetwork.SDK` (`--version <version>`) | P/Invoke over the C ABI | The package carries the runtime for each RID. |
 | Java | Maven `io.ur:urnetwork-sdk:<version>` | JNA over the C ABI | The JAR bundles the runtime. |
 | Kotlin | The same JAR, `io.ur:urnetwork-sdk:<version>` | JNA over the C ABI | As Java. |
-| Python | `pip install urnetwork-sdk==<version>`; `import urnetwork` | ctypes over the C ABI | Platform wheels carry the library. |
+| Python | The wheel built from the SDK source, not on PyPI yet; `import urnetwork` | ctypes over the C ABI | Platform wheels carry the library. |
 | Ruby | `gem install urnetwork-sdk -v <version>` | FFI over the C ABI | Platform gems carry the runtime. |
 | Rust | `cargo add urnetwork-sdk@<version>` | The C ABI through the crate | The crate embeds a checksum-verified runtime at build time. |
 | Swift | The C ABI header and library through a SwiftPM C module on macOS, Linux and Windows; Apple app targets may use the gomobile XCFramework package instead | The C ABI, or gomobile on Apple | Ship the library; the XCFramework carries its own. |

@@ -17,12 +17,12 @@ This console app embeds URnetwork in your own product on Windows, macOS and Linu
 | [transport.py](transport.py) | The HTTP client (urllib, no redirects, bounded answers) and the origin rule. |
 | [selftest.py](selftest.py) | Credential-free self-test; it needs only Python, not the native SDK. |
 | [test_embed.py](test_embed.py) | Unit tests: each self-test check, the device lifecycle against a stand-in for the C ABI, and the HTTP client against a loopback stand-in. |
-| [requirements.txt](requirements.txt) | The `urnetwork-sdk` package, which carries the native SDK. |
+| [requirements.txt](requirements.txt) | How to get the SDK's wheel, which isn't on PyPI yet. |
 | [server/backend.py](server/backend.py) | The backend-only tool: provisions clients, sets and reads data caps, removes clients. It extends the [integration allocator](../integration/server/allocator.py). |
 
 ## Build and self-test
 
-Use Python 3.10 or later; there is no compile step. The self-test, the unit tests and the backend tool need only Python. `requirements.txt` asks for `urnetwork-sdk>=0.0.1.dev0`, a lower bound rather than a pin, so pip installs the newest release, previews included; pin `urnetwork-sdk==<version>` in your product. The app needs an SDK release after sdk `c638dfa8`, which added the client limit status; until that release is published, build the package from an sdk checkout with `make -C sdk/python` and install its wheel instead. From `python/embed` on macOS and Linux:
+Use Python 3.10 or later; there is no compile step. The self-test, the unit tests and the backend tool need only Python. The SDK isn't on PyPI yet, and the PyPI package `urnetwork-sdk` isn't ours: don't install it. The app needs an SDK release after sdk `c638dfa8`, which added the client limit status; build the package from an sdk checkout with `make -C sdk/python package` and install its wheel. From `python/embed` on macOS and Linux:
 
 ```sh
 python3 main.py --self-test
@@ -103,7 +103,7 @@ The tool exits 0 on success, 78 for a configuration or credential problem (missi
 
 ## Package
 
-Ship the `urnetwork-sdk` package with your app: its platform wheels carry the native library for Windows, macOS and Linux, so the app needs no Go toolchain and no custom library path. The SDK and connect are licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/), a file-level copyleft: your app's own code can stay proprietary, and changes to the SDK's own files are shared under the MPL. Publish the SDK's licenses and data attributions with your app; `urnet_get_licenses` returns them for the app kind (`windows`, `linux`, `apple`, `android`, `web` or `extension`) with no network:
+Ship the SDK's wheel with your app: its platform wheels carry the native library for Windows, macOS and Linux, so the app needs no Go toolchain and no custom library path. The SDK and connect are licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/), a file-level copyleft: your app's own code can stay proprietary, and changes to the SDK's own files are shared under the MPL. Publish the SDK's licenses and data attributions with your app; `urnet_get_licenses` returns them for the app kind (`windows`, `linux`, `apple`, `android`, `web` or `extension`) with no network:
 
 ```python
 import ctypes, json, urnetwork

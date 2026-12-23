@@ -1,6 +1,6 @@
 """HTTPX and Requests transports over UR Conn. Sync HTTP/1.1; TLS uses MemoryBIO.
 
-Install httpcore, httpx, requests and urllib3 alongside urnetwork-sdk.
+Install httpcore, httpx, requests and urllib3 alongside the URnetwork SDK's wheel (not on PyPI).
 No monkeypatching, OS socket descriptor, or native DNS resolution is used.
 """
 import io
