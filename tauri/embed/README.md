@@ -2,7 +2,7 @@
 
 [Rust installation](../../rust/README.md) · [Rust embed](../../rust/embed/README.md) · [Embed](README.md)
 
-This desktop app embeds a URnetwork Device inside a Tauri 2 app on Windows, macOS and Linux: the Device runs in the app's Rust core, in process, through the SDK's C ABI with the `urnetwork-sdk` crate, with no sidecar. The app obtains its installation's scoped client JWT from your backend's token server, starts the Device, connects to the best available location and shows the status, the data used this month and the running total, with the client and installation IDs. The Device carries **only the app's own traffic**: it uses no VPN APIs, and what the app sends through it continues in the [Sockets](../../rust/socket/README.md) examples; the [Messages](../../rust/messages/README.md) examples run on a provider-capable Device of their own ([Next](#next)). The embed core (state, token fetch, status rules and the session) is the library of the [Rust embed example](../../rust/embed/README.md), so the console app and this app share one tested core. Both follow the [embed contract](../../EMBED_CONTRACT.md#tauri).
+This desktop app embeds a URnetwork Device inside a Tauri 2 app on Windows, macOS and Linux: the Device runs in the app's Rust core, in process, through the SDK's C ABI with the `urnetwork` crate, with no sidecar. The app obtains its installation's scoped client JWT from your backend's token server, starts the Device, connects to the best available location and shows the status, the data used this month and the running total, with the client and installation IDs. The Device carries **only the app's own traffic**: it uses no VPN APIs, and what the app sends through it continues in the [Sockets](../../rust/socket/README.md) examples; the [Messages](../../rust/messages/README.md) examples run on a provider-capable Device of their own ([Next](#next)). The embed core (state, token fetch, status rules and the session) is the library of the [Rust embed example](../../rust/embed/README.md), so the console app and this app share one tested core. Both follow the [embed contract](../../EMBED_CONTRACT.md#tauri).
 
 ## Files
 
@@ -20,7 +20,9 @@ This desktop app embeds a URnetwork Device inside a Tauri 2 app on Windows, macO
 
 ## Build and test
 
-Install Rust 1.85 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS: the Xcode command line tools on macOS; the Microsoft C++ build tools and WebView2 (part of Windows 11) on Windows; on Linux the WebKitGTK 4.1 development package, for example `libwebkit2gtk-4.1-dev librsvg2-dev` on Debian and Ubuntu. The SDK crate is the same as the Rust embed example's, `urnetwork-sdk = "0.0.1-dev.0"` in the core's [Cargo.toml](../../rust/embed/Cargo.toml): a release from the first one after sdk `c638dfa8` embeds the native runtime when it builds. From `tauri/embed/src-tauri`, on every OS (PowerShell on Windows):
+**SDK package:** [build it locally](../../rust/README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
+
+Install Rust 1.85 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS: the Xcode command line tools on macOS; the Microsoft C++ build tools and WebView2 (part of Windows 11) on Windows; on Linux the WebKitGTK 4.1 development package, for example `libwebkit2gtk-4.1-dev librsvg2-dev` on Debian and Ubuntu. The SDK crate is the same as the Rust embed example's, in the core's [Cargo.toml](../../rust/embed/Cargo.toml). It embeds the native runtime when it builds. From `tauri/embed/src-tauri`, on every OS (PowerShell on Windows):
 
 ```sh
 cargo test
@@ -30,13 +32,13 @@ cargo run
 
 `cargo test` runs the shared core's self-test (the contract's vectors, the state files, the token fetch against a loopback stand-in) and the app's own tests without the native runtime: the window's fields and commands, the view texts, sign-out and stop, the token server settings, and the start against a stand-in token server, where 401 and 409 answers show `signed out` and 5xx answers `stopped`. The first build writes placeholder icons into `src-tauri/icons/` (not committed); replace them with your own, for example with `cargo tauri icon`, and the build keeps them.
 
-Before the SDK crate is published, add the local development patch to every `cargo` command, as for the [Rust embed example](../../rust/embed/README.md#build-and-self-test): the staged crate `sdk/rust/dist/project` (from `make -C sdk/rust`) embeds the runtime, while the source crate `sdk/rust` loads the C ABI library named by `URNETWORK_SDK_LIBRARY` when the app runs:
+For a local build of the SDK crate, add the patch to every `cargo` command, as for the [Rust embed example](../../rust/embed/README.md#build-and-self-test): the staged crate `sdk/rust/dist/project` (from `make -C sdk/rust`) embeds the runtime, while the source crate `sdk/rust` loads the C ABI library named by `URNETWORK_SDK_LIBRARY` when the app runs:
 
 ```sh
-cargo run --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust/dist/project"'
+cargo run --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"'
 ```
 
-To bundle the app for an OS, build on that OS with the Tauri CLI (`cargo install tauri-cli --version '^2' --locked`, then `cargo tauri build` in `tauri/embed`), with an SDK crate that embeds the runtime: a bundle cannot rely on `URNETWORK_SDK_LIBRARY`. Before publication, put the patch in a `src-tauri/.cargo/config.toml` (`[patch.crates-io]`, `urnetwork-sdk = { path = "/absolute/path/to/sdk/rust/dist/project" }`) so the CLI's build uses it, and keep that file out of your repository. Sign the bundle as each OS requires.
+To bundle the app for an OS, build on that OS with the Tauri CLI (`cargo install tauri-cli --version '^2' --locked`, then `cargo tauri build` in `tauri/embed`), with an SDK crate that embeds the runtime: a bundle cannot rely on `URNETWORK_SDK_LIBRARY`. For a local build of the crate, put the patch in a `src-tauri/.cargo/config.toml` (`[patch.crates-io]`, `urnetwork = { path = "/absolute/path/to/sdk/rust/dist/project" }`) so the CLI's build uses it, and keep that file out of your repository. Sign the bundle as each OS requires.
 
 ## Backend
 
@@ -63,7 +65,7 @@ A cap of `0` pauses the installation until the cap changes. A network can have 1
 
 ## Package
 
-The `urnetwork-sdk` crate embeds a checksum-verified native runtime in the app's binary when it builds, so the Tauri bundle carries the Device with no separate library or sidecar on Windows, macOS and Linux (glibc). The SDK is licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/): your app's own code can stay proprietary, and changes to the SDK's own source files are shared under the MPL. The window's **Licenses and data attributions** section shows the SDK's licenses for this OS (`GetLicenses`, C ABI `urnet_get_licenses`); publish them with your app.
+The `urnetwork` crate embeds a checksum-verified native runtime in the app's binary when it builds, so the Tauri bundle carries the Device with no separate library or sidecar on Windows, macOS and Linux (glibc). The SDK is licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/): your app's own code can stay proprietary, and changes to the SDK's own source files are shared under the MPL. The window's **Licenses and data attributions** section shows the SDK's licenses for this OS (`GetLicenses`, C ABI `urnet_get_licenses`); publish them with your app.
 
 The app keeps `client.jwt` in its private state directory, protected by the operating system's user isolation; a production app may also encrypt it with the platform's secret store (the Keychain, DPAPI or the Secret Service). The window never shows the client JWT, and the demo session never goes back to the window after it is saved. The Device uses no VPN APIs, so no VPN entitlement applies, but your app's privacy disclosures still must say that it routes some of its users' traffic through URnetwork; the SDK ships no privacy manifest of its own.
 

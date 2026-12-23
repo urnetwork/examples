@@ -1,4 +1,4 @@
-//! A running provider over the SDK's C ABI (the `urnetwork-sdk` crate's raw function table): the
+//! A running provider over the SDK's C ABI (the `urnetwork` crate's raw function table): the
 //! network space manager, the provider device with the installation's identity, and the listeners
 //! that feed its status (PROVIDER_CONTRACT.md, "App lifecycle").
 //!
@@ -23,7 +23,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use urnetwork_sdk::{Device, Handle, native, raw::Raw, take_string};
+use urnetwork::{Device, Handle, native, raw::Raw, take_string};
 
 use crate::{
     sdk_json::{

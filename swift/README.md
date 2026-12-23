@@ -2,23 +2,23 @@
 
 Swift uses the existing gomobile Apple XCFramework. sdk/swift/Makefile packages that binary; it does not create a new networking implementation.
 
-**Publication status:** not yet published: the SwiftPM package (`https://github.com/urnetwork/sdk-swift`) and the `URnetworkSdk` pod. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
+**Publication status:** the SwiftPM package isn't published yet. Build the XCFramework locally as shown below.
 
-## Install with the native package manager
+## GitHub and local builds
 
-```swift
-.package(url: "https://github.com/urnetwork/sdk-swift", exact: "<version>")
+On macOS with Xcode and Go, clone sdk with `connect`, `glog`, `goidenticons` and `gvisor` next to it, then build the XCFramework:
+
+```sh
+make -C sdk/build init_tools
+make -C sdk/build build_apple
+export URNETWORK_XCFRAMEWORK="$PWD/sdk/build/apple/URnetworkSdk.xcframework"
 ```
 
-Add the `URnetworkSdk` product to your target (`.product(name: "URnetworkSdk", package: "sdk-swift")`) and `import URnetworkSdk`. In Xcode, use File → Add Package Dependencies and the same repository URL. CocoaPods: `pod 'URnetworkSdk', '<version>'`. The package also carries a Carthage binary specification, `URnetworkSdk.json`. All of them use the same XCFramework.
+The examples use the framework at `URNETWORK_XCFRAMEWORK` instead of the SwiftPM package. `init_tools` installs the pinned gomobile.
 
 ## Supported platforms
 
 iOS 16+ and macOS 13.5+ in the current mobile build: iOS arm64, simulator arm64, macOS arm64/amd64. This package does not provide Linux Swift.
-
-## GitHub and local builds
-
-SwiftPM requires Package.swift at the repository root. The proposed sdk-swift repository is the small binary distribution. For development run `make -C sdk/swift` and use sdk/swift/dist/package; the referenced immutable XCFramework URL must exist before publishing that package.
 
 ## Examples
 

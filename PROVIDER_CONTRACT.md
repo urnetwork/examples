@@ -306,11 +306,11 @@ Electron cannot run a provider in the renderer or in Node's WebAssembly SDK. The
 
 ### Tauri
 
-Tauri runs the provider in its Rust core with the `urnetwork-sdk` crate through the C ABI, in process: no sidecar. Tauri commands start and stop providing; a status event or command feeds the web view. Keep the state in a private `provider` directory inside the app data directory. The app keeps providing in the system tray when its window closes; start at login uses the Tauri autostart plugin. Build per OS with the native runtime the crate embeds.
+Tauri runs the provider in its Rust core with the `urnetwork` crate through the C ABI, in process: no sidecar. Tauri commands start and stop providing; a status event or command feeds the web view. Keep the state in a private `provider` directory inside the app data directory. The app keeps providing in the system tray when its window closes; start at login uses the Tauri autostart plugin. Build per OS with the native runtime the crate embeds.
 
 ### Android
 
-The Android app is a Kotlin app on the gomobile AAR (`io.ur:urnetwork-sdk-android`, package `com.bringyour.sdk`). Providing runs in a foreground service, which owns the device, starts from an explicit user action and stops from the app and from its notification. Android 14 and later need a foreground service type: use `specialUse` with the `FOREGROUND_SERVICE_SPECIAL_USE` permission and a `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` property that explains providing; `dataSync` is limited to six hours a day from Android 15. Request `POST_NOTIFICATIONS` on Android 13 and later. Keep the state in the app's private files directory, never in the APK or backups. Provide on unmetered networks by default and pause providing (`SetProvidePaused`) on metered ones. The activity binds to the service for the status fields.
+The Android app is a Kotlin app on the gomobile AAR (`io.ur:urnetwork-android`, package `com.bringyour.sdk`). Providing runs in a foreground service, which owns the device, starts from an explicit user action and stops from the app and from its notification. Android 14 and later need a foreground service type: use `specialUse` with the `FOREGROUND_SERVICE_SPECIAL_USE` permission and a `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` property that explains providing; `dataSync` is limited to six hours a day from Android 15. Request `POST_NOTIFICATIONS` on Android 13 and later. Keep the state in the app's private files directory, never in the APK or backups. Provide on unmetered networks by default and pause providing (`SetProvidePaused`) on metered ones. The activity binds to the service for the status fields.
 
 ### JavaScript and TypeScript
 

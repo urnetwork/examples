@@ -1,4 +1,4 @@
-//! A running embedded Device over the SDK's C ABI (the `urnetwork-sdk` crate's raw function table):
+//! A running embedded Device over the SDK's C ABI (the `urnetwork` crate's raw function table):
 //! the network space manager, the local Device with the installation's scoped client JWT, and the
 //! listeners that feed its status (EMBED_CONTRACT.md, "App lifecycle"). The Device routes only the
 //! app's own traffic; it does not provide.
@@ -27,7 +27,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use urnetwork_sdk::{Device, Handle, native, raw::Raw, take_string};
+use urnetwork::{Device, Handle, native, raw::Raw, take_string};
 
 use crate::{
     caps::{CapReadError, CapReading, DataCap, read_own_data_cap},

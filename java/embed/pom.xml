@@ -9,12 +9,12 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- the version of a local SDK build; select a release with -Durnetwork.sdk.version -->
+    <!-- the SDK version; -Durnetwork.sdk.version selects another one -->
     <urnetwork.sdk.version>0.0.1-dev.0</urnetwork.sdk.version>
     <skipTests>false</skipTests>
   </properties>
   <dependencies>
-    <dependency><groupId>io.ur</groupId><artifactId>urnetwork-sdk</artifactId><version>${urnetwork.sdk.version}</version></dependency>
+    <dependency><groupId>io.ur</groupId><artifactId>urnetwork</artifactId><version>${urnetwork.sdk.version}</version></dependency>
   </dependencies>
   <build>
     <sourceDirectory>.</sourceDirectory>

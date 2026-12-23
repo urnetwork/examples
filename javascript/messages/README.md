@@ -6,7 +6,9 @@ This Node 24 program discovers live network peers and exchanges [URMS v1](../../
 
 ## Build and offline checks
 
-Follow the [current SDK and companion build](../integration/companion/README.md#build-from-sibling-checkouts) first. The package links `../../../sdk/js` from the sibling checkout; an older published WASM does not acquire these APIs automatically. Run from `javascript/messages`:
+**SDK package:** the project pins [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770 from npm and imports it as `urnetwork`, its new name, which isn't published yet. To use your own build, see [local builds](../README.md#github-and-local-builds).
+
+Live messages also need the [native companion](../integration/companion/README.md#build-the-companion). Run from `javascript/messages`:
 
 ```sh
 npm ci

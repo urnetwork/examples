@@ -2,23 +2,23 @@
 
 Desktop Java uses the generated JNA wrapper over sdk/cgo (Java 17+). Android uses the existing gomobile AAR; it is a different artifact.
 
-**Publication status:** not yet published: `io.ur:urnetwork-sdk` on Maven Central. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
+**Publication status:** `io.ur:urnetwork` isn't published on Maven Central yet. Build it locally as shown below. Android uses [its own package](../android/README.md).
 
-## Install with the native package manager
+## GitHub and local builds
 
-```kotlin
-implementation("io.ur:urnetwork-sdk:<version>")
+```sh
+git clone https://github.com/urnetwork/sdk
+make -C sdk/java
+mvn install:install-file -Dfile=sdk/java/dist/artifacts/urnetwork-0.0.1-dev.0.jar -DpomFile=sdk/java/dist/artifacts/urnetwork-0.0.1-dev.0.pom
 ```
 
-Maven: add `io.ur:urnetwork-sdk:<version>` as a dependency. Android uses `io.ur:urnetwork-sdk-android:<version>` instead. Gradle repositories must include `mavenCentral()`.
+This puts `io.ur:urnetwork:0.0.1-dev.0` in Maven Local. The examples ask for that version. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
+
+Maven and Gradle do not natively consume arbitrary Git dependencies. JitPack support requires a tested root build and is not currently promised.
 
 ## Supported platforms
 
 Desktop packages bundle native resources for the supported 64-bit platforms. Android currently builds API 24+ for arm64, arm, and amd64. Keep one Go runtime binding per process.
-
-## GitHub and local builds
-
-Maven and Gradle do not natively consume arbitrary Git dependencies. Clone sdk and run `make -C sdk/java`; install the resulting JAR and POM in Maven Local. JitPack support requires a tested root build and is not currently promised.
 
 ## Examples
 

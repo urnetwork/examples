@@ -2,7 +2,7 @@
 
 [Rust installation](../../rust/README.md) · [Rust provider](../../rust/provider/README.md) · [Provider](README.md) · [Embed](../embed/README.md)
 
-This desktop app runs a URnetwork provider on Windows, macOS and Linux inside a Tauri 2 app: the provider runs in the app's Rust core, in process, through the SDK's C ABI with the `urnetwork-sdk` crate, with no sidecar. It provides publicly as a provider client of your network and shows the providing status, clients served, data provided and the payout wallet, read only. The window shows the consent disclaimer next to the start control; closing it keeps providing in the system tray, and start at login uses the official autostart plugin. The provider core (status rules, state files and the provider session) is the library of the [Rust provider](../../rust/provider/README.md), so the console app and this app share one tested core. Both follow the [provider contract](../../PROVIDER_CONTRACT.md#tauri).
+This desktop app runs a URnetwork provider on Windows, macOS and Linux inside a Tauri 2 app: the provider runs in the app's Rust core, in process, through the SDK's C ABI with the `urnetwork` crate, with no sidecar. It provides publicly as a provider client of your network and shows the providing status, clients served, data provided and the payout wallet, read only. The window shows the consent disclaimer next to the start control; closing it keeps providing in the system tray, and start at login uses the official autostart plugin. The provider core (status rules, state files and the provider session) is the library of the [Rust provider](../../rust/provider/README.md), so the console app and this app share one tested core. Both follow the [provider contract](../../PROVIDER_CONTRACT.md#tauri).
 
 **Consent disclaimer:** an app that integrates a URnetwork provider must collect the user's consent before it provides. Providing shares the user's internet connection: other URnetwork users' traffic exits through the user's device and IP address. This example starts providing without asking, because the consent screen belongs to your app.
 
@@ -20,7 +20,9 @@ This desktop app runs a URnetwork provider on Windows, macOS and Linux inside a 
 
 ## Build and test
 
-Install Rust 1.85 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS: the Xcode command line tools on macOS; the Microsoft C++ build tools and WebView2 (part of Windows 11) on Windows; on Linux the WebKitGTK 4.1 development package and an AppIndicator library for the tray, for example `libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev` on Debian and Ubuntu. The SDK crate is the same as the Rust provider's, `urnetwork-sdk = "0.0.1-dev.0"` in the core's [Cargo.toml](../../rust/provider/Cargo.toml): a release with the provider intent, client limit and extender APIs embeds the native runtime when it builds. From `tauri/provider/src-tauri`, on every OS (PowerShell on Windows):
+**SDK package:** [build it locally](../../rust/README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
+
+Install Rust 1.85 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS: the Xcode command line tools on macOS; the Microsoft C++ build tools and WebView2 (part of Windows 11) on Windows; on Linux the WebKitGTK 4.1 development package and an AppIndicator library for the tray, for example `libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev` on Debian and Ubuntu. The SDK crate is the same as the Rust provider's, in the core's [Cargo.toml](../../rust/provider/Cargo.toml). It embeds the native runtime when it builds. From `tauri/provider/src-tauri`, on every OS (PowerShell on Windows):
 
 ```sh
 cargo test
@@ -30,13 +32,13 @@ cargo run
 
 `cargo test` runs the shared core's self-test (the contract's vectors and the state files) and the app's own tests (the window's disclaimer and fields, the views, the start-at-login launch) without the native runtime. The first build writes placeholder icons into `src-tauri/icons/` (not committed); replace them with your own, for example with `cargo tauri icon`, and the build keeps them.
 
-Before the SDK crate is published, add the local development patch to every `cargo` command, as for the [Rust provider](../../rust/provider/README.md#build-and-self-test): the staged crate `sdk/rust/dist/project` (from `make -C sdk/rust`) embeds the runtime, while the source crate `sdk/rust` loads the C ABI library named by `URNETWORK_SDK_LIBRARY` when the app runs:
+For a local build of the SDK crate, add the patch to every `cargo` command, as for the [Rust provider](../../rust/provider/README.md#build-and-self-test): the staged crate `sdk/rust/dist/project` (from `make -C sdk/rust`) embeds the runtime, while the source crate `sdk/rust` loads the C ABI library named by `URNETWORK_SDK_LIBRARY` when the app runs:
 
 ```sh
-cargo run --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust/dist/project"'
+cargo run --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"'
 ```
 
-To bundle the app for an OS, build on that OS with the Tauri CLI (`cargo install tauri-cli --version '^2' --locked`, then `cargo tauri build` in `tauri/provider`), with an SDK crate that embeds the runtime: a bundle cannot rely on `URNETWORK_SDK_LIBRARY`. Before publication, put the patch in a `src-tauri/.cargo/config.toml` (`[patch.crates-io]`, `urnetwork-sdk = { path = "/absolute/path/to/sdk/rust/dist/project" }`) so the CLI's build uses it, and keep that file out of your repository. Sign the bundle as each OS requires.
+To bundle the app for an OS, build on that OS with the Tauri CLI (`cargo install tauri-cli --version '^2' --locked`, then `cargo tauri build` in `tauri/provider`), with an SDK crate that embeds the runtime: a bundle cannot rely on `URNETWORK_SDK_LIBRARY`. For a local build of the crate, put the patch in a `src-tauri/.cargo/config.toml` (`[patch.crates-io]`, `urnetwork = { path = "/absolute/path/to/sdk/rust/dist/project" }`) so the CLI's build uses it, and keep that file out of your repository. Sign the bundle as each OS requires.
 
 ## Backend: provision and map the payout wallet
 

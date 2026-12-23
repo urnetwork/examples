@@ -17,12 +17,14 @@ This console app embeds URnetwork in your own product on Windows, macOS and Linu
 | [transport.py](transport.py) | The HTTP client (urllib, no redirects, bounded answers) and the origin rule. |
 | [selftest.py](selftest.py) | Credential-free self-test; it needs only Python, not the native SDK. |
 | [test_embed.py](test_embed.py) | Unit tests: each self-test check, the device lifecycle against a stand-in for the C ABI, and the HTTP client against a loopback stand-in. |
-| [requirements.txt](requirements.txt) | How to get the SDK's wheel, which isn't on PyPI yet. |
+| [requirements.txt](requirements.txt) | The SDK package and its version. |
 | [server/backend.py](server/backend.py) | The backend-only tool: provisions clients, sets and reads data caps, removes clients. It extends the [integration allocator](../integration/server/allocator.py). |
 
 ## Build and self-test
 
-Use Python 3.10 or later; there is no compile step. The self-test, the unit tests and the backend tool need only Python. The SDK isn't on PyPI yet, and the PyPI package `urnetwork-sdk` isn't ours: don't install it. The app needs an SDK release after sdk `c638dfa8`, which added the client limit status; build the package from an sdk checkout with `make -C sdk/python package` and install its wheel. From `python/embed` on macOS and Linux:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on PyPI yet.
+
+Use Python 3.10 or later; there is no compile step. The self-test, the unit tests and the backend tool need only Python. From `python/embed` on macOS and Linux:
 
 ```sh
 python3 main.py --self-test

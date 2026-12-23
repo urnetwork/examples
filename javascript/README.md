@@ -2,25 +2,28 @@
 
 JavaScript wraps sdk/js (Go/WASM) and uses async Conn objects and Web Streams. It does not load the CGo native library.
 
-**Publication status:** published. `@urnetwork/sdk` is on npm; the `latest` and `nightly` dist-tags carry the current release (`2026.11.22-1105365180` as of November 27, 2026).
+**Publication status:** the SDK is on npm as [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770. Its new name, `urnetwork`, isn't published yet.
 
 ## Install with the native package manager
 
 ```sh
-npm install @urnetwork/sdk
+npm install urnetwork@npm:@urnetwork/sdk@2026.12.22-1131888770
 ```
 
-The unqualified command installs the `latest` dist-tag; preview builds use `npm install @urnetwork/sdk@nightly`. npm, pnpm, Yarn and Bun all consume the same package.
+This installs the package under the name `urnetwork`, which the examples import. npm, pnpm, Yarn and Bun all consume the same package.
+
+## GitHub and local builds
+
+npm supports Git dependencies, but this repository's package is under js/. Clone sdk, build the package and install its tarball in an example:
+
+```sh
+make -C sdk/js package check-package
+npm install /absolute/path/to/sdk/js/release/urnetwork/artifacts/urnetwork-<version>.tgz
+```
 
 ## Supported platforms
 
 The package loader runs in current browsers and Node; executable Node examples use Node 24+. Sockets use a configured hosted `DeviceRemote`. Messages use a native provider companion through extension RPC. The supplied messaging executable is a Node CLI; browser integrations can supply an extension-owned RPC transport. Bun is an alternative installer; Bun runtime behavior is not separately qualified.
-
-## GitHub and local builds
-
-npm supports Git dependencies, but this repository's package is under js/. Use a published .tgz release asset, or clone sdk and run `make -C sdk/js package check-package` and install its tarball from `sdk/js/release/artifacts`. repository.directory is not a Git subdirectory installer.
-
-The new messaging RPC capability requires the current SDK source. Its [companion build guide](integration/companion/README.md#build-from-sibling-checkouts) lists the `examples`, `sdk`, `connect`, `glog`, `goidenticons` and `gvisor` sibling layout and exact commands. The message package uses `file:../../../sdk/js` so its JavaScript bundle and WASM come from that build.
 
 ## Examples
 

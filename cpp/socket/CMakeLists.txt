@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(urnetwork_socket_examples LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
-find_package(urnetwork-sdk CONFIG REQUIRED)
+find_package(urnetwork CONFIG REQUIRED)
 find_package(Boost REQUIRED)
 add_executable(socket-example main.cpp)
 target_link_libraries(socket-example PRIVATE urnetwork::sdk Boost::headers)

@@ -2,9 +2,11 @@
 
 [Integration](../integration/README.md) · [Sockets](README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](../embed/README.md) · [Official networking research](../../NETWORK_EXAMPLES.md)
 
-[main.ts](main.ts) is a runnable, typed Node 24+ application. It imports `Conn` and `DeviceRemote` from `@urnetwork/sdk`, sends optional TCP/UDP echoes through Direct Sockets, and configures Undici and Axios to open UR SDK connections.
+[main.ts](main.ts) is a runnable, typed Node 24+ application. It imports `Conn` and `DeviceRemote` from `urnetwork`, sends optional TCP/UDP echoes through Direct Sockets, and configures Undici and Axios to open UR SDK connections.
 
 ## Install and run
+
+**SDK package:** the project pins [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770 from npm and imports it as `urnetwork`, its new name, which isn't published yet. To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 ```sh
 npm install
@@ -17,7 +19,7 @@ export URNETWORK_INSTANCE_ID='the-actual-hosted-device-instance-uuid'
 npm start
 ```
 
-Use a socket-capable package release. Before its first publication, install the tarball built by `make -C sdk/js package check-package` with `npm install /absolute/path/to/urnetwork-sdk-<version>.tgz`. No separate `@types` SDK package is required.
+No separate `@types` SDK package is required.
 
 Create the hosted Device JSON described in the [JavaScript guide](../../javascript/socket/README.md#hosted-device-configuration). The shared [client bootstrap](../integration/client.mjs) requires all three environment variables above and overrides the JSON's `byJwt` and `instanceId` from the environment; the file may contain only `apiUrl`, `platformUrl`, `proxyUrl` and `signedProxyId`. Use the actual instance ID supplied by the hosting service. The service allocator issues client credentials; it does not create the hosted proxy or its RPC settings.
 

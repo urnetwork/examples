@@ -2,9 +2,11 @@
 
 [Integration](../integration/README.md) · [Sockets](README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](../embed/README.md) · [Official networking research](../../NETWORK_EXAMPLES.md)
 
-[main.rb](main.rb) is a complete program using the `urnetwork-sdk` gem's FFI wrapper. Direct modes create a local Device and use its Conn for TLS, UDP or DTLS.
+[main.rb](main.rb) is a complete program using the `urnetwork` gem's FFI wrapper. Direct modes create a local Device and use its Conn for TLS, UDP or DTLS.
 
 ## Install and run
+
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
 
 Use a current supported CRuby with Bundler (the example was checked with CRuby 4):
 
@@ -19,7 +21,7 @@ bundle exec ruby main.rb net-http https://example.com/
 bundle exec ruby main.rb faraday https://example.com/
 ```
 
-Before the first socket release, build `sdk/ruby` and install its matching platform gem with `gem install /path/to/urnetwork-sdk-<version>-<platform>.gem`, then run `bundle install`. Set the Device variables below for direct modes. RubyGems platform selection must match the included native runtime.
+Set the Device variables below for direct modes. RubyGems platform selection must match the included native runtime.
 
 ## HTTP integration
 

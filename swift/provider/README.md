@@ -31,8 +31,8 @@ Two environment variables tell `Package.swift` where the SDK is: `URNETWORK_SDK_
 
 ```sh
 # macOS and Linux
-export URNETWORK_SDK_INCLUDE=/absolute/path/to/urnetwork-sdk/include
-export URNETWORK_SDK_LIBDIR=/absolute/path/to/urnetwork-sdk/lib
+export URNETWORK_SDK_INCLUDE=/absolute/path/to/urnetwork/include
+export URNETWORK_SDK_LIBDIR=/absolute/path/to/urnetwork/lib
 swift build -c release
 swift test
 .build/release/provider --self-test
@@ -43,11 +43,11 @@ The executable finds the library in `URNETWORK_SDK_LIBDIR` or beside itself. On 
 
 ```powershell
 # Windows, in PowerShell; the Swift toolchain uses the Visual Studio C++ tools
-$env:URNETWORK_SDK_INCLUDE = 'C:\path\to\urnetwork-sdk\include'
-$env:URNETWORK_SDK_LIBDIR = 'C:\path\to\urnetwork-sdk\lib'
+$env:URNETWORK_SDK_INCLUDE = 'C:\path\to\urnetwork\include'
+$env:URNETWORK_SDK_LIBDIR = 'C:\path\to\urnetwork\lib'
 swift build -c release
 swift test
-Copy-Item C:\path\to\urnetwork-sdk\bin\URnetworkSdk.dll .build\release\
+Copy-Item C:\path\to\urnetwork\bin\URnetworkSdk.dll .build\release\
 .build\release\provider.exe --self-test
 .build\release\provider.exe --version
 ```

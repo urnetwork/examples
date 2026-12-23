@@ -19,7 +19,7 @@ make SDK_INCLUDE=../../../sdk/cgo/dist/runtime/darwin-arm64/include SDK_LIBDIR=.
 ./socket-example curl https://example.com/
 ```
 
-The Makefile uses `curl-config` for libcurl headers/libraries. On Linux, set `SDK_INCLUDE` and `SDK_LIBDIR` to the unpacked matching runtime; the same compiler command works with its `.so`. For Windows/MSVC or managed package installations, use [CMakeLists.txt](CMakeLists.txt) with the package manager's toolchain and `find_package(urnetwork-sdk CONFIG REQUIRED)`. Link `urnetwork::sdk` and deploy its DLL beside the executable.
+The Makefile uses `curl-config` for libcurl headers/libraries. On Linux, set `SDK_INCLUDE` and `SDK_LIBDIR` to the unpacked matching runtime; the same compiler command works with its `.so`. For Windows/MSVC or managed package installations, use [CMakeLists.txt](CMakeLists.txt) with the package manager's toolchain and `find_package(urnetwork CONFIG REQUIRED)`. Link `urnetwork::sdk` and deploy its DLL beside the executable.
 
 Set the Device variables below for raw modes. The curl mode uses the configured Go proxy and does not create a second local Device.
 

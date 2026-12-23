@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {attachSocketAPI} from "@urnetwork/sdk";
+import {attachSocketAPI} from "urnetwork";
 import {directSocketEcho} from "./direct-sockets.js";
 
 for (const protocol of ["tcp", "udp"] as const) {

@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `sdk-swift` isn't published on GitHub yet.
+
 The reusable bootstrap is [UrSession.swift](Sources/URExampleIntegration/UrSession.swift) and [Package.swift](Package.swift). The `URExampleIntegration` package is a shared dependency of both programs. Use `try UrSession(connect: false)` for messages or `try UrSession()` for sockets. Call `close()` after Device work ends; the helper closes the manager last.
 
-Swift 5.9+ and macOS 14+ are required for these client executables. Set `URNETWORK_XCFRAMEWORK` to the absolute path of a matching locally built XCFramework, or select a published version with `URNETWORK_SDK_VERSION` after removing the local override. Relative framework paths resolve from this integration package. From `swift/integration`, build and check the sibling client program:
+Swift 5.9+ and macOS 14+ are required for these client executables. `URNETWORK_XCFRAMEWORK`, the absolute path of a locally built XCFramework, replaces the package. Without it, `URNETWORK_SDK_VERSION` selects another version of the package. Relative framework paths resolve from this integration package. From `swift/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

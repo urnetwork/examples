@@ -6,21 +6,22 @@
 
 ## Install and run
 
-Use JDK 17+ and Maven. The native desktop package is `io.ur:urnetwork-sdk`. Set `-Durnetwork.sdk.version=<socket-release-version>` to the published version. Before first publication, build `sdk/java` and install the generated JAR/POM into Maven Local:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
+
+Use JDK 17+ and Maven. The native desktop package is `io.ur:urnetwork`; `-Durnetwork.sdk.version=VERSION` on each Maven command selects another version.
 
 ```sh
-mvn install:install-file -Dfile=/path/to/urnetwork-sdk-<version>.jar -DpomFile=/path/to/urnetwork-sdk-<version>.pom
-mvn -Durnetwork.sdk.version=<version> compile
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args=--version
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args=--new-id
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args='okhttp https://example.com/'
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args='retrofit https://example.com/'
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args='apache https://example.com/'
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args='udp echo.example:9000'
-mvn -Durnetwork.sdk.version=<version> exec:java -Dexec.args='dtls dtls.example:9001'
+mvn compile
+mvn exec:java -Dexec.args=--version
+mvn exec:java -Dexec.args=--new-id
+mvn exec:java -Dexec.args='okhttp https://example.com/'
+mvn exec:java -Dexec.args='retrofit https://example.com/'
+mvn exec:java -Dexec.args='apache https://example.com/'
+mvn exec:java -Dexec.args='udp echo.example:9000'
+mvn exec:java -Dexec.args='dtls dtls.example:9001'
 ```
 
-Set the Device environment variables below for live requests. This is a **desktop JVM/JNA** example. Android uses `io.ur:urnetwork-sdk-android` and the gomobile `openSocket` API; do not load desktop JNA libraries into an Android app.
+Set the Device environment variables below for live requests. This is a **desktop JVM/JNA** example. Android uses `io.ur:urnetwork-android` and the gomobile `openSocket` API; do not load desktop JNA libraries into an Android app.
 
 ## Replace the HTTP socket factory
 

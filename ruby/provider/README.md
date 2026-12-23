@@ -2,7 +2,7 @@
 
 [Installation](../README.md) · [Integration](../integration/README.md) · [Sockets](../socket/README.md) · [Messages](../messages/README.md) · [Provider](README.md) · [Embed](../embed/README.md)
 
-This console app runs a URnetwork provider inside your application on Windows, macOS and Linux, through the SDK's C ABI with the `urnetwork-sdk` gem (FFI). It provides publicly as a provider client of your network and shows the provider status: providing state, clients served, data provided and the payout wallet, read only. It follows the [provider contract](../../PROVIDER_CONTRACT.md); the [Go provider](../../go/provider/README.md) is the reference.
+This console app runs a URnetwork provider inside your application on Windows, macOS and Linux, through the SDK's C ABI with the `urnetwork` gem (FFI). It provides publicly as a provider client of your network and shows the provider status: providing state, clients served, data provided and the payout wallet, read only. It follows the [provider contract](../../PROVIDER_CONTRACT.md); the [Go provider](../../go/provider/README.md) is the reference.
 
 **Consent disclaimer:** an app that integrates a URnetwork provider must collect the user's consent before it provides. Providing shares the user's internet connection: other URnetwork users' traffic exits through the user's device and IP address. This example starts providing without asking, because the consent screen belongs to your app.
 
@@ -17,12 +17,14 @@ This console app runs a URnetwork provider inside your application on Windows, m
 | [state.rb](state.rb) | The private installation state directory. |
 | [selftest.rb](selftest.rb) | Credential-free self-test; it needs only Ruby, not the native SDK. |
 | [provider_test.rb](provider_test.rb) | Minitest tests: each self-test check, and the provider lifecycle against a stand-in for the C ABI. |
-| [Gemfile](Gemfile) | The `urnetwork-sdk` gem, which carries the native SDK, and minitest for the tests. |
+| [Gemfile](Gemfile) | The `urnetwork` gem, which carries the native SDK, and minitest for the tests. |
 | [go/provider/server](../../go/provider/server/main.go) | The backend-only tool that provisions provider installs and maps them to the payout coldkey (Go). |
 
 ## Build and self-test
 
-Use Ruby 3.2 or later with Bundler; there is no compile step. The self-test needs only Ruby. The `Gemfile` asks for `urnetwork-sdk >= 0.0.1.pre.dev.0`, a lower bound rather than a pin, so Bundler installs the newest release, previews included. The provider needs an SDK release after sdk `c638dfa8`, which added provider intent, the client limit status and the extender-aware constructor; until that release is published, build the platform gem from an sdk checkout with `make -C sdk/ruby` and install it with `gem install /path/to/urnetwork-sdk-<version>-<platform>.gem` before `bundle install`. From `ruby/provider` on macOS, Linux and Windows (PowerShell):
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+
+Use Ruby 3.2 or later with Bundler; there is no compile step. The self-test needs only Ruby. From `ruby/provider` on macOS, Linux and Windows (PowerShell):
 
 ```sh
 ruby main.rb --self-test

@@ -33,13 +33,15 @@ kotlin {
 }
 
 dependencies {
-    // The SDK: the published AAR with -PurnetworkSdkVersion=<version>, otherwise a local build of
-    // the AAR, libs/URnetworkSdk.aar by default or the path in -PurnetworkSdkAar=<path>.
+    // The SDK: a local build of the AAR, libs/URnetworkSdk.aar or the path in
+    // -PurnetworkSdkAar=<path>, otherwise the package from Maven Central.
+    // -PurnetworkSdkVersion=<version> selects the package in another version.
     val urnetworkSdkVersion = findProperty("urnetworkSdkVersion")
-    if (urnetworkSdkVersion != null) {
-        implementation("io.ur:urnetwork-sdk-android:$urnetworkSdkVersion")
+    val urnetworkSdkAar = findProperty("urnetworkSdkAar") ?: "libs/URnetworkSdk.aar".takeIf { file(it).exists() }
+    if (urnetworkSdkVersion == null && urnetworkSdkAar != null) {
+        implementation(files(urnetworkSdkAar))
     } else {
-        implementation(files(findProperty("urnetworkSdkAar") ?: "libs/URnetworkSdk.aar"))
+        implementation("io.ur:urnetwork-android:${urnetworkSdkVersion ?: "0.0.1-dev.0"}")
     }
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
     testImplementation("junit:junit:4.13.2")

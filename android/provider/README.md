@@ -27,7 +27,9 @@ The app shows the disclaimer next to its Start control. Your app shows its own c
 
 Use JDK 21, Gradle 9.5 (the Android Gradle plugin 8.11 does not run on Gradle 9.6; `gradle wrapper --gradle-version 9.5.1` adds a wrapper if you want one) and the Android SDK with platform 36. Point `ANDROID_HOME` at the Android SDK, or put `sdk.dir=/absolute/path/to/Android/sdk` in `local.properties`. The first build downloads its declared dependencies.
 
-The app needs the gomobile AAR of the SDK (package `com.bringyour.sdk`) from the first SDK release after sdk `c638dfa8`, which adds the client limit status and the extender-aware constructor. When the published package `io.ur:urnetwork-sdk-android` has that release, pass `-PurnetworkSdkVersion=<version>` to every Gradle command. Until then, build the AAR from sdk main on macOS or Linux, with `connect`, `glog`, `goidenticons` and `gvisor` checked out next to `sdk`, Go, the Android NDK, and gomobile and checksec (`make -C sdk/build init_tools` installs the pinned versions):
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork-android` isn't published on Maven Central yet.
+
+The app needs the gomobile AAR of the SDK (package `com.bringyour.sdk`) from the first SDK release after sdk `c638dfa8`, which adds the client limit status and the extender-aware constructor. `-PurnetworkSdkVersion=<version>` selects another version of the package. For a local build, make the AAR from sdk main on macOS or Linux, with `connect`, `glog`, `goidenticons` and `gvisor` checked out next to `sdk`, Go, the Android NDK, and gomobile and checksec (`make -C sdk/build init_tools` installs the pinned versions):
 
 ```sh
 cd sdk/build
@@ -42,7 +44,7 @@ cp /absolute/path/to/sdk/build/android/URnetworkSdk.aar libs/
 gradle assembleDebug testDebugUnitTest
 ```
 
-On Windows, in PowerShell (build the AAR on macOS or Linux, or use the published package):
+On Windows, in PowerShell (build the AAR on macOS or Linux):
 
 ```powershell
 $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"

@@ -6,7 +6,9 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use .NET 8+. The project defaults `UrSdkVersion` to `0.0.1-dev.0`; install that matching local package or build with `dotnet build -p:UrSdkVersion=VERSION` to select a published release containing peer/subprotocol APIs. Run from `csharp/messages`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `URnetwork` isn't published on NuGet yet.
+
+Use .NET 8+. `dotnet build -p:UrSdkVersion=VERSION` selects another version of the SDK package. Run from `csharp/messages`:
 
 ```sh
 dotnet build
@@ -15,12 +17,6 @@ dotnet run --no-build -- --version
 ```
 
 `--self-test` checks the golden vectors and malformed-frame rejection without client credentials or live networking. `--version` reports the SDK version; bindings with native runtime assets also check that they load. Dependency/build steps may download packages.
-
-For the local development package, restore from its artifact directory before building:
-
-```sh
-dotnet restore --source /absolute/path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json
-```
 
 ## Live two-terminal demo
 
@@ -58,7 +54,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Google.Protobuf;
 using Notes.V1;
-using URnetwork.SDK;
+using URnetwork;
 
 static class NotesProtocol {
   public const int Subprotocol = 4097;

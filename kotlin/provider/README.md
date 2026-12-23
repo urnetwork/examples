@@ -2,7 +2,7 @@
 
 [Installation](../README.md) · [Integration](../integration/README.md) · [Sockets](../socket/README.md) · [Messages](../messages/README.md) · [Provider](README.md) · [Embed](../embed/README.md)
 
-This console app runs a URnetwork provider inside your application on Windows, macOS and Linux, with the desktop JVM package `io.ur:urnetwork-sdk` (JNA over the SDK's C ABI; Kotlin/JVM and Java share it). It provides publicly as a provider client of your network and shows the provider status: providing state, clients served, data provided and the payout wallet, read only. It follows the [provider contract](../../PROVIDER_CONTRACT.md); the [Go provider](../../go/provider/README.md) is the reference implementation. Android apps use the gomobile AAR instead; see the contract's [Android notes](../../PROVIDER_CONTRACT.md#android).
+This console app runs a URnetwork provider inside your application on Windows, macOS and Linux, with the desktop JVM package `io.ur:urnetwork` (JNA over the SDK's C ABI; Kotlin/JVM and Java share it). It provides publicly as a provider client of your network and shows the provider status: providing state, clients served, data provided and the payout wallet, read only. It follows the [provider contract](../../PROVIDER_CONTRACT.md); the [Go provider](../../go/provider/README.md) is the reference implementation. Android apps use the gomobile AAR instead; see the contract's [Android notes](../../PROVIDER_CONTRACT.md#android).
 
 **Consent disclaimer:** an app that integrates a URnetwork provider must collect the user's consent before it provides. Providing shares the user's internet connection: other URnetwork users' traffic exits through the user's device and IP address. This example starts providing without asking, because the consent screen belongs to your app.
 
@@ -19,14 +19,11 @@ This console app runs a URnetwork provider inside your application on Windows, m
 
 ## Build and self-test
 
-Use Gradle and JDK 21; the build selects Kotlin 2.2.20 and kotlinx-serialization-json 1.9.0. It requires the desktop SDK package `io.ur:urnetwork-sdk` with the provider APIs this app calls: the extender-aware constructor `urnet_new_device_local_with_provide_extender` and the client limit status `urnet_device_get_client_limit_status`, in the SDK from the first release after sdk `c638dfa8`. The SDK version defaults to `0.0.1-dev.0`, the version of a local SDK build, which Gradle reads from Maven Local; add `-PsdkVersion=VERSION` to each Gradle command to select a release with these APIs. For a local build, clone sdk with its sibling repositories, then build the package (`sdk/kotlin` builds the shared Java package) and install it in Maven Local as the [Kotlin installation guide](../README.md#github-and-local-builds) describes:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
 
-```sh
-make -C sdk/kotlin
-mvn install:install-file -Dfile=sdk/java/dist/artifacts/urnetwork-sdk-0.0.1-dev.0.jar -DpomFile=sdk/java/dist/artifacts/urnetwork-sdk-0.0.1-dev.0.pom
-```
+Use Gradle and JDK 21; the build selects Kotlin 2.2.20 and kotlinx-serialization-json 1.9.0. It requires the desktop SDK package `io.ur:urnetwork` with the provider APIs this app calls: the extender-aware constructor `urnet_new_device_local_with_provide_extender` and the client limit status `urnet_device_get_client_limit_status`. Add `-PsdkVersion=VERSION` to each Gradle command to select another version of the package.
 
-That jar carries the native SDK runtime for the OS and architecture that built it. To load another native library, set `URNETWORK_SDK_LIBRARY` to the absolute path of `libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll`.
+A locally built jar carries the native SDK runtime for the OS and architecture that built it. To load another native library, set `URNETWORK_SDK_LIBRARY` to the absolute path of `libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll`.
 
 From `kotlin/provider` on macOS and Linux:
 

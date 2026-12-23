@@ -1,4 +1,4 @@
-using URnetwork.SDK;
+using URnetwork;
 
 public sealed class UrSession : IDisposable {
   private Handle? manager, space, api;

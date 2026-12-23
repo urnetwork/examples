@@ -2,23 +2,28 @@
 
 Rust exposes the raw C ABI and owned Handle/Device/Conn wrappers over sdk/cgo. The package embeds compressed native runtime bytes, verifies their digest, and loads them without requiring Go in the consumer.
 
-**Publication status:** not yet published: the `urnetwork-sdk` crate. Its first publication comes with the next nightly that carries the stable SDK packages; until then, build the local package below. Stable releases use the app's release version (for example `2026.11.22`); nightlies use the prerelease form `2026.11.22-1105365180`.
+**Publication status:** `urnetwork` isn't published on crates.io yet. Build it locally as shown below.
 
-## Install with the native package manager
+## GitHub and local builds
 
 ```sh
-cargo add urnetwork-sdk
+git clone https://github.com/urnetwork/sdk
+make -C sdk/rust
 ```
 
-Pin a registry version with `cargo add urnetwork-sdk@<version>`. This is a library: cargo install is not the installation command. Rust code refers to the crate as `urnetwork_sdk`.
+Then pass the staged crate as a patch to every `cargo` command in an example:
+
+```sh
+cargo build --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"'
+```
+
+Rust code refers to the crate as `urnetwork`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
+
+Cargo supports Git dependencies, but the source checkout must first have its runtime prepared with `make -C sdk/rust native` (or explicitly use `URNETWORK_SDK_LIBRARY`).
 
 ## Supported platforms
 
 Rust 1.85+ and a platform included in the release manifest. The small public crate downloads a version-pinned, checksum-verified native gzip at build time and embeds the runtime in the executable. `SDK_RUST_NATIVE_CACHE` supports a prepopulated offline cache. Source checkout users run the native preparation target.
-
-## GitHub and local builds
-
-Cargo supports Git dependencies, but the source checkout must first have its runtime prepared with `make -C sdk/rust native` (or explicitly use URNETWORK_SDK_LIBRARY). For an install independent of the checkout, use the .crate produced by `make -C sdk/rust`.
 
 ## Examples
 

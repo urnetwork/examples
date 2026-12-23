@@ -6,7 +6,9 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use Ruby and Bundler with a peer/subprotocol-capable SDK gem. Install the matching locally built platform gem before `bundle install` if it is unpublished. The codec self-test runs before Bundler/SDK loading and needs no SDK installation. There is no compilation step. Run from `ruby/messages`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+
+Use Ruby and Bundler. The codec self-test runs before Bundler/SDK loading and needs no SDK installation. There is no compilation step. Run from `ruby/messages`:
 
 ```sh
 ruby main.rb --self-test

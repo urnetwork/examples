@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
+
 The reusable bootstrap is [UrSession.java](UrSession.java). Use `try (var session = new UrSession(false))` for messages or the default constructor for sockets. Close Device work before the AutoCloseable session; its manager remains alive until Device shutdown.
 
-JDK 17+ and Maven are required. The messages POM adds this source directory and defaults `urnetwork.sdk.version` to `0.0.1-dev.0`. Install the matching local SDK artifact or pass `-Durnetwork.sdk.version=VERSION` to Maven; see [Messages](../messages/README.md#build-and-check). From `java/integration`, build and check the sibling client program:
+JDK 17+ and Maven are required. The messages POM adds this source directory; see [Messages](../messages/README.md#build-and-check). From `java/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

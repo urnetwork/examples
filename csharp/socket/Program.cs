@@ -1,6 +1,6 @@
 using System.Net;
 using System.Text;
-using URnetwork.SDK;
+using URnetwork;
 using RestSharp;
 
 if (args.FirstOrDefault() == "--version") {Console.WriteLine(Sdk.Version); return;}

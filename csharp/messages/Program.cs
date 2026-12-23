@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
-using URnetwork.SDK;
+using URnetwork;
 
 public static class Program {
   // This CLI creates one bounded set; keep native trampolines alive even when

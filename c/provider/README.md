@@ -44,7 +44,7 @@ ctest --test-dir build
 On Windows, in PowerShell, with Visual Studio or a MinGW toolchain:
 
 ```powershell
-cmake -S . -B build -DCMAKE_PREFIX_PATH=C:\path\to\urnetwork-sdk
+cmake -S . -B build -DCMAKE_PREFIX_PATH=C:\path\to\urnetwork
 cmake --build build --config Release
 ctest --test-dir build -C Release
 .\build\Release\provider.exe --self-test

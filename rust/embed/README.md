@@ -22,7 +22,9 @@ This console app embeds a URnetwork Device inside your own product on Windows, m
 
 ## Build and self-test
 
-Use Rust 1.85 or later (edition 2024). [Cargo.toml](Cargo.toml) requires the SDK crate as `urnetwork-sdk = "0.0.1-dev.0"`; select a release from the first one after sdk `c638dfa8`, which adds the client limit status, or use the local development patch below. The published crate embeds a checksum-verified native runtime for each supported platform when it builds, so the built `embed` needs nothing else at run time. From `rust/embed`, on macOS and Linux:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
+
+Use Rust 1.85 or later (edition 2024). The SDK crate embeds a checksum-verified native runtime for each supported platform when it builds, so the built `embed` needs nothing else at run time. From `rust/embed`, on macOS and Linux:
 
 ```sh
 cargo build --release
@@ -34,16 +36,16 @@ cargo test
 
 On Windows, in PowerShell, the same `cargo` commands build `target\release\embed.exe`; run `.\target\release\embed.exe --self-test`. Linux builds need a glibc target: the SDK has no musl runtime.
 
-Before the crate is published, build against a local SDK checkout. `make -C sdk/rust` stages a crate with the native runtime embedded in `sdk/rust/dist/project`; pass it as a Cargo patch to every `cargo` command:
+For a [local build](../README.md#github-and-local-builds), pass the staged crate, which has the native runtime embedded, as a Cargo patch to every `cargo` command:
 
 ```sh
-cargo build --release --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust/dist/project"'
+cargo build --release --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"'
 ```
 
-Or patch in the source crate `sdk/rust` and point `URNETWORK_SDK_LIBRARY` at a C ABI library built in `sdk/cgo` from the same checkout (`libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll`) whenever the app runs:
+Or set the crate's version in `Cargo.toml` to `=0.0.1-dev.0`, the source crate's, patch in the source crate `sdk/rust` and point `URNETWORK_SDK_LIBRARY` at a C ABI library built in `sdk/cgo` from the same checkout (`libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll`) whenever the app runs:
 
 ```sh
-cargo build --release --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust"'
+cargo build --release --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust"'
 export URNETWORK_SDK_LIBRARY=/absolute/path/to/sdk/cgo/build/darwin/arm64/libURnetworkSdk.dylib
 ./target/release/embed --licenses > licenses.json
 ./target/release/embed --version
@@ -111,7 +113,7 @@ A reissue posts the stored `client_id` with the same description and device spec
 
 ## Package
 
-The `urnetwork-sdk` crate downloads a version-pinned, checksum-verified native runtime when it builds and embeds it in the executable, on Windows, macOS and Linux (glibc), so the app ships as one binary with no separate library. Pin the crate with `cargo add urnetwork-sdk@<version>`; `SDK_RUST_NATIVE_CACHE` names a prepopulated offline cache for builds without network access.
+The `urnetwork` crate downloads a version-pinned, checksum-verified native runtime when it builds and embeds it in the executable, on Windows, macOS and Linux (glibc), so the app ships as one binary with no separate library. [Cargo.toml](Cargo.toml) pins its version; `SDK_RUST_NATIVE_CACHE` names a prepopulated offline cache for builds without network access.
 
 The SDK is licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/): your app's own code can stay proprietary, and changes to the SDK's own source files are shared under the MPL. Publish the SDK's licenses and data attributions with your app: `./target/release/embed --licenses` prints them as JSON for this OS (`GetLicenses`, C ABI `urnet_get_licenses`, with no network).
 

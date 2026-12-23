@@ -6,9 +6,11 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+
 The reusable bootstrap is [client.rb](client.rb). Use `UrSession.new(connect: false)` for messages or the default constructor for sockets. Call `session.close` in `ensure` after subscriptions and connections have closed.
 
-Install Ruby, Bundler and a peer/subprotocol-capable SDK gem. The [Messages](../messages/README.md#build-and-check) Gemfile includes the SDK; install the locally built platform gem first if the package is not published. From `ruby/integration`, build and check the sibling client program:
+Install Ruby and Bundler. The [Messages](../messages/README.md#build-and-check) Gemfile includes the SDK. From `ruby/integration`, build and check the sibling client program:
 
 ```sh
 cd ../messages

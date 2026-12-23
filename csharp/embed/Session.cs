@@ -9,7 +9,7 @@
 // the app's thread, within a second. They never throw, because an exception
 // must not unwind into native code.
 using System.Diagnostics;
-using URnetwork.SDK;
+using URnetwork;
 
 /// One run of the embedded device. The constructor starts the device; Run
 /// shows the status until a stop; Dispose closes the subscriptions, the device

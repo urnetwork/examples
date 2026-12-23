@@ -1,5 +1,5 @@
 use std::{fmt, io::{self, Read, Write}, sync::Arc, time::{Duration, SystemTime, UNIX_EPOCH}};
-use urnetwork_sdk::{Conn, Device};
+use urnetwork::{Conn, Device};
 use ureq::{config::Config, http::Uri, unversioned::{resolver::{Resolver, ResolvedSocketAddrs}, transport::{Buffers, ConnectionDetails, Connector, LazyBuffers, NextTimeout, Transport}}};
 
 // This is deliberately paired with UrConnector. The placeholder is never

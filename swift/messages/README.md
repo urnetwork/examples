@@ -6,7 +6,9 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-Use Swift 5.9+ and macOS 14+. The package depends on [URExampleIntegration](../integration/Package.swift). Point `URNETWORK_XCFRAMEWORK` at an absolute path to a matching local framework; alternatively, remove that override and set `URNETWORK_SDK_VERSION` to a published peer/subprotocol-capable release. Run from `swift/messages`:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `sdk-swift` isn't published on GitHub yet.
+
+Use Swift 5.9+ and macOS 14+. The package depends on [URExampleIntegration](../integration/Package.swift). For a local build, point `URNETWORK_XCFRAMEWORK` at the framework's absolute path. Run from `swift/messages`:
 
 ```sh
 export URNETWORK_XCFRAMEWORK='/absolute/path/to/URnetworkSdk.xcframework'

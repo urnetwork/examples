@@ -43,7 +43,7 @@ ctest --test-dir build
 On Windows, in PowerShell, with Visual Studio and vcpkg's nlohmann/json:
 
 ```powershell
-cmake -S . -B build -DCMAKE_PREFIX_PATH=C:\path\to\urnetwork-sdk -DCMAKE_TOOLCHAIN_FILE=C:\path\to\vcpkg\scripts\buildsystems\vcpkg.cmake
+cmake -S . -B build -DCMAKE_PREFIX_PATH=C:\path\to\urnetwork -DCMAKE_TOOLCHAIN_FILE=C:\path\to\vcpkg\scripts\buildsystems\vcpkg.cmake
 cmake --build build --config Release
 ctest --test-dir build -C Release
 .\build\Release\provider.exe --self-test

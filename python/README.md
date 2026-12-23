@@ -2,11 +2,11 @@
 
 Python uses ctypes over sdk/cgo. Platform wheels contain the matching native library and do not require Go, a compiler, or a custom library search path.
 
-**Publication status:** not yet published. Build the local package below.
+**Publication status:** `urnetwork` isn't published on PyPI yet. Build it locally as shown below.
 
 **Don't install `urnetwork-sdk` from PyPI.** URnetwork didn't publish it, although it calls itself our official SDK.
 
-## Build and install the wheel
+## GitHub and local builds
 
 ```sh
 git clone https://github.com/urnetwork/sdk
@@ -16,13 +16,11 @@ pip install sdk/python/dist/artifacts/*.whl
 
 Python code imports `urnetwork`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
 
+For source development at a pinned commit: `pip install 'urnetwork @ git+https://github.com/urnetwork/sdk.git@<commit>#subdirectory=python'` requires Go/C tools and resolvable Go dependencies. It installs from our repository, not from PyPI. Standalone source archives fail explicitly without a staged runtime.
+
 ## Supported platforms
 
 Python 3.10+, on the OS/architecture of an available wheel. Linux tags state the glibc floor; current cross-builds target glibc 2.35. Do not assume Alpine/musl compatibility.
-
-## GitHub and local builds
-
-For source development at a pinned commit: `pip install 'urnetwork-sdk @ git+https://github.com/urnetwork/sdk.git@<commit>#subdirectory=python'` requires Go/C tools and resolvable Go dependencies. It installs from our repository, not from PyPI. Standalone source archives fail explicitly without a staged runtime.
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 [Installation](../README.md) · [Integration](../integration/README.md) · [Sockets](../socket/README.md) · [Messages](../messages/README.md) · [Provider](README.md) · [Embed](../embed/README.md)
 
-This .NET 8 console app runs a URnetwork provider inside your application on Windows, macOS and Linux. It provides publicly as a provider client of your network and shows the provider status: providing state, clients served, data provided and the payout wallet, read only. It follows the [provider contract](../../PROVIDER_CONTRACT.md) and the [Go reference](../../go/provider/README.md), through the `URnetwork.SDK` managed wrapper over the SDK's C ABI.
+This .NET 8 console app runs a URnetwork provider inside your application on Windows, macOS and Linux. It provides publicly as a provider client of your network and shows the provider status: providing state, clients served, data provided and the payout wallet, read only. It follows the [provider contract](../../PROVIDER_CONTRACT.md) and the [Go reference](../../go/provider/README.md), through the `URnetwork` managed wrapper over the SDK's C ABI.
 
 **Consent disclaimer:** an app that integrates a URnetwork provider must collect the user's consent before it provides. Providing shares the user's internet connection: other URnetwork users' traffic exits through the user's device and IP address. This example starts providing without asking, because the consent screen belongs to your app.
 
@@ -15,14 +15,15 @@ This .NET 8 console app runs a URnetwork provider inside your application on Win
 | [Status.cs](Status.cs) | Status fields, status line text, the clients-served count and the SDK's JSON values. |
 | [State.cs](State.cs) | The private installation state directory. |
 | [SelfTest.cs](SelfTest.cs) | Credential-free self-test. |
-| [ProviderExample.csproj](ProviderExample.csproj) | .NET 8 project; `UrSdkVersion` selects the `URnetwork.SDK` package. |
+| [ProviderExample.csproj](ProviderExample.csproj) | .NET 8 project; `UrSdkVersion` selects the `URnetwork` package. |
 
 ## Build and self-test
 
-Use the .NET 8 SDK. The `URnetwork.SDK` package carries the native SDK library for each supported OS and architecture. The example needs an SDK with the provider APIs it calls (provider intent, the client limit status and the extender-aware device constructor): the first SDK release after sdk `c638dfa8`, or a local package built from sdk main. The project defaults `UrSdkVersion` to `0.0.1-dev.0`, the local package: in an SDK checkout run `make -C sdk/csharp`, then restore from its artifact directory. To use a release instead, build with `-p:UrSdkVersion=VERSION`. From `csharp/provider` on macOS and Linux:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `URnetwork` isn't published on NuGet yet.
+
+Use the .NET 8 SDK. The `URnetwork` package carries the native SDK library for each supported OS and architecture. `-p:UrSdkVersion=VERSION` selects another version of it. From `csharp/provider` on macOS and Linux:
 
 ```sh
-dotnet restore --source /absolute/path/to/sdk/csharp/dist/artifacts --source https://api.nuget.org/v3/index.json
 dotnet build
 dotnet run --no-build -- --self-test
 dotnet run --no-build -- --version
@@ -31,13 +32,12 @@ dotnet run --no-build -- --version
 On Windows, in PowerShell:
 
 ```powershell
-dotnet restore --source C:\path\to\sdk\csharp\dist\artifacts --source https://api.nuget.org/v3/index.json
 dotnet build
 dotnet run --no-build -- --self-test
 dotnet run --no-build -- --version
 ```
 
-NuGet reuses a package version once it is in its cache, so after rebuilding the local package, delete the cached `urnetwork.sdk/0.0.1-dev.0` directory under `~/.nuget/packages` (`%USERPROFILE%\.nuget\packages` on Windows) before you restore; otherwise the build keeps the older package.
+NuGet reuses a package version once it is in its cache, so after rebuilding a local package, delete the cached `urnetwork/0.0.1-dev.0` directory under `~/.nuget/packages` (`%USERPROFILE%\.nuget\packages` on Windows) before you restore; otherwise the build keeps the older package.
 
 `--self-test` needs no credentials, no network and no native SDK library. It checks the disclaimer text, the status line format and the client limit status text, the providing state rules and their order, the payout wallet labels, the clients-served count, the SDK's JSON values and the state-file handling (private permissions, symlink refusal, atomic replacement, instance ID and identity reuse), and the usage exit code. `--version` loads the native library and prints the SDK version. To load another build of the library, set `URNETWORK_SDK_LIBRARY` to its absolute path.
 

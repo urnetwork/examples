@@ -1,7 +1,7 @@
 import {readFile} from "node:fs/promises";
 import http from "node:http";
 import https from "node:https";
-import {URNetwork} from "@urnetwork/sdk";
+import {URNetwork} from "urnetwork";
 import {Agent, fetch as undiciFetch} from "undici";
 import axios from "axios";
 import {openDevice, directSocketEcho} from "../device.mjs";

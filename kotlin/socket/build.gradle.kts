@@ -4,7 +4,7 @@ plugins {
 }
 repositories { mavenLocal(); mavenCentral() }
 dependencies {
-    implementation("io.ur:urnetwork-sdk:" + (findProperty("sdkVersion") ?: "0.0.1-dev.0"))
+    implementation("io.ur:urnetwork:" + (findProperty("sdkVersion") ?: "0.0.1-dev.0"))
     implementation("io.ktor:ktor-client-okhttp:3.3.0")
     implementation("io.ktor:ktor-client-core:3.3.0")
 }

@@ -8,27 +8,11 @@ The current browser WASM platform transport cannot run a connected provider by i
 
 The same binary is also the provider of the JavaScript, TypeScript and Electron provider examples, see [Provider mode](#provider-mode), and the embedded device of the embed examples, see [Embed mode](#embed-mode). Without `URNETWORK_COMPANION_PROVIDE` or `URNETWORK_COMPANION_EMBED` it is the messaging companion described first.
 
-## Build from sibling checkouts
+## Build the companion
 
-Use **Node 24+**, **Go 1.27.4**, npm and make. The companion's [go.mod](go.mod) pins a released SDK version; upgrade from this directory with `go get github.com/urnetwork/sdk/v2026@latest && go mod tidy`, which needs network access. The message packages depend on `file:../../../sdk/js`, the SDK's JavaScript bundle and WASM built from an sdk checkout, which needs its Go siblings; the provider programs need only the companion. Keep these repositories as siblings:
-
-```text
-workspace/
-  examples/
-  sdk/
-  connect/
-  glog/
-  goidenticons/
-  gvisor/
-```
-
-Build the JavaScript bundle and its matching WASM before installing a message package, then the companion. From `workspace/`:
+Use **Node 24+** and **Go 1.27.4**. The companion's [go.mod](go.mod) pins a released SDK version; upgrade from this directory with `go get github.com/urnetwork/sdk/v2026@latest && go mod tidy`, which needs network access. From the directory that holds your `examples` checkout:
 
 ```sh
-npm --prefix sdk/js ci
-make -C sdk/js build_wasm
-npm --prefix sdk/js run build
-go -C examples/javascript/integration/companion mod tidy
 go -C examples/javascript/integration/companion test .
 mkdir -p examples/javascript/integration/companion/bin
 go -C examples/javascript/integration/companion build -o bin/ur-companion .
@@ -36,7 +20,7 @@ go -C examples/javascript/integration/companion build -o bin/ur-companion .
 
 The binary is `examples/javascript/integration/companion/bin/ur-companion` (`ur-companion.exe` if you choose that output filename on Windows). The shell examples below use POSIX syntax. Source: [main.go](main.go); credential-free authentication checks: [main_test.go](main_test.go).
 
-Then run `npm ci` in each message directory you intend to use. No package in this flow embeds a root JWT. The existing hosted socket/bootstrap packages have their own documented install path.
+Then run `npm ci` in each message directory you intend to use. No package in this flow embeds a root JWT.
 
 ## Configure one installation
 

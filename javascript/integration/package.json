@@ -7,7 +7,7 @@
     "self-test": "node main.mjs --self-test"
   },
   "dependencies": {
-    "@urnetwork/sdk": "nightly"
+    "urnetwork": "npm:@urnetwork/sdk@2026.12.22-1131888770"
   },
   "engines": {
     "node": ">=24"

@@ -19,7 +19,7 @@ This console app embeds URnetwork in one installation of your app on Windows, ma
 
 ## Build and self-test
 
-Use Go 1.27.4. `go.mod` pins the SDK release `github.com/urnetwork/sdk/v2026 v2026.10.8-1066946420`; the embed app needs a release after sdk `c638dfa8`, which adds the client limit status. Move to a newer release with `go get github.com/urnetwork/sdk/v2026@<version>`; the module tag is the pin. From `go/embed` on macOS or Linux:
+Use Go 1.27.4. `go.mod` pins the SDK release `github.com/urnetwork/sdk/v2026 v2026.11.28-1111314070`; the embed app needs a release after sdk `c638dfa8`, which adds the client limit status. Move to a newer release with `go get github.com/urnetwork/sdk/v2026@<version>`; the module tag is the pin. From `go/embed` on macOS or Linux:
 
 ```sh
 go build -o embed .

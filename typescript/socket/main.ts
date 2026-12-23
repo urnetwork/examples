@@ -1,7 +1,7 @@
 import {readFile} from "node:fs/promises";
 import http from "node:http";
 import https from "node:https";
-import {URNetwork, type DeviceRemote} from "@urnetwork/sdk";
+import {URNetwork, type DeviceRemote} from "urnetwork";
 import {Agent, fetch} from "undici";
 import axios from "axios";
 import {openDevice} from "./device.mjs";

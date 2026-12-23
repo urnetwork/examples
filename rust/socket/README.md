@@ -2,14 +2,15 @@
 
 [Integration](../integration/README.md) · [Sockets](README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](../embed/README.md) · [Official networking research](../../NETWORK_EXAMPLES.md)
 
-[src/main.rs](src/main.rs) runs the examples. [session.rs](src/session.rs) owns a local Device, and [ur_http.rs](src/ur_http.rs) supplies a ureq connector, resolver and transport over `urnetwork_sdk::Conn`.
+[src/main.rs](src/main.rs) runs the examples. [session.rs](src/session.rs) owns a local Device, and [ur_http.rs](src/ur_http.rs) supplies a ureq connector, resolver and transport over `urnetwork::Conn`.
 
 ## Install and run
+
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on crates.io yet.
 
 Use Rust 1.85+ for this edition-2024 example:
 
 ```sh
-cargo add urnetwork-sdk@<socket-release-version>
 cargo run -- --version
 cargo run -- --new-id
 cargo run -- ureq https://example.com/
@@ -19,7 +20,7 @@ cargo run -- udp echo.example:9000
 cargo run -- dtls dtls.example:9001
 ```
 
-Before first publication, `make -C sdk/rust package check-package` produces a staged Cargo project. Use a local Cargo patch, for example `cargo run --config 'patch.crates-io.urnetwork-sdk.path="/absolute/path/to/sdk/rust/dist/project"' -- --version`. If testing the release-download variant before GitHub assets are public, also set `SDK_RUST_NATIVE_CACHE` to the directory of checked native gzip assets.
+For a [local build](../README.md#github-and-local-builds), use a Cargo patch, for example `cargo run --config 'patch.crates-io.urnetwork.path="/absolute/path/to/sdk/rust/dist/project"' -- --version`. If testing the release-download variant before GitHub assets are public, also set `SDK_RUST_NATIVE_CACHE` to the directory of checked native gzip assets.
 
 The public crate downloads a version-pinned, checksum-verified native asset at **build time** and embeds it in the resulting binary. It never downloads “latest” at runtime. Go is not needed by registry consumers. Offline/restricted builds can prepopulate the documented checksum-checked cache. Set the Device variables below for direct modes.
 

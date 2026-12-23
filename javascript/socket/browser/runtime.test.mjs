@@ -16,11 +16,11 @@ test("Browser loads real SDK WASM and closes it without account credentials", {t
     assert.equal(await page.locator("#get").count(), 1);
     assert.equal(await page.locator("#direct-echo").count(), 1);
     const result = await page.evaluate(async () => {
-      const exported = await import("/node_modules/@urnetwork/sdk/dist/index.js");
+      const exported = await import("/node_modules/urnetwork/dist/index.js");
       const {URNetwork, attachSocketAPI} = exported;
       const sdk = await URNetwork.init({
-        wasmUrl: "/node_modules/@urnetwork/sdk/wasm/sdk.wasm",
-        wasmExecUrl: "/node_modules/@urnetwork/sdk/wasm/wasm_exec.js",
+        wasmUrl: "/node_modules/urnetwork/wasm/sdk.wasm",
+        wasmExecUrl: "/node_modules/urnetwork/wasm/wasm_exec.js",
       });
       const initialized = sdk.isInitialized();
       const factory = typeof globalThis.URnetworkNewPlatformDeviceRemote;

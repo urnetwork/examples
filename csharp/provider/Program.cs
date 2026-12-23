@@ -12,7 +12,7 @@
 // configuration or credential problem (restarting does not help), 1 any other
 // failure.
 using System.Runtime.InteropServices;
-using URnetwork.SDK;
+using URnetwork;
 
 /// Commands and exit codes.
 internal static class Program {

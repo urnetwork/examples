@@ -1,4 +1,4 @@
-using URnetwork.SDK;
+using URnetwork;
 
 // Return this stream from SocketsHttpHandler.ConnectCallback. HttpClient owns TLS.
 public sealed class UrStream : Stream
@@ -23,7 +23,7 @@ public sealed class UrStream : Stream
         if (eof) return 0;
         ReadResult result;
         try {result = conn.Read(Math.Min(count, 65535));}
-        catch (URnetwork.SDK.SocketException error) {
+        catch (URnetwork.SocketException error) {
             if (error.PartialData.Length == 0) throw;
             pendingRead = error;
             error.PartialData.CopyTo(buffer, offset);

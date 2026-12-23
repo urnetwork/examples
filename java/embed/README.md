@@ -2,7 +2,7 @@
 
 [Installation](../README.md) · [Integration](../integration/README.md) · [Sockets](../socket/README.md) · [Messages](../messages/README.md) · [Provider](../provider/README.md) · [Embed](README.md)
 
-This Java console app embeds URnetwork in your own product on Windows, macOS and Linux. It obtains its installation's scoped client JWT from your backend, starts the SDK's local Device with it, and shows the connection and the installation's data caps. The Device carries only your app's own traffic: the app uses no VPN APIs and does not provide. It follows the [embed contract](../../EMBED_CONTRACT.md) and the [Go reference](../../go/embed/README.md), through the desktop JVM binding `io.ur:urnetwork-sdk` (JNA over the SDK's C ABI). Its backend half, [server/](server/), provisions one client per user installation and sets each client's data caps.
+This Java console app embeds URnetwork in your own product on Windows, macOS and Linux. It obtains its installation's scoped client JWT from your backend, starts the SDK's local Device with it, and shows the connection and the installation's data caps. The Device carries only your app's own traffic: the app uses no VPN APIs and does not provide. It follows the [embed contract](../../EMBED_CONTRACT.md) and the [Go reference](../../go/embed/README.md), through the desktop JVM binding `io.ur:urnetwork` (JNA over the SDK's C ABI). Its backend half, [server/](server/), provisions one client per user installation and sets each client's data caps.
 
 ## Files
 
@@ -23,14 +23,11 @@ This Java console app embeds URnetwork in your own product on Windows, macOS and
 
 ## Build and self-test
 
-Use JDK 17 or later and Maven. The app needs the desktop SDK package `io.ur:urnetwork-sdk` from the first release after sdk `c638dfa8`, which adds the client limit status. `urnetwork.sdk.version` defaults to `0.0.1-dev.0`, the version of a local SDK build; add `-Durnetwork.sdk.version=VERSION` to each Maven command to select a release. For a local build, clone sdk with its sibling repositories, then build the package and install it in Maven Local as the [Java installation guide](../README.md#github-and-local-builds) describes:
+**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `io.ur:urnetwork` isn't published on Maven Central yet.
 
-```sh
-make -C sdk/java
-mvn install:install-file -Dfile=sdk/java/dist/artifacts/urnetwork-sdk-0.0.1-dev.0.jar -DpomFile=sdk/java/dist/artifacts/urnetwork-sdk-0.0.1-dev.0.pom
-```
+Use JDK 17 or later and Maven. Add `-Durnetwork.sdk.version=VERSION` to each Maven command to select another version of the SDK package.
 
-That jar carries the native SDK runtime for the OS and architecture that built it; set `URNETWORK_SDK_LIBRARY` to the absolute path of another `libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll` to load it instead. From `java/embed` on macOS and Linux:
+A locally built jar carries the native SDK runtime for the OS and architecture that built it; set `URNETWORK_SDK_LIBRARY` to the absolute path of another `libURnetworkSdk.dylib`, `libURnetworkSdk.so` or `URnetworkSdk.dll` to load it instead. From `java/embed` on macOS and Linux:
 
 ```sh
 mvn -q package
