@@ -21,7 +21,7 @@ This console app runs a URnetwork provider inside your application on Windows, m
 
 ## Build and self-test
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on PyPI yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [PyPI](https://pypi.org/project/urnetwork/). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use Python 3.10 or later; there is no compile step. The self-test and the unit tests need only Python. From `python/provider` on macOS and Linux:
 

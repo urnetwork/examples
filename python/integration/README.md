@@ -6,7 +6,7 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on PyPI yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [PyPI](https://pypi.org/project/urnetwork/). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 The reusable bootstrap is [client.py](client.py). Use `with local_device(connect=False) as device:` for messages or the default `local_device()` for sockets. The context manager keeps native owners alive and closes the Device before the manager.
 

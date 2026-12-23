@@ -1,2 +1,2 @@
 # the URnetwork SDK; python/README.md says how to get this version
-urnetwork==0.0.1.dev0
+urnetwork==2026.12.22

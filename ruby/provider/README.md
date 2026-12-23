@@ -22,7 +22,7 @@ This console app runs a URnetwork provider inside your application on Windows, m
 
 ## Build and self-test
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [RubyGems](https://rubygems.org/gems/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use Ruby 3.2 or later with Bundler; there is no compile step. The self-test needs only Ruby. From `ruby/provider` on macOS, Linux and Windows (PowerShell):
 

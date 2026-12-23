@@ -6,7 +6,7 @@ Only the authenticated service backend holds `URNETWORK_ROOT_JWT`. The app recei
 
 ## Hosted socket client setup
 
-**SDK package:** the project pins [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770 from npm and imports it as `urnetwork`, its new name, which isn't published yet. To use your own build, see [local builds](../README.md#github-and-local-builds).
+**SDK package:** the project pins `urnetwork` 2026.12.22-1131888770 from [npm](https://www.npmjs.com/package/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 The reusable bootstrap is [client.mjs](client.mjs), and [main.ts](main.ts) is its runnable integration entry point. `clientConfig(process.env, hosted)` requires `URNETWORK_CLIENT_JWT` and `URNETWORK_INSTANCE_ID` and overrides any `byJwt`/`instanceId` values in the JSON file. `openDevice(URNetwork, config)` initializes WASM, waits for hosted RPC connectivity, selects a location and returns a session whose `close()` closes the Device and runtime.
 

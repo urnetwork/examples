@@ -2,15 +2,15 @@
 
 JavaScript wraps sdk/js (Go/WASM) and uses async Conn objects and Web Streams. It does not load the CGo native library.
 
-**Publication status:** the SDK is on npm as [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770. Its new name, `urnetwork`, isn't published yet.
+**Publication status:** published. `urnetwork` 2026.12.22-1131888770 is on [npm](https://www.npmjs.com/package/urnetwork).
 
 ## Install with the native package manager
 
 ```sh
-npm install urnetwork@npm:@urnetwork/sdk@2026.12.22-1131888770
+npm install urnetwork
 ```
 
-This installs the package under the name `urnetwork`, which the examples import. npm, pnpm, Yarn and Bun all consume the same package.
+`@urnetwork/sdk` is the package's earlier name and has the same code. npm, pnpm, Yarn and Bun all consume the same package.
 
 ## GitHub and local builds
 

@@ -1,5 +1,5 @@
 # the URnetwork SDK; python/README.md says how to get this version
-urnetwork==0.0.1.dev0
+urnetwork==2026.12.22
 httpx==0.29.0
 httpcore==1.0.9
 requests>=2.34.2,<3

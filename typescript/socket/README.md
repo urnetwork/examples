@@ -6,7 +6,7 @@
 
 ## Install and run
 
-**SDK package:** the project pins [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770 from npm and imports it as `urnetwork`, its new name, which isn't published yet. To use your own build, see [local builds](../README.md#github-and-local-builds).
+**SDK package:** the project pins `urnetwork` 2026.12.22-1131888770 from [npm](https://www.npmjs.com/package/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 ```sh
 npm install

@@ -22,7 +22,7 @@ This console app embeds URnetwork in your own product on Windows, macOS and Linu
 
 ## Build and self-test
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on PyPI yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [PyPI](https://pypi.org/project/urnetwork/). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use Python 3.10 or later; there is no compile step. The self-test, the unit tests and the backend tool need only Python. From `python/embed` on macOS and Linux:
 

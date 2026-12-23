@@ -6,7 +6,7 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on PyPI yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [PyPI](https://pypi.org/project/urnetwork/). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use Python 3.10+. The codec self-test runs before SDK import and needs no SDK installation. There is no compilation step. Run from `python/messages`:
 

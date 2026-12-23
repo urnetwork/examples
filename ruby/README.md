@@ -2,17 +2,25 @@
 
 Ruby uses FFI over sdk/cgo. Platform gems contain the SDK runtime and depend on the ffi gem. Use blocks or explicit close for handle ownership.
 
-**Publication status:** `urnetwork` isn't published on RubyGems yet. Build it locally as shown below.
+**Publication status:** published. `urnetwork` 2026.12.22 is on [RubyGems](https://rubygems.org/gems/urnetwork).
+
+## Install with the native package manager
+
+```sh
+gem install urnetwork
+```
+
+Bundler: `gem "urnetwork"` in the Gemfile, then `bundle install`. Ruby code loads it with `require "urnetwork"`. The examples pin the version in their Gemfiles.
 
 ## GitHub and local builds
 
 ```sh
 git clone https://github.com/urnetwork/sdk
-make -C sdk/ruby
+SDK_PACKAGE_VERSION=2026.12.22 make -C sdk/ruby
 gem install sdk/ruby/dist/artifacts/*.gem
 ```
 
-Ruby code loads it with `require "urnetwork"`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
+`SDK_PACKAGE_VERSION` gives your build the version that the examples pin. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
 
 Bundler supports `gem "urnetwork", git: "https://github.com/urnetwork/sdk", ref: "<commit>", glob: "ruby/*.gemspec"` after preparing the native runtime in the checkout. Bare gem install does not accept Git dependencies.
 

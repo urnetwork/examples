@@ -2,15 +2,15 @@
 
 TypeScript uses sdk/js. Conn provides typed async reads/writes and Web Streams adapters; the Device exposes dial, dialTls and Direct Sockets constructors through directSockets.
 
-**Publication status:** the SDK is on npm as [`@urnetwork/sdk`](https://www.npmjs.com/package/@urnetwork/sdk) 2026.12.22-1131888770. Its new name, `urnetwork`, isn't published yet.
+**Publication status:** published. `urnetwork` 2026.12.22-1131888770 is on [npm](https://www.npmjs.com/package/urnetwork).
 
 ## Install with the native package manager
 
 ```sh
-npm install urnetwork@npm:@urnetwork/sdk@2026.12.22-1131888770
+npm install urnetwork
 ```
 
-This installs the package under the name `urnetwork`, which the examples import. It is the same package as for JavaScript and includes the TypeScript declarations. No separate @types package is needed. pnpm, Yarn and Bun are alternative installers.
+`@urnetwork/sdk` is the package's earlier name and has the same code. It is the same package as for JavaScript and includes the TypeScript declarations. No separate @types package is needed. pnpm, Yarn and Bun are alternative installers.
 
 ## GitHub and local builds
 

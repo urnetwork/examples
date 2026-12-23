@@ -6,7 +6,7 @@ The app receives a scoped client JWT from its authenticated service backend. Onl
 
 ## Client setup
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [RubyGems](https://rubygems.org/gems/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 The reusable bootstrap is [client.rb](client.rb). Use `UrSession.new(connect: false)` for messages or the default constructor for sockets. Call `session.close` in `ensure` after subscriptions and connections have closed.
 

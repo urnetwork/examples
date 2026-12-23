@@ -6,7 +6,7 @@
 
 ## Install and run
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [RubyGems](https://rubygems.org/gems/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use a current supported CRuby with Bundler (the example was checked with CRuby 4):
 

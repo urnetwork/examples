@@ -2,19 +2,27 @@
 
 Python uses ctypes over sdk/cgo. Platform wheels contain the matching native library and do not require Go, a compiler, or a custom library search path.
 
-**Publication status:** `urnetwork` isn't published on PyPI yet. Build it locally as shown below.
+**Publication status:** published. `urnetwork` 2026.12.22 is on [PyPI](https://pypi.org/project/urnetwork/).
 
 **Don't install `urnetwork-sdk` from PyPI.** URnetwork didn't publish it, although it calls itself our official SDK.
+
+## Install with the native package manager
+
+```sh
+pip install urnetwork
+```
+
+Python code imports `urnetwork`. The examples pin the version in their `requirements.txt`.
 
 ## GitHub and local builds
 
 ```sh
 git clone https://github.com/urnetwork/sdk
-make -C sdk/python package
+SDK_PACKAGE_VERSION=2026.12.22 make -C sdk/python package
 pip install sdk/python/dist/artifacts/*.whl
 ```
 
-Python code imports `urnetwork`. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
+`SDK_PACKAGE_VERSION` gives your build the version that the examples pin. The build needs the Go and C tools and the sibling repositories the SDK builds from; see the [package plan](https://github.com/urnetwork/sdk/blob/main/PACKAGEMANAGERS.md).
 
 For source development at a pinned commit: `pip install 'urnetwork @ git+https://github.com/urnetwork/sdk.git@<commit>#subdirectory=python'` requires Go/C tools and resolvable Go dependencies. It installs from our repository, not from PyPI. Standalone source archives fail explicitly without a staged runtime.
 

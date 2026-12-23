@@ -6,7 +6,7 @@ This local Device example discovers real-time peers and exchanges text over subp
 
 ## Build and check
 
-**SDK package:** [build it locally](../README.md#github-and-local-builds) first; `urnetwork` isn't published on RubyGems yet.
+**SDK package:** the project pins `urnetwork` 2026.12.22 from [RubyGems](https://rubygems.org/gems/urnetwork). To use your own build, see [local builds](../README.md#github-and-local-builds).
 
 Use Ruby and Bundler. The codec self-test runs before Bundler/SDK loading and needs no SDK installation. There is no compilation step. Run from `ruby/messages`:
 
