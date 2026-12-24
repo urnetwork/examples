@@ -102,5 +102,7 @@ public final class UrSocketFactory extends SocketFactory {
         @Override public void setKeepAlive(boolean value) {}
         @Override public void setReuseAddress(boolean value) {}
         @Override public void setSoLinger(boolean value, int seconds) {}
+        // Without this, java.net.Socket opens a kernel socket for the option and nothing closes it.
+        @Override public <T> Socket setOption(SocketOption<T> name, T value) { return this; }
     }
 }

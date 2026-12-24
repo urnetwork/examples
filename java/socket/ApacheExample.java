@@ -1,44 +1,38 @@
-import io.ur.sdk.Sdk;
+import java.io.IOException;
 import java.net.*;
-import java.io.*;
+import java.util.List;
+import javax.net.SocketFactory;
 import org.apache.hc.client5.http.DnsResolver;
-import org.apache.hc.client5.http.socket.*;
-import org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory;
-import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
-import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.SchemePortResolver;
 import org.apache.hc.client5.http.classic.methods.HttpGet;
-import org.apache.hc.core5.http.HttpHost;
+import org.apache.hc.client5.http.config.ConnectionConfig;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.client5.http.io.HttpClientConnectionOperator;
+import org.apache.hc.client5.http.ssl.TlsSocketStrategy;
 import org.apache.hc.core5.http.config.RegistryBuilder;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
-import org.apache.hc.core5.http.protocol.HttpContext;
-import org.apache.hc.core5.pool.*;
-import org.apache.hc.core5.ssl.SSLContexts;
-import org.apache.hc.core5.util.TimeValue;
+import org.apache.hc.core5.util.Timeout;
 
-/** Pinned Apache 5.5 example. The socket-factory registry API is deprecated. */
-@SuppressWarnings("deprecation")
+/** Apache HttpClient 5.6 over a socket factory: the connection operator makes every socket. */
 public final class ApacheExample {
-    public static void get(Sdk.Device device, String url) throws Exception {
-        UrSocketFactory factory = new UrSocketFactory(device);
-        ConnectionSocketFactory plain = new ConnectionSocketFactory() {
-            public Socket createSocket(HttpContext context) {return factory.createSocket();}
-            public Socket connectSocket(TimeValue timeout, Socket socket, HttpHost host, InetSocketAddress remote, InetSocketAddress local, HttpContext context) throws IOException {
-                if (local != null) throw new IOException("Local binding is unsupported");
-                if (socket == null) socket = createSocket(context);
-                socket.connect(InetSocketAddress.createUnresolved(host.getHostName(), remote.getPort()), timeout == null ? 30000 : (int)Math.min(Integer.MAX_VALUE, timeout.toMilliseconds()));
-                return socket;
+    public static void get(SocketFactory factory, String url) throws IOException {
+        // Names stay unresolved, so a socket that isn't the factory's could not connect.
+        DnsResolver dns = new DnsResolver() {
+            @Override public List<InetSocketAddress> resolve(String host, int port) {return List.of(InetSocketAddress.createUnresolved(host, port));}
+            @Override public InetAddress[] resolve(String host) throws UnknownHostException {throw new UnknownHostException(host);}
+            @Override public String resolveCanonicalHostname(String host) {return host;}
+        };
+        var builder = new PoolingHttpClientConnectionManagerBuilder() {
+            @Override protected HttpClientConnectionOperator createConnectionOperator(SchemePortResolver ports, DnsResolver names, TlsSocketStrategy tls) {
+                return new DefaultHttpClientConnectionOperator(proxy -> factory.createSocket(), ports, names,
+                    RegistryBuilder.<TlsSocketStrategy>create().register("https", tls).build());
             }
         };
-        SSLConnectionSocketFactory secure = new SSLConnectionSocketFactory(SSLContexts.createSystemDefault()) {
-            @Override public Socket createSocket(HttpContext context) {return factory.createSocket();}
-        };
-        DnsResolver dns = new DnsResolver() {
-            public InetAddress[] resolve(String host) throws UnknownHostException {return new InetAddress[]{InetAddress.getByAddress(host, new byte[4])};}
-            public String resolveCanonicalHostname(String host) {return host;}
-        };
-        var registry = RegistryBuilder.<ConnectionSocketFactory>create().register("http", plain).register("https", secure).build();
-        try (var manager = new PoolingHttpClientConnectionManager(registry, PoolConcurrencyPolicy.STRICT, PoolReusePolicy.LIFO, TimeValue.ofMinutes(1), null, dns, null);
-             var client = HttpClients.custom().setConnectionManager(manager).build()) {
+        builder.setDnsResolver(dns);
+        builder.setDefaultConnectionConfig(ConnectionConfig.custom().setConnectTimeout(Timeout.ofSeconds(30)).setSocketTimeout(Timeout.ofSeconds(30)).build());
+        try (var client = HttpClients.custom().setConnectionManager(builder.build()).build()) {
             client.execute(new HttpGet(url), response -> {System.out.println(response.getCode()); System.out.println(EntityUtils.toString(response.getEntity())); return null;});
         }
     }

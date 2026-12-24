@@ -14,6 +14,7 @@ Use JDK 17+ and Maven. The native desktop package is `io.ur:urnetwork`; `-Durnet
 mvn compile
 mvn exec:java -Dexec.args=--version
 mvn exec:java -Dexec.args=--new-id
+mvn exec:java -Dexec.args=--self-test
 mvn exec:java -Dexec.args='okhttp https://example.com/'
 mvn exec:java -Dexec.args='retrofit https://example.com/'
 mvn exec:java -Dexec.args='apache https://example.com/'
@@ -29,14 +30,16 @@ Set the Device environment variables below for live requests. This is a **deskto
 | --- | --- |
 | OkHttp 5.5.1 | `OkHttpClient.Builder.socketFactory(new UrSocketFactory(device))`. |
 | Retrofit 3.0.0 | Supply that OkHttp client with `Retrofit.Builder.client(client)`. |
-| Apache HttpClient 5.5.1 classic | Register the plain and layered TLS connection factories in [ApacheExample.java](ApacheExample.java). |
+| Apache HttpClient 5.6.5 classic | Override `createConnectionOperator` of the connection manager's builder, as [ApacheExample.java](ApacheExample.java) does. The operator takes every socket from the factory. |
 | JDK HttpClient | No general raw SocketFactory hook; use the Go CONNECT proxy if this client must be retained. |
 
-The custom DNS component supplies a hostname-bearing placeholder without consulting system DNS. Only the UR factory consumes it, passing the original name to `device.dial("tcp", ...)`. JSSE / the HTTP library then performs normal verified TLS over that socket. The placeholder is not an address to connect to.
+OkHttp's custom DNS component supplies a hostname-bearing placeholder without consulting system DNS; Apache's supplies the unresolved name. Only the UR factory consumes them, passing the original name to `device.dial("tcp", ...)`. JSSE / the HTTP library then performs normal verified TLS over that socket. The placeholder is not an address to connect to.
 
-Apache's registry constructor is deprecated in newer HttpClient versions; the runnable example pins 5.5.1 and uses its supported classic API. Upgrading to a newer connection-operator API requires porting and retesting the factory. The Socket facade implements streams, timeouts, close and half-close; it cannot expose a kernel descriptor, `SocketChannel`, OS buffer sizing, or kernel keepalive tuning.
+Don't register a `ConnectionSocketFactory` with Apache HttpClient. Versions 5.5.1 and 5.6.5 never ask it for a socket, so requests would go out directly instead of through the device. Apache marks `createConnectionOperator` as internal, so an upgrade can change it. After an upgrade, run `--self-test` again: it checks, without a device or a network, that all three clients take their sockets from the factory.
 
-Sources checked September 14, 2026: [OkHttp socketFactory](https://square.github.io/okhttp/5.x/okhttp/okhttp3/-ok-http-client/-builder/socket-factory.html), [Retrofit](https://github.com/square/retrofit), [Apache connection manager](https://hc.apache.org/httpcomponents-client-5.5.x/current/httpclient5/apidocs/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.html), [JDK HttpClient builder](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.Builder.html).
+The Socket facade implements streams, timeouts, close and half-close; it cannot expose a kernel descriptor, `SocketChannel`, OS buffer sizing, or kernel keepalive tuning.
+
+Sources checked September 14, 2026: [OkHttp socketFactory](https://square.github.io/okhttp/5.x/okhttp/okhttp3/-ok-http-client/-builder/socket-factory.html), [Retrofit](https://github.com/square/retrofit), [Apache connection manager builder](https://hc.apache.org/httpcomponents-client-5.6.x/current/httpclient5/apidocs/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManagerBuilder.html) (December 24, 2026), [JDK HttpClient builder](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.Builder.html).
 
 ## Device setup
 
